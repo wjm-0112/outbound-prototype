@@ -111,5 +111,5 @@ dealer-outbound-prototype/
 - `tools/build-dist.js`：
   - 默认输出到原型库门户仓库的功能目录：`../prototype-hub/outbound-scan-hold/`（门户根 `index.html` / `README.md` / `.nojekyll` / `.gitattributes` 在 `../prototype-hub/` 维护，功能目录内不含 `.git`）；
   - 生成 `index.html`（导览页）；分发目录加 `.nojekyll` 跳过 Jekyll 构建。
-- 在线查看地址（GitHub Pages，public 仓库 `pda-prototypes`）：门户 <https://wjm-0112.github.io/pda-prototypes/> ；本功能导览页 <https://wjm-0112.github.io/pda-prototypes/outbound-scan-hold/> 。仓库根即 `prototype-hub/` 目录（分支 `main`，Pages 源：`main` / `/(root)`），一个功能一个子目录，新功能在门户加卡片入口。
+- 在线查看地址（GitHub Pages，public 仓库 `outbound-prototype`）：门户 <https://wjm-0112.github.io/outbound-prototype/> ；本功能导览页 <https://wjm-0112.github.io/outbound-prototype/outbound-scan-hold/> 。仓库根即 `prototype-hub/` 目录（分支 `main`，Pages 源：`main` / `/(root)`），一个功能一个子目录，新功能在门户加卡片入口。
 - 导览页链接全部是相对路径，GitHub Pages 子路径托管与本地 file:// 打开都可用；页面内跳转（内联 runtime）走相对文件名，静态托管下同样可跳。

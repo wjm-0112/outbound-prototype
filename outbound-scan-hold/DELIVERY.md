@@ -28,8 +28,8 @@
 ## 二、怎么打开
 
 **方式 0：在线查看（推荐，免安装）**
-- 原型库门户（所有功能入口）：<https://wjm-0112.github.io/pda-prototypes/> —— 从门户点「出库给商家 · 扫码暂存」卡片进入本功能导览页；
-- 本功能导览页：<https://wjm-0112.github.io/pda-prototypes/outbound-scan-hold/> —— 可直接点进 5 个页面，或点页面卡片上的状态标签直达某个状态；同目录的 `DELIVERY.md` / `prototype-plan.md` 也可从导览页底部打开。
+- 原型库门户（所有功能入口）：<https://wjm-0112.github.io/outbound-prototype/> —— 从门户点「出库给商家 · 扫码暂存」卡片进入本功能导览页；
+- 本功能导览页：<https://wjm-0112.github.io/outbound-prototype/outbound-scan-hold/> —— 可直接点进 5 个页面，或点页面卡片上的状态标签直达某个状态；同目录的 `DELIVERY.md` / `prototype-plan.md` 也可从导览页底部打开。
 - 后续新需求会以新的功能入口出现在门户列表中（每个功能独立目录），不在本功能上叠加。
 说明：在线版与本离线包内容一致（页面内联运行时，纯静态）。在线版的「画布视图」不可用（`tools/viewer.html` 只在本机 `node tools/preview-server.js` 下提供）；要看画布请用方式 B。
 

@@ -1,8 +1,8 @@
-# 产品原型库（pda-prototypes）
+# 产品原型库（outbound-prototype）
 
 研发评审用的在线可点原型库，托管于 GitHub Pages：
 
-- 门户入口（功能列表）：<https://wjm-0112.github.io/pda-prototypes/>
+- 门户入口（功能列表）：<https://wjm-0112.github.io/outbound-prototype/>
 - 每个功能一个独立入口，点进去先到该功能的导览页，再进具体页面与状态。
 
 ## 功能入口
@@ -14,7 +14,7 @@
 ## 目录结构
 
 ```
-/                         仓库根（仓库名 pda-prototypes）
+/                         仓库根（仓库名 outbound-prototype）
 ├─ index.html             门户：功能入口列表（每新增一个功能，加一张卡片）
 ├─ .nojekyll              跳过 GitHub Pages 的 Jekyll 构建
 ├─ .gitattributes         统一 LF 换行

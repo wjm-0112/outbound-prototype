@@ -1,0 +1,801 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>暂存出库单 - 溯源平台</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%232d63d5'/%3E%3Cpath d='M10 16h12M16 10v12' stroke='%23fff' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="../shared/admin.css">
+  <link rel="stylesheet" href="../shared/hub.css">
+</head>
+<body class="admin">
+  <!-- 图标符号 -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="i-brand" viewBox="0 0 24 24"><path d="M12 2.5 20 7v10l-8 4.5L4 17V7l8-4.5Z"/><path d="M4.4 7.2 12 11.6l7.6-4.4M12 11.6v9.4"/><path d="m8 4.8 8 4.6"/></symbol>
+    <symbol id="i-box" viewBox="0 0 16 16"><path d="M8 1.8 13.4 4.7v6.6L8 14.2 2.6 11.3V4.7L8 1.8Z"/><path d="M2.8 4.8 8 7.8l5.2-3M8 7.8v6.2"/></symbol>
+    <symbol id="i-qr" viewBox="0 0 16 16"><rect x="2.2" y="2.2" width="4.4" height="4.4" rx=".5"/><rect x="9.4" y="2.2" width="4.4" height="4.4" rx=".5"/><rect x="2.2" y="9.4" width="4.4" height="4.4" rx=".5"/><path d="M9.6 9.6h1.8v1.8H9.6zM12.2 9.6h1.6M12.2 12.2h1.6v1.6h-1.6zM9.6 12.4v1.4"/></symbol>
+    <symbol id="i-shield" viewBox="0 0 16 16"><path d="M8 1.7 13 3.5v4.2c0 3.1-2.1 5.2-5 6.5-2.9-1.3-5-3.4-5-6.5V3.5L8 1.7Z"/><path d="m5.6 7.9 1.7 1.7 3.2-3.4"/></symbol>
+    <symbol id="i-in" viewBox="0 0 16 16"><path d="M8 2.2v7.7m0 0L5.3 7.2M8 9.9l2.7-2.7M3.2 13.4h9.6"/></symbol>
+    <symbol id="i-out" viewBox="0 0 16 16"><path d="M8 10V2.3m0 0L5.3 5M8 2.3 10.7 5M3.2 13.4h9.6"/></symbol>
+    <symbol id="i-doc" viewBox="0 0 16 16"><path d="M3.6 1.9h5.6l3.2 3.2v9H3.6v-12Z"/><path d="M9.1 1.9v3.3h3.3M6 8h4M6 10.4h4"/></symbol>
+    <symbol id="i-checkdoc" viewBox="0 0 16 16"><path d="M3.6 1.9h5.6l3.2 3.2v9H3.6v-12Z"/><path d="M9.1 1.9v3.3h3.3"/><path d="m5.8 9.3 1.5 1.5 2.8-3"/></symbol>
+    <symbol id="i-undo" viewBox="0 0 16 16"><path d="M6.1 3.1 3.2 6l2.9 2.9"/><path d="M3.4 6h5.3a3.7 3.7 0 0 1 0 7.4H5.6"/></symbol>
+    <symbol id="i-rotate" viewBox="0 0 16 16"><path d="M3.1 8a4.9 4.9 0 1 0 1.6-3.6L3.1 5.9"/><path d="M3.1 2.7v3.2h3.2"/></symbol>
+    <symbol id="i-tag" viewBox="0 0 16 16"><path d="M2.2 2.6h5.1l6.5 6.5-4.7 4.7-6.5-6.5V2.6Z"/><circle cx="5" cy="5.1" r=".8"/></symbol>
+    <symbol id="i-trash" viewBox="0 0 16 16"><path d="M2.9 4.4h10.2M5.8 4.4V2.9h4.4v1.5M4.4 4.4l.6 8.7h6l.6-8.7M6.8 7v3.7M9.2 7v3.7"/></symbol>
+    <symbol id="i-package" viewBox="0 0 16 16"><path d="M2.6 5.1 8 2.4l5.4 2.7v5.9L8 13.7l-5.4-2.7V5.1Z"/><path d="M2.8 5.2 8 7.8l5.2-2.6M8 7.8v5.8M5.3 3.8 10.7 6.4v2.6"/></symbol>
+    <symbol id="i-chart" viewBox="0 0 16 16"><path d="M2.4 13.6h11.2M4.6 11.2V8.3M8 11.2V4.6M11.4 11.2V6.6"/></symbol>
+    <symbol id="i-caret" viewBox="0 0 16 16"><path d="m3.7 6 4.3 4.4L12.3 6"/></symbol>
+    <symbol id="i-menu" viewBox="0 0 16 16"><path d="M2.4 4h11.2M2.4 8h11.2M2.4 12h11.2"/></symbol>
+    <symbol id="i-download" viewBox="0 0 16 16"><path d="M8 2.2v8m0 0L5.2 7.4M8 10.2l2.8-2.8M3 13.6h10"/></symbol>
+    <symbol id="i-calendar" viewBox="0 0 16 16"><rect x="2.2" y="3.2" width="11.6" height="10.6" rx="1.4"/><path d="M5.2 1.8v2.9M10.8 1.8v2.9M2.4 6.2h11.2"/></symbol>
+    <symbol id="i-close" viewBox="0 0 16 16"><path d="m4 4 8 8M12 4l-8 8"/></symbol>
+    <symbol id="i-chevron-left" viewBox="0 0 16 16"><path d="m9.6 3.6-4 4.4 4 4.4"/></symbol>
+    <symbol id="i-chevron-right" viewBox="0 0 16 16"><path d="m6.4 3.6 4 4.4-4 4.4"/></symbol>
+    <symbol id="i-inbox" viewBox="0 0 16 16"><path d="M2.3 8.8 4.2 3h7.6l1.9 5.8v3.7H2.3V8.8Z"/><path d="M2.3 8.8h3.4l.8 1.7h3l.8-1.7h3.4"/></symbol>
+  </svg>
+
+  <div class="app">
+    <!-- 顶部栏 -->
+    <header class="topbar">
+      <div class="brand">
+        <span class="brand-icon"><svg><use href="#i-brand"></use></svg></span>
+        <span class="brand-name">溯源平台</span>
+      </div>
+      <div class="topbar-main">
+        <button class="hamburger" type="button" aria-label="菜单" data-scope-note="原型侧边栏保持展开；真实系统中由若依布局控制收起与展开。">
+          <svg fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><use href="#i-menu"></use></svg>
+        </button>
+        <nav class="breadcrumb" aria-label="面包屑">
+          <span>防窜</span><span class="sep">/</span><span>出库管理</span><span class="sep">/</span><span class="current">暂存出库单</span>
+        </nav>
+        <div class="top-right">
+          <span class="env-chip">原型演示 · 脱敏数据</span>
+          <span class="avatar">管</span>
+          <span class="user-name">管理员</span>
+        </div>
+      </div>
+    </header>
+
+    <div class="app-body">
+      <!-- 侧边导航 -->
+      <aside class="sidebar" aria-label="功能菜单">
+        <nav class="menu">
+          <button class="menu-item" type="button" data-scope-note="原型仅覆盖「暂存出库单」相关页面，「商品批次管理」未展开。">
+            <svg class="menu-ico"><use href="#i-box"></use></svg><span>商品批次管理</span>
+            <svg class="menu-caret"><use href="#i-caret"></use></svg>
+          </button>
+          <button class="menu-item" type="button" data-scope-note="原型仅覆盖「暂存出库单」相关页面，「二维码」未展开。">
+            <svg class="menu-ico"><use href="#i-qr"></use></svg><span>二维码</span>
+            <svg class="menu-caret"><use href="#i-caret"></use></svg>
+          </button>
+
+          <button class="menu-item is-open has-open-child" type="button" aria-expanded="true" data-scope-note="「防窜」为当前展开的一级菜单。">
+            <svg class="menu-ico"><use href="#i-shield"></use></svg><span>防窜</span>
+            <svg class="menu-caret"><use href="#i-caret"></use></svg>
+          </button>
+          <div class="menu-sub">
+            <button class="menu-item" type="button" data-scope-note="「入库管理」不在本次原型范围。">
+              <svg class="menu-ico"><use href="#i-in"></use></svg><span>入库管理</span>
+              <svg class="menu-caret"><use href="#i-caret"></use></svg>
+            </button>
+            <button class="menu-item is-open has-open-child" type="button" aria-expanded="true" data-scope-note="「出库管理」为当前展开的二级菜单。">
+              <svg class="menu-ico"><use href="#i-out"></use></svg><span>出库管理</span>
+              <svg class="menu-caret"><use href="#i-caret"></use></svg>
+            </button>
+            <div class="menu-sub">
+              <span class="menu-item active" aria-current="page" data-anno="menu-temp" data-label="暂存出库单菜单项">
+                <svg class="menu-ico"><use href="#i-doc"></use></svg><span>暂存出库单</span>
+              </span>
+              <button class="menu-item" type="button" data-scope-note="「待签收出库单」为既有页面，本次不改造。">
+                <svg class="menu-ico"><use href="#i-checkdoc"></use></svg><span>待签收出库单</span>
+              </button>
+              <button class="menu-item" type="button" data-scope-note="「已签收出库单」为既有页面，本次不改造。">
+                <svg class="menu-ico"><use href="#i-checkdoc"></use></svg><span>已签收出库单</span>
+              </button>
+              <button class="menu-item" type="button" data-scope-note="「已撤销出库」为既有页面，本次不改造。">
+                <svg class="menu-ico"><use href="#i-undo"></use></svg><span>已撤销出库</span>
+              </button>
+              <button class="menu-item" type="button" data-scope-note="「出库退回单」为既有页面，本次不改造。">
+                <svg class="menu-ico"><use href="#i-rotate"></use></svg><span>出库退回单</span>
+              </button>
+              <button class="menu-item" type="button" data-scope-note="「销售出库单」为既有页面，本次不改造。">
+                <svg class="menu-ico"><use href="#i-tag"></use></svg><span>销售出库单</span>
+              </button>
+              <button class="menu-item" type="button" data-scope-note="「产品报废出库单」为既有页面，本次不改造。">
+                <svg class="menu-ico"><use href="#i-trash"></use></svg><span>产品报废出库单</span>
+              </button>
+            </div>
+            <button class="menu-item" type="button" data-scope-note="「退货管理」不在本次原型范围。">
+              <svg class="menu-ico"><use href="#i-rotate"></use></svg><span>退货管理</span>
+              <svg class="menu-caret"><use href="#i-caret"></use></svg>
+            </button>
+            <button class="menu-item" type="button" data-scope-note="「包装关联」不在本次原型范围。">
+              <svg class="menu-ico"><use href="#i-package"></use></svg><span>包装关联</span>
+              <svg class="menu-caret"><use href="#i-caret"></use></svg>
+            </button>
+            <button class="menu-item" type="button" data-scope-note="「库存报表」不在本次原型范围。">
+              <svg class="menu-ico"><use href="#i-chart"></use></svg><span>库存报表</span>
+              <svg class="menu-caret"><use href="#i-caret"></use></svg>
+            </button>
+          </div>
+        </nav>
+        <div class="sidebar-foot">
+          <strong>演示数据已脱敏</strong>
+          页面中的名称、编号、批次、日期与人员均为虚拟数据。
+        </div>
+      </aside>
+
+      <!-- 内容区 -->
+      <main class="main">
+        <!-- 筛选区 -->
+        <section class="panel filter-panel" data-anno="filter-panel" data-label="筛选区">
+          <form id="filter-form" novalidate autocomplete="off">
+            <div class="filter-row">
+              <div class="filter-item">
+                <label class="filter-label" for="f-record">出库记录号：</label>
+                <input id="f-record" data-anno="filter-record" data-label="出库记录号输入框" class="control" type="text" placeholder="请输入出库记录号进行查询">
+              </div>
+              <div class="filter-item">
+                <label class="filter-label" for="f-batch">生产批次：</label>
+                <input id="f-batch" data-anno="filter-batch" data-label="生产批次输入框" class="control" type="text" placeholder="请输入生产批次进行查询">
+              </div>
+              <div class="filter-item">
+                <label class="filter-label" for="f-from">出库地点：</label>
+                <input id="f-from" data-anno="filter-from" data-label="出库地点输入框" class="control" type="text" placeholder="请输入出库地点进行查询">
+              </div>
+              <div class="filter-item">
+                <label class="filter-label" for="f-type">出库类型：</label>
+                <select id="f-type" data-anno="filter-type" data-label="出库类型下拉框" class="control is-empty">
+                  <option value="">请选择出库类型</option>
+                  <option value="T1">工厂出库给经销商</option>
+                  <option value="T2">工厂出库给商家</option>
+                  <option value="T3">工厂出库给线下</option>
+                  <option value="T4">经销商出库给商家</option>
+                  <option value="T5">经销商出库给线下</option>
+                </select>
+              </div>
+            </div>
+            <div class="filter-row filter-date-row">
+              <span class="filter-label">添加时间：</span>
+              <div class="date-range" data-anno="filter-date" data-label="添加时间范围">
+                <div class="date-wrap">
+                  <svg class="date-ico"><use href="#i-calendar"></use></svg>
+                  <input id="f-start" class="control date-input is-empty" type="date" aria-label="添加开始日期">
+                </div>
+                <span class="date-sep">-</span>
+                <div class="date-wrap">
+                  <svg class="date-ico"><use href="#i-calendar"></use></svg>
+                  <input id="f-end" class="control date-input is-empty" type="date" aria-label="添加结束日期">
+                </div>
+              </div>
+              <div class="filter-actions">
+                <button class="btn btn-primary" type="submit" data-anno="search-btn" data-label="搜索按钮">搜索</button>
+                <button class="btn" type="button" id="reset-btn" data-anno="reset-btn" data-label="重置按钮">重置</button>
+              </div>
+            </div>
+          </form>
+        </section>
+
+        <!-- 中间产品数据表 -->
+        <section class="panel" aria-labelledby="summary-title" data-anno="summary-panel" data-label="中间产品数据表">
+          <div class="panel-head">
+            <div class="panel-title" id="summary-title">产品数据表</div>
+            <span class="panel-sub">暂存口径 · PDA 保存累加，清空或删除扣减</span>
+            <div class="panel-meta" id="summary-meta"></div>
+          </div>
+          <div class="table-wrap" id="summary-wrap"></div>
+        </section>
+
+        <!-- 暂存出库单列表 -->
+        <section class="panel list-panel" aria-labelledby="list-title" data-anno="list-panel" data-label="暂存出库单列表">
+          <div class="list-toolbar">
+            <button class="btn btn-export" id="export-btn" type="button" data-anno="export-btn" data-label="导出按钮">
+              <svg><use href="#i-download"></use></svg><span>导出</span>
+            </button>
+            <span class="toolbar-note" id="sort-note">共 12 条 · 按添加时间倒序</span>
+          </div>
+          <div class="table-wrap" id="list-wrap" role="region" aria-live="polite"></div>
+          <div class="table-footer" id="list-footer"></div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <div class="toast-host" id="toast-host" aria-live="polite"></div>
+  <div id="modal-root"></div>
+
+  <script src="../shared/data.js"></script>
+  <script>
+  (function () {
+    'use strict';
+
+    var P = window.PROTO;
+    var PAGE_ID = 'temp-outbound-list';
+    var VALID_STATES = ['default', 'filtered', 'empty', 'loading', 'export', 'exported'];
+    var params = new URLSearchParams(window.location.search);
+    var scenario = params.get('state') || 'default';
+    if (VALID_STATES.indexOf(scenario) === -1) scenario = 'default';
+
+    var PRESETS = {
+      default: {},
+      filtered: { type: 'T5', startDate: '2026-12-29', endDate: '2026-12-30' },
+      empty: { recordNo: 'PD2026****9999' },
+      export: {},
+      exported: {}
+    };
+
+    var FILTER_KEYS = ['recordNo', 'batch', 'fromLocation', 'type', 'startDate', 'endDate'];
+
+    var state = {
+      criteria: {},
+      page: 1,
+      pageSize: 10,
+      loading: false,
+      currentState: scenario,
+      baseBeforeModal: 'default',
+      token: 0
+    };
+
+    var modalOpen = false;
+
+    var el = {
+      form: document.getElementById('filter-form'),
+      record: document.getElementById('f-record'),
+      batch: document.getElementById('f-batch'),
+      from: document.getElementById('f-from'),
+      type: document.getElementById('f-type'),
+      start: document.getElementById('f-start'),
+      end: document.getElementById('f-end'),
+      reset: document.getElementById('reset-btn'),
+      exportBtn: document.getElementById('export-btn'),
+      summaryMeta: document.getElementById('summary-meta'),
+      summaryWrap: document.getElementById('summary-wrap'),
+      listWrap: document.getElementById('list-wrap'),
+      listFooter: document.getElementById('list-footer'),
+      sortNote: document.getElementById('sort-note'),
+      modalRoot: document.getElementById('modal-root'),
+      toastHost: document.getElementById('toast-host')
+    };
+
+    function esc(value) {
+      return String(value == null ? '' : value)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function hasAnyCriteria(c) {
+      return FILTER_KEYS.some(function (k) { return Boolean(c[k]); });
+    }
+
+    function readFilters() {
+      return {
+        recordNo: el.record.value.trim(),
+        batch: el.batch.value.trim(),
+        fromLocation: el.from.value.trim(),
+        type: el.type.value,
+        startDate: el.start.value,
+        endDate: el.end.value
+      };
+    }
+
+    function fillFilters(c) {
+      var v = c || {};
+      el.record.value = v.recordNo || '';
+      el.batch.value = v.batch || '';
+      el.from.value = v.fromLocation || '';
+      el.type.value = v.type || '';
+      el.start.value = v.startDate || '';
+      el.end.value = v.endDate || '';
+      syncSelect();
+      syncDateEmpty();
+    }
+
+    function syncSelect() {
+      el.type.classList.toggle('is-empty', !el.type.value);
+    }
+
+    function syncDateEmpty() {
+      [el.start, el.end].forEach(function (node) {
+        node.classList.toggle('is-empty', !node.value);
+      });
+    }
+
+    function tagClass(typeName) {
+      if (typeName === '工厂') return 'tag-factory';
+      if (typeName === '经销商') return 'tag-dealer';
+      if (typeName === '商家') return 'tag-merchant';
+      return 'tag-offline';
+    }
+
+    function showToast(message, type, sticky) {
+      var node = document.createElement('div');
+      node.className = 'u-toast ' + (type || 'success');
+      var mark = type === 'error' ? '!' : (type === 'warning' ? '!' : '✓');
+      node.innerHTML = '<span class="toast-ico">' + mark + '</span><span>' + esc(message) + '</span>';
+      el.toastHost.appendChild(node);
+      if (!sticky) {
+        window.setTimeout(function () {
+          node.classList.add('is-leaving');
+          window.setTimeout(function () { if (node.parentNode) node.parentNode.removeChild(node); }, 210);
+        }, 3200);
+      }
+    }
+
+    function clearToasts() {
+      el.toastHost.innerHTML = '';
+    }
+
+    function queryNow() {
+      return P.queryOrders(state.criteria);
+    }
+
+    function deriveBaseState() {
+      var list = queryNow();
+      if (state.loading) return 'loading';
+      if (!hasAnyCriteria(state.criteria)) return list.length ? 'default' : 'empty';
+      return list.length ? 'filtered' : 'empty';
+    }
+
+    function notify(id) {
+      state.currentState = id;
+      try {
+        window.parent.postMessage({ source: 'proto-studio', type: 'state', pageId: PAGE_ID, state: id }, '*');
+      } catch (err) { /* 独立打开时可忽略 */ }
+    }
+
+    function notifyReady() {
+      try {
+        window.parent.postMessage({ source: 'proto-studio', type: 'ready', pageId: PAGE_ID, state: state.currentState }, '*');
+      } catch (err) { /* 独立打开时可忽略 */ }
+    }
+
+    function syncControls() {
+      var disabled = state.loading;
+      [el.record, el.batch, el.from, el.type, el.start, el.end, el.reset].forEach(function (node) {
+        node.disabled = disabled;
+      });
+      el.exportBtn.disabled = disabled || modalOpen;
+    }
+
+    /* ---------- 汇总表 ---------- */
+    function skeletonBars(widths) {
+      return widths.map(function (w) {
+        return '<td><span class="skeleton-bar" style="width:' + w + '"></span></td>';
+      }).join('');
+    }
+
+    function renderSummary() {
+      if (state.loading) {
+        el.summaryMeta.textContent = '正在汇总暂存数量…';
+        var head = '<thead><tr><th>商品ID</th><th>产品名称</th><th>产品规格</th><th>商品编码</th><th>暂存出库数量</th></tr></thead>';
+        var body = '<tbody>';
+        [0, 1, 2, 3].forEach(function (i) {
+          body += '<tr class="sk-row">' + skeletonBars(['72%', '86%', '62%', '78%', '34%']) + '</tr>';
+        });
+        body += '</tbody>';
+        el.summaryWrap.innerHTML = '<table class="data-table summary-table">' + summaryCols() + head + body + '</table>';
+        return;
+      }
+
+      var orders = queryNow();
+      var summary = P.summarizeProducts(orders);
+      var totalQty = summary.reduce(function (sum, row) { return sum + row.qty; }, 0);
+
+      if (!summary.length) {
+        el.summaryMeta.innerHTML = '按当前筛选范围汇总 · 共 <b>0</b> 个产品 · 合计 <b>0</b> 件';
+        el.summaryWrap.innerHTML =
+          '<div class="empty-block compact">' +
+            '<svg class="empty-ico"><use href="#i-inbox"></use></svg>' +
+            '<span class="empty-title">暂无产品暂存数据</span>' +
+            '<span class="empty-desc">当前筛选条件下没有可汇总的暂存产品</span>' +
+          '</div>';
+        return;
+      }
+
+      el.summaryMeta.innerHTML = '按当前筛选范围汇总 · 共 <b>' + summary.length + '</b> 个产品 · 合计 <b>' + totalQty + '</b> 件';
+
+      var rows = summary.map(function (row) {
+        return '<tr class="data-row">' +
+          '<td class="num" title="' + esc(row.productId) + '">' + esc(row.productId) + '</td>' +
+          '<td title="' + esc(row.productName) + '">' + esc(row.productName) + '</td>' +
+          '<td>' + esc(row.spec) + '</td>' +
+          '<td class="num">' + esc(row.code) + '</td>' +
+          '<td><span class="qty' + (row.qty === 0 ? ' is-zero' : '') + '">' + row.qty + '</span></td>' +
+        '</tr>';
+      }).join('');
+
+      el.summaryWrap.innerHTML =
+        '<table class="data-table summary-table" data-anno="summary-table" data-label="产品数据表表格">' +
+          summaryCols() +
+          '<thead><tr>' +
+            '<th>商品ID</th>' +
+            '<th>产品名称</th>' +
+            '<th>产品规格</th>' +
+            '<th>商品编码</th>' +
+            '<th><span class="th-tip">暂存出库数量<span class="info-dot" title="PDA 保存后累加；PDA 清空数据或删除暂存出库单后扣减。">i</span></span></th>' +
+          '</tr></thead>' +
+          '<tbody>' + rows + '</tbody>' +
+        '</table>';
+    }
+
+    function summaryCols() {
+      return '<colgroup><col class="c-id"><col class="c-name"><col class="c-spec"><col class="c-code"><col class="c-qty"></colgroup>';
+    }
+
+    /* ---------- 列表 ---------- */
+    function listCols() {
+      return '<colgroup><col class="c-no"><col class="c-rec"><col class="c-from"><col class="c-ftype"><col class="c-to"><col class="c-ttype"><col class="c-time"><col class="c-op"></colgroup>';
+    }
+
+    function listHead() {
+      return '<thead><tr><th>序号</th><th>出库记录号</th><th>出库地点</th><th>出库地点类型</th><th>入库地点</th><th>入库地点类型</th><th>添加时间</th><th>操作</th></tr></thead>';
+    }
+
+    function renderList() {
+      if (state.loading) {
+        var sk = '<thead><tr><th>序号</th><th>出库记录号</th><th>出库地点</th><th>出库地点类型</th><th>入库地点</th><th>入库地点类型</th><th>添加时间</th><th>操作</th></tr></thead><tbody>';
+        for (var i = 0; i < 8; i += 1) {
+          sk += '<tr class="sk-row">' + skeletonBars(['38%', '82%', '78%', '54%', '82%', '54%', '76%', '42%']) + '</tr>';
+        }
+        sk += '</tbody>';
+        el.listWrap.innerHTML = '<table class="data-table list-table">' + listCols() + sk + '</table>';
+        renderFooter(null);
+        return;
+      }
+
+      var orders = P.sortByAddTimeDesc(queryNow());
+      var total = orders.length;
+
+      if (!total) {
+        el.listWrap.innerHTML =
+          '<table class="data-table list-table" data-anno="list-table" data-label="暂存出库单列表表格">' +
+            listCols() + listHead() +
+            '<tbody><tr><td class="empty-cell" colspan="8">' +
+              '<div class="empty-block">' +
+                '<svg class="empty-ico"><use href="#i-inbox"></use></svg>' +
+                '<span class="empty-title">暂无暂存出库单</span>' +
+                '<span class="empty-desc">请调整筛选条件后重试，或点击「重置」查看全部暂存出库单</span>' +
+              '</div>' +
+            '</td></tr></tbody>' +
+          '</table>';
+        renderFooter(0, 1);
+        return;
+      }
+
+      var totalPages = Math.max(1, Math.ceil(total / state.pageSize));
+      if (state.page > totalPages) state.page = totalPages;
+      if (state.page < 1) state.page = 1;
+      var startIndex = (state.page - 1) * state.pageSize;
+      var rows = orders.slice(startIndex, startIndex + state.pageSize);
+      var fromState = hasAnyCriteria(state.criteria) ? 'filtered' : 'default';
+
+      var htmlRows = rows.map(function (order, idx) {
+        var detailHref = './temp-outbound-detail.html?id=' + encodeURIComponent(order.recordNo) + '&from=' + fromState;
+        return '<tr class="data-row">' +
+          '<td class="num">' + (startIndex + idx + 1) + '</td>' +
+          '<td class="num" title="' + esc(order.recordNo) + '">' + esc(order.recordNo) + '</td>' +
+          '<td title="' + esc(order.fromName) + '">' + esc(order.fromName) + '</td>' +
+          '<td><span class="tag ' + tagClass(order.fromType) + '">' + esc(order.fromType) + '</span></td>' +
+          '<td title="' + esc(order.toName) + '">' + esc(order.toName) + '</td>' +
+          '<td><span class="tag ' + tagClass(order.toType) + '">' + esc(order.toType) + '</span></td>' +
+          '<td class="num">' + esc(order.addTime.slice(0, 16)) + '</td>' +
+          '<td><a class="link-action" href="' + detailHref + '" data-anno="detail-link-' + esc(order.recordNo) + '" data-label="详情链接（' + esc(order.recordNo) + '）">详情</a></td>' +
+        '</tr>';
+      }).join('');
+
+      el.listWrap.innerHTML =
+        '<table class="data-table list-table" data-anno="list-table" data-label="暂存出库单列表表格">' +
+          listCols() + listHead() + '<tbody>' + htmlRows + '</tbody>' +
+        '</table>';
+
+      renderFooter(total, totalPages);
+    }
+
+    function renderFooter(total, totalPages) {
+      if (total === null) {
+        el.sortNote.textContent = '加载中…';
+        el.listFooter.innerHTML =
+          '<span class="table-total">正在加载暂存出库单…</span>' +
+          '<div class="pager">' +
+            '<button class="pager-btn" type="button" disabled aria-label="上一页"><svg><use href="#i-chevron-left"></use></svg></button>' +
+            '<button class="pager-btn" type="button" disabled aria-label="下一页"><svg><use href="#i-chevron-right"></use></svg></button>' +
+          '</div>';
+        return;
+      }
+
+      el.sortNote.textContent = '共 ' + total + ' 条 · 按添加时间倒序';
+      var pages = total ? totalPages : 0;
+      var pageButtons = '';
+      if (pages > 0) {
+        for (var p = 1; p <= pages; p += 1) {
+          pageButtons += '<button class="pager-btn' + (p === state.page ? ' is-active' : '') + '" type="button" data-page="' + p + '"' + (p === state.page ? ' aria-current="page"' : '') + '>' + p + '</button>';
+        }
+      }
+      var prevDisabled = pages === 0 || state.page <= 1;
+      var nextDisabled = pages === 0 || state.page >= pages;
+      var sizeOptions = [10, 20, 50].map(function (size) {
+        return '<option value="' + size + '"' + (size === state.pageSize ? ' selected' : '') + '>' + size + ' 条/页</option>';
+      }).join('');
+
+      el.listFooter.innerHTML =
+        '<span class="table-total">共 <b>' + total + '</b> 条</span>' +
+        '<div class="pager">' +
+          '<select class="control pager-size" id="page-size" aria-label="每页条数">' + sizeOptions + '</select>' +
+          '<button class="pager-btn" type="button" data-page="' + (state.page - 1) + '"' + (prevDisabled ? ' disabled' : '') + ' aria-label="上一页"><svg><use href="#i-chevron-left"></use></svg></button>' +
+          pageButtons +
+          '<button class="pager-btn" type="button" data-page="' + (state.page + 1) + '"' + (nextDisabled ? ' disabled' : '') + ' aria-label="下一页"><svg><use href="#i-chevron-right"></use></svg></button>' +
+        '</div>';
+    }
+
+    function renderAll() {
+      syncControls();
+      renderSummary();
+      renderList();
+    }
+
+    /* ---------- 导出弹窗 ---------- */
+    function buildTypeOptions() {
+      return '<option value="">请选择</option>' + P.TYPE_OPTIONS.map(function (o) {
+        return '<option value="' + esc(o.value) + '">' + esc(o.label) + '</option>';
+      }).join('');
+    }
+
+    function buildProductOptions() {
+      return '<option value="">请选择</option>' + P.PRODUCTS.map(function (p) {
+        return '<option value="' + esc(p.name) + '">' + esc(p.name) + '</option>';
+      }).join('');
+    }
+
+    function buildBatchOptions() {
+      return '<option value="">请选择</option>' + P.PRODUCTS.map(function (p) {
+        return '<option value="' + esc(p.batch) + '">' + esc(p.batch) + '</option>';
+      }).join('');
+    }
+
+    function renderModal() {
+      el.modalRoot.innerHTML =
+        '<div class="modal-mask" id="export-mask">' +
+          '<div class="modal" role="dialog" aria-modal="true" aria-labelledby="export-modal-title">' +
+            '<div class="modal-head">' +
+              '<div class="modal-title" id="export-modal-title">导出</div>' +
+              '<button class="modal-close" type="button" data-modal-close aria-label="关闭导出弹窗"><svg><use href="#i-close"></use></svg></button>' +
+            '</div>' +
+            '<form id="export-form" novalidate autocomplete="off">' +
+              '<div class="modal-body">' +
+                '<div class="form-row">' +
+                  '<label for="ex-type">出库类型：</label>' +
+                  '<div class="form-control"><select id="ex-type" class="control is-empty" data-anno="export-type" data-label="导出-出库类型">' + buildTypeOptions() + '</select></div>' +
+                '</div>' +
+                '<div class="form-row">' +
+                  '<label for="ex-from">出库地点：</label>' +
+                  '<div class="form-control"><input id="ex-from" class="control" type="text" placeholder="请输入出库地点名称" data-anno="export-from" data-label="导出-出库地点"></div>' +
+                '</div>' +
+                '<div class="form-row">' +
+                  '<label for="ex-start">添加时间：</label>' +
+                  '<div class="form-control">' +
+                    '<div class="date-range" data-anno="export-date" data-label="导出-添加时间">' +
+                      '<div class="date-wrap"><svg class="date-ico"><use href="#i-calendar"></use></svg><input id="ex-start" class="control date-input is-empty" type="date" aria-label="导出添加开始日期"></div>' +
+                      '<span class="date-sep">-</span>' +
+                      '<div class="date-wrap"><svg class="date-ico"><use href="#i-calendar"></use></svg><input id="ex-end" class="control date-input is-empty" type="date" aria-label="导出添加结束日期"></div>' +
+                    '</div>' +
+                  '</div>' +
+                '</div>' +
+                '<div class="form-row">' +
+                  '<label for="ex-product">产品名称：</label>' +
+                  '<div class="form-control"><select id="ex-product" class="control is-empty" data-anno="export-product" data-label="导出-产品名称">' + buildProductOptions() + '</select></div>' +
+                '</div>' +
+                '<div class="form-row">' +
+                  '<label for="ex-batch">生产批次：</label>' +
+                  '<div class="form-control"><select id="ex-batch" class="control is-empty" data-anno="export-batch" data-label="导出-生产批次">' + buildBatchOptions() + '</select></div>' +
+                '</div>' +
+                '<div class="form-error" id="export-error" role="alert" hidden></div>' +
+              '</div>' +
+              '<div class="modal-foot">' +
+                '<button class="btn" type="button" data-modal-close data-anno="export-cancel" data-label="导出-取消按钮">取消</button>' +
+                '<button class="btn btn-primary" type="submit" data-anno="export-confirm" data-label="导出-确定按钮">确定</button>' +
+              '</div>' +
+            '</form>' +
+          '</div>' +
+        '</div>';
+    }
+
+    function openModal() {
+      if (state.loading) return;
+      state.baseBeforeModal = deriveBaseState();
+      clearToasts();
+      modalOpen = true;
+      renderModal();
+      syncControls();
+      notify('export');
+      var first = document.getElementById('ex-type');
+      if (first) first.focus();
+    }
+
+    function closeModal() {
+      modalOpen = false;
+      el.modalRoot.innerHTML = '';
+      renderAll();
+    }
+
+    function cancelModal() {
+      if (!modalOpen) return;
+      var base = state.baseBeforeModal;
+      closeModal();
+      notify(base);
+      el.exportBtn.focus();
+    }
+
+    function setModalError(text) {
+      var node = document.getElementById('export-error');
+      if (!node) return;
+      node.textContent = text;
+      node.hidden = !text;
+    }
+
+    function confirmExport() {
+      if (!modalOpen) return;
+      var c = {
+        type: document.getElementById('ex-type').value,
+        fromLocation: document.getElementById('ex-from').value.trim(),
+        startDate: document.getElementById('ex-start').value,
+        endDate: document.getElementById('ex-end').value,
+        productName: document.getElementById('ex-product').value,
+        batch: document.getElementById('ex-batch').value
+      };
+      if (c.startDate && c.endDate && c.startDate > c.endDate) {
+        setModalError('开始时间不能晚于结束时间');
+        return;
+      }
+      var count = P.queryOrders(c).length;
+      var base = state.baseBeforeModal;
+      closeModal();
+      if (count > 0) {
+        showToast('导出成功：已生成 ' + count + ' 条暂存出库单', 'success', true);
+        notify('exported');
+      } else {
+        showToast('未找到符合条件的暂存出库单', 'warning');
+        notify(base);
+      }
+      el.exportBtn.focus();
+    }
+
+    /* ---------- 筛选与分页 ---------- */
+    function submitFilters(event) {
+      if (event) event.preventDefault();
+      if (state.loading) return;
+      var criteria = readFilters();
+      if (criteria.startDate && criteria.endDate && criteria.startDate > criteria.endDate) {
+        showToast('开始日期不能晚于结束日期', 'error');
+        return;
+      }
+      clearToasts();
+      state.token += 1;
+      var token = state.token;
+      state.criteria = criteria;
+      state.page = 1;
+      state.loading = true;
+      renderAll();
+      notify('loading');
+
+      window.setTimeout(function () {
+        if (token !== state.token) return;
+        state.loading = false;
+        renderAll();
+        notify(deriveBaseState());
+      }, 320);
+    }
+
+    function resetFilters() {
+      if (state.loading) return;
+      state.token += 1;
+      state.criteria = {};
+      state.page = 1;
+      state.loading = false;
+      fillFilters({});
+      clearToasts();
+      renderAll();
+      notify('default');
+    }
+
+    /* ---------- 事件绑定 ---------- */
+    el.form.addEventListener('submit', submitFilters);
+    el.reset.addEventListener('click', resetFilters);
+    el.type.addEventListener('change', syncSelect);
+    el.start.addEventListener('input', syncDateEmpty);
+    el.start.addEventListener('change', syncDateEmpty);
+    el.end.addEventListener('input', syncDateEmpty);
+    el.end.addEventListener('change', syncDateEmpty);
+    el.exportBtn.addEventListener('click', openModal);
+
+    el.listFooter.addEventListener('click', function (event) {
+      var btn = event.target.closest('[data-page]');
+      if (!btn || btn.disabled || state.loading) return;
+      var page = Number(btn.getAttribute('data-page'));
+      if (!page || page === state.page) return;
+      clearToasts();
+      state.page = page;
+      renderAll();
+      notify(deriveBaseState());
+    });
+
+    el.listFooter.addEventListener('change', function (event) {
+      if (event.target && event.target.id === 'page-size') {
+        clearToasts();
+        state.pageSize = Number(event.target.value);
+        state.page = 1;
+        renderAll();
+        notify(deriveBaseState());
+      }
+    });
+
+    el.modalRoot.addEventListener('click', function (event) {
+      if (event.target.closest('[data-modal-close]')) cancelModal();
+    });
+
+    el.modalRoot.addEventListener('submit', function (event) {
+      if (event.target && event.target.id === 'export-form') {
+        event.preventDefault();
+        confirmExport();
+      }
+    });
+
+    el.modalRoot.addEventListener('change', function (event) {
+      var target = event.target;
+      if (target && target.tagName === 'SELECT') {
+        target.classList.toggle('is-empty', !target.value);
+      }
+      if (target && (target.id === 'ex-start' || target.id === 'ex-end')) {
+        target.classList.toggle('is-empty', !target.value);
+        setModalError('');
+      }
+    });
+
+    el.modalRoot.addEventListener('input', function (event) {
+      if (event.target && (event.target.id === 'ex-start' || event.target.id === 'ex-end')) {
+        event.target.classList.toggle('is-empty', !event.target.value);
+        setModalError('');
+      }
+    });
+
+    document.addEventListener('keydown', function (event) {
+      if (event.key === 'Escape' && modalOpen) {
+        event.preventDefault();
+        cancelModal();
+      }
+    });
+
+    document.addEventListener('click', function (event) {
+      var scope = event.target.closest('[data-scope-note]');
+      if (!scope) return;
+      if (scope.classList.contains('menu-item') && scope.classList.contains('active')) return;
+      showToast(scope.getAttribute('data-scope-note'), 'warning');
+    });
+
+    /* ---------- 初始化 ---------- */
+    function init() {
+      fillFilters(PRESETS[scenario] || {});
+      state.criteria = readFilters();
+      state.loading = scenario === 'loading';
+      state.page = 1;
+      renderAll();
+
+      if (scenario === 'export') {
+        window.setTimeout(function () { openModal(); }, 0);
+      } else if (scenario === 'exported') {
+        var count = P.queryOrders(state.criteria).length;
+        showToast('导出成功：已生成 ' + count + ' 条暂存出库单', 'success', true);
+      }
+
+      notifyReady();
+    }
+
+    init();
+  })();
+  </script>
+  <script src="../shared/hub.js"></script>
+</body>
+</html>

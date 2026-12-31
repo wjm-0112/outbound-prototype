@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>管理中台端 · 需求原型入口 · 祈瑞溯源原型库</title>
+<style>
+  :root {
+    --blue: #1668f5;
+    --blue-d: #1d4ed8;
+    --ink: #1f2937;
+    --sub: #5b667a;
+    --mute: #8a97ab;
+    --bg: #eef1f6;
+    --card: #ffffff;
+    --line: #e3e9f2;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  body {
+    background: var(--bg);
+    color: var(--ink);
+    font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+    font-size: 14px;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+  a { color: inherit; text-decoration: none; }
+
+  /* 顶部横幅 */
+  .hero {
+    padding: 34px 20px 30px;
+    background: linear-gradient(180deg, #3f8cf5 0%, #6fa9f9 55%, #a9cdfd 100%);
+    color: #fff;
+  }
+  .hero-in { max-width: 900px; margin: 0 auto; }
+  .hero-top { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+  .back {
+    display: inline-flex; align-items: center; gap: 4px;
+    height: 26px; padding: 0 11px; border-radius: 999px;
+    background: rgba(255, 255, 255, .95); color: var(--blue-d);
+    font-size: 12px; font-weight: 700; cursor: pointer;
+    box-shadow: 0 1px 4px rgba(15, 40, 90, .12);
+  }
+  .hero-top .tag {
+    display: inline-block; padding: 3px 10px; border-radius: 999px;
+    background: rgba(255, 255, 255, .2); border: 1px solid rgba(255, 255, 255, .38);
+    font-size: 12px; font-weight: 600; letter-spacing: .04em;
+  }
+  .hero h1 { margin: 12px 0 0; font-size: 26px; font-weight: 800; letter-spacing: .01em; }
+  .hero .lead { margin: 10px 0 0; max-width: 640px; font-size: 14px; line-height: 1.75; color: rgba(255, 255, 255, .94); }
+  .hero .meta { margin-top: 14px; display: flex; flex-wrap: wrap; gap: 8px; }
+  .hero .meta span {
+    padding: 3px 10px; border-radius: 6px; background: rgba(255, 255, 255, .16);
+    font-size: 12px;
+  }
+
+  /* 主体 */
+  .wrap { max-width: 900px; margin: 0 auto; padding: 8px 20px 40px; }
+  .sec-h {
+    margin: 26px 0 12px; font-size: 15px; font-weight: 800; color: var(--ink); line-height: 1.5;
+  }
+  .sec-h em { font-style: normal; font-size: 12px; font-weight: 500; color: var(--mute); margin-left: 8px; }
+
+  /* 需求原型入口卡片 */
+  .entry {
+    display: flex; flex-direction: column;
+    background: var(--card); border-radius: 14px; padding: 18px 18px 16px;
+    box-shadow: 0 1px 3px rgba(15, 23, 42, .07);
+    transition: box-shadow .14s, transform .14s;
+    cursor: pointer;
+  }
+  .entry:hover { box-shadow: 0 8px 22px -8px rgba(22, 104, 245, .28); transform: translateY(-1px); }
+  .entry-top { display: flex; align-items: center; gap: 10px; }
+  .entry-no {
+    flex: none; width: 36px; height: 36px; border-radius: 10px;
+    background: #e7f0ff; color: var(--blue); font-size: 13px; font-weight: 800;
+    display: grid; place-items: center; font-variant-numeric: tabular-nums;
+  }
+  .entry-top h2 { margin: 0; font-size: 17px; font-weight: 800; flex: 1; min-width: 0; }
+  .entry-desc { margin: 10px 0 0; font-size: 13px; line-height: 1.75; color: var(--sub); }
+  .entry-foot {
+    margin-top: 14px; padding-top: 12px; border-top: 1px dashed var(--line);
+    display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+  }
+  .entry-meta { font-size: 12px; color: var(--mute); font-variant-numeric: tabular-nums; }
+  .entry-go {
+    display: inline-flex; align-items: center; gap: 6px;
+    height: 36px; padding: 0 16px; border-radius: 9px;
+    background: var(--blue); color: #fff; font-size: 13.5px; font-weight: 700;
+    box-shadow: 0 2px 8px rgba(22, 104, 245, .25);
+  }
+  .entry-go svg { width: 14px; height: 14px; }
+
+  .foot {
+    margin-top: 26px; padding-top: 14px; border-top: 1px solid var(--line);
+    font-size: 12px; line-height: 1.8; color: var(--mute);
+  }
+  .foot b { color: var(--sub); font-weight: 600; }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="hero-in">
+    <div class="hero-top">
+      <a class="back" href="../index.html">← 返回原型库</a>
+      <span class="tag">祈瑞溯源原型库 · 管理中台端</span>
+    </div>
+    <h1>管理中台端 · 需求原型</h1>
+    <p class="lead">本页汇总管理中台端已上线的需求原型，点击下方入口打开对应原型。原型为完整管理台页面，按电脑屏幕自适应铺满，可直接筛选、导出与查看详情。</p>
+    <div class="meta">
+      <span>1 个需求原型</span><span>页面内数据均为演示数据</span>
+    </div>
+  </div>
+</header>
+
+<div class="wrap">
+
+  <div class="sec-h">需求原型入口 <em>点击入口打开具体原型</em></div>
+
+  <a class="entry" href="pages/temp-outbound-list.html">
+    <div class="entry-top">
+      <span class="entry-no">01</span>
+      <h2>暂存出库单</h2>
+    </div>
+    <p class="entry-desc">防窜 / 出库管理下新增「暂存出库单」：按出库记录号、生产批次、出库地点、出库类型与添加时间筛选；上方为暂存数量汇总的产品数据表，下方为暂存出库单列表；支持条件导出，列表「详情」进入只读详情页，查看基本信息、产品信息与盒码明细。</p>
+    <div class="entry-foot">
+      <span class="entry-meta">更新：2026-12-31</span>
+      <span class="entry-go">打开原型
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+      </span>
+    </div>
+  </a>
+
+  <div class="foot">
+    <b>说明：</b>本页为 管理中台端 需求原型入口页，原型内所有企业名称、单据编号、产品、批次、盒码与人员均为演示数据；页面为纯静态文件，无需后端即可点击流转。
+  </div>
+
+</div>
+</body>
+</html>

@@ -1,0 +1,453 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>暂存出库单详情 - 溯源平台</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%232d63d5'/%3E%3Cpath d='M10 16h12M16 10v12' stroke='%23fff' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="../shared/admin.css">
+  <link rel="stylesheet" href="../shared/hub.css">
+</head>
+<body class="admin">
+  <!-- 图标符号 -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="i-brand" viewBox="0 0 24 24"><path d="M12 2.5 20 7v10l-8 4.5L4 17V7l8-4.5Z"/><path d="M4.4 7.2 12 11.6l7.6-4.4M12 11.6v9.4"/><path d="m8 4.8 8 4.6"/></symbol>
+    <symbol id="i-box" viewBox="0 0 16 16"><path d="M8 1.8 13.4 4.7v6.6L8 14.2 2.6 11.3V4.7L8 1.8Z"/><path d="M2.8 4.8 8 7.8l5.2-3M8 7.8v6.2"/></symbol>
+    <symbol id="i-qr" viewBox="0 0 16 16"><rect x="2.2" y="2.2" width="4.4" height="4.4" rx=".5"/><rect x="9.4" y="2.2" width="4.4" height="4.4" rx=".5"/><rect x="2.2" y="9.4" width="4.4" height="4.4" rx=".5"/><path d="M9.6 9.6h1.8v1.8H9.6zM12.2 9.6h1.6M12.2 12.2h1.6v1.6h-1.6zM9.6 12.4v1.4"/></symbol>
+    <symbol id="i-shield" viewBox="0 0 16 16"><path d="M8 1.7 13 3.5v4.2c0 3.1-2.1 5.2-5 6.5-2.9-1.3-5-3.4-5-6.5V3.5L8 1.7Z"/><path d="m5.6 7.9 1.7 1.7 3.2-3.4"/></symbol>
+    <symbol id="i-in" viewBox="0 0 16 16"><path d="M8 2.2v7.7m0 0L5.3 7.2M8 9.9l2.7-2.7M3.2 13.4h9.6"/></symbol>
+    <symbol id="i-out" viewBox="0 0 16 16"><path d="M8 10V2.3m0 0L5.3 5M8 2.3 10.7 5M3.2 13.4h9.6"/></symbol>
+    <symbol id="i-doc" viewBox="0 0 16 16"><path d="M3.6 1.9h5.6l3.2 3.2v9H3.6v-12Z"/><path d="M9.1 1.9v3.3h3.3M6 8h4M6 10.4h4"/></symbol>
+    <symbol id="i-checkdoc" viewBox="0 0 16 16"><path d="M3.6 1.9h5.6l3.2 3.2v9H3.6v-12Z"/><path d="M9.1 1.9v3.3h3.3"/><path d="m5.8 9.3 1.5 1.5 2.8-3"/></symbol>
+    <symbol id="i-undo" viewBox="0 0 16 16"><path d="M6.1 3.1 3.2 6l2.9 2.9"/><path d="M3.4 6h5.3a3.7 3.7 0 0 1 0 7.4H5.6"/></symbol>
+    <symbol id="i-rotate" viewBox="0 0 16 16"><path d="M3.1 8a4.9 4.9 0 1 0 1.6-3.6L3.1 5.9"/><path d="M3.1 2.7v3.2h3.2"/></symbol>
+    <symbol id="i-tag" viewBox="0 0 16 16"><path d="M2.2 2.6h5.1l6.5 6.5-4.7 4.7-6.5-6.5V2.6Z"/><circle cx="5" cy="5.1" r=".8"/></symbol>
+    <symbol id="i-trash" viewBox="0 0 16 16"><path d="M2.9 4.4h10.2M5.8 4.4V2.9h4.4v1.5M4.4 4.4l.6 8.7h6l.6-8.7M6.8 7v3.7M9.2 7v3.7"/></symbol>
+    <symbol id="i-package" viewBox="0 0 16 16"><path d="M2.6 5.1 8 2.4l5.4 2.7v5.9L8 13.7l-5.4-2.7V5.1Z"/><path d="M2.8 5.2 8 7.8l5.2-2.6M8 7.8v5.8M5.3 3.8 10.7 6.4v2.6"/></symbol>
+    <symbol id="i-chart" viewBox="0 0 16 16"><path d="M2.4 13.6h11.2M4.6 11.2V8.3M8 11.2V4.6M11.4 11.2V6.6"/></symbol>
+    <symbol id="i-caret" viewBox="0 0 16 16"><path d="m3.7 6 4.3 4.4L12.3 6"/></symbol>
+    <symbol id="i-menu" viewBox="0 0 16 16"><path d="M2.4 4h11.2M2.4 8h11.2M2.4 12h11.2"/></symbol>
+    <symbol id="i-inbox" viewBox="0 0 16 16"><path d="M2.3 8.8 4.2 3h7.6l1.9 5.8v3.7H2.3V8.8Z"/><path d="M2.3 8.8h3.4l.8 1.7h3l.8-1.7h3.4"/></symbol>
+    <symbol id="i-close" viewBox="0 0 16 16"><path d="m4 4 8 8M12 4l-8 8"/></symbol>
+  </svg>
+
+  <div class="app">
+    <header class="topbar">
+      <div class="brand">
+        <span class="brand-icon"><svg><use href="#i-brand"></use></svg></span>
+        <span class="brand-name">溯源平台</span>
+      </div>
+      <div class="topbar-main">
+        <button class="hamburger" type="button" aria-label="菜单" data-scope-note="原型侧边栏保持展开；真实系统中由若依布局控制收起与展开。">
+          <svg fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><use href="#i-menu"></use></svg>
+        </button>
+        <nav class="breadcrumb" aria-label="面包屑">
+          <span>防窜</span><span class="sep">/</span><span>出库管理</span><span class="sep">/</span><span class="current">暂存出库单详情</span>
+        </nav>
+        <div class="top-right">
+          <span class="env-chip">原型演示 · 脱敏数据</span>
+          <span class="avatar">管</span>
+          <span class="user-name">管理员</span>
+        </div>
+      </div>
+    </header>
+
+    <div class="app-body">
+      <aside class="sidebar" aria-label="功能菜单">
+        <nav class="menu">
+          <button class="menu-item" type="button" data-scope-note="原型仅覆盖「暂存出库单」相关页面，「商品批次管理」未展开。">
+            <svg class="menu-ico"><use href="#i-box"></use></svg><span>商品批次管理</span>
+            <svg class="menu-caret"><use href="#i-caret"></use></svg>
+          </button>
+          <button class="menu-item" type="button" data-scope-note="原型仅覆盖「暂存出库单」相关页面，「二维码」未展开。">
+            <svg class="menu-ico"><use href="#i-qr"></use></svg><span>二维码</span>
+            <svg class="menu-caret"><use href="#i-caret"></use></svg>
+          </button>
+
+          <button class="menu-item is-open has-open-child" type="button" aria-expanded="true" data-scope-note="「防窜」为当前展开的一级菜单。">
+            <svg class="menu-ico"><use href="#i-shield"></use></svg><span>防窜</span>
+            <svg class="menu-caret"><use href="#i-caret"></use></svg>
+          </button>
+          <div class="menu-sub">
+            <button class="menu-item" type="button" data-scope-note="「入库管理」不在本次原型范围。">
+              <svg class="menu-ico"><use href="#i-in"></use></svg><span>入库管理</span>
+              <svg class="menu-caret"><use href="#i-caret"></use></svg>
+            </button>
+            <button class="menu-item is-open has-open-child" type="button" aria-expanded="true" data-scope-note="「出库管理」为当前展开的二级菜单。">
+              <svg class="menu-ico"><use href="#i-out"></use></svg><span>出库管理</span>
+              <svg class="menu-caret"><use href="#i-caret"></use></svg>
+            </button>
+            <div class="menu-sub">
+              <a class="menu-item active" aria-current="page" href="./temp-outbound-list.html" data-anno="menu-temp" data-label="暂存出库单菜单项">
+                <svg class="menu-ico"><use href="#i-doc"></use></svg><span>暂存出库单</span>
+              </a>
+              <button class="menu-item" type="button" data-scope-note="「待签收出库单」为既有页面，本次不改造。">
+                <svg class="menu-ico"><use href="#i-checkdoc"></use></svg><span>待签收出库单</span>
+              </button>
+              <button class="menu-item" type="button" data-scope-note="「已签收出库单」为既有页面，本次不改造。">
+                <svg class="menu-ico"><use href="#i-checkdoc"></use></svg><span>已签收出库单</span>
+              </button>
+              <button class="menu-item" type="button" data-scope-note="「已撤销出库」为既有页面，本次不改造。">
+                <svg class="menu-ico"><use href="#i-undo"></use></svg><span>已撤销出库</span>
+              </button>
+              <button class="menu-item" type="button" data-scope-note="「出库退回单」为既有页面，本次不改造。">
+                <svg class="menu-ico"><use href="#i-rotate"></use></svg><span>出库退回单</span>
+              </button>
+              <button class="menu-item" type="button" data-scope-note="「销售出库单」为既有页面，本次不改造。">
+                <svg class="menu-ico"><use href="#i-tag"></use></svg><span>销售出库单</span>
+              </button>
+              <button class="menu-item" type="button" data-scope-note="「产品报废出库单」为既有页面，本次不改造。">
+                <svg class="menu-ico"><use href="#i-trash"></use></svg><span>产品报废出库单</span>
+              </button>
+            </div>
+            <button class="menu-item" type="button" data-scope-note="「退货管理」不在本次原型范围。">
+              <svg class="menu-ico"><use href="#i-rotate"></use></svg><span>退货管理</span>
+              <svg class="menu-caret"><use href="#i-caret"></use></svg>
+            </button>
+            <button class="menu-item" type="button" data-scope-note="「包装关联」不在本次原型范围。">
+              <svg class="menu-ico"><use href="#i-package"></use></svg><span>包装关联</span>
+              <svg class="menu-caret"><use href="#i-caret"></use></svg>
+            </button>
+            <button class="menu-item" type="button" data-scope-note="「库存报表」不在本次原型范围。">
+              <svg class="menu-ico"><use href="#i-chart"></use></svg><span>库存报表</span>
+              <svg class="menu-caret"><use href="#i-caret"></use></svg>
+            </button>
+          </div>
+        </nav>
+        <div class="sidebar-foot">
+          <strong>演示数据已脱敏</strong>
+          页面中的名称、编号、批次、日期与人员均为虚拟数据。
+        </div>
+      </aside>
+
+      <main class="main" id="detail-root" aria-live="polite"></main>
+    </div>
+  </div>
+
+  <div class="toast-host" id="toast-host" aria-live="polite"></div>
+  <div id="modal-root"></div>
+
+  <script src="../shared/data.js"></script>
+  <script>
+  (function () {
+    'use strict';
+
+    var P = window.PROTO;
+    var PAGE_ID = 'temp-outbound-detail';
+    var VALID_STATES = ['default', 'boxes', 'cleared', 'loading', 'not-found'];
+    var BACK_STATES = ['default', 'filtered', 'empty'];
+    var params = new URLSearchParams(window.location.search);
+    var stateId = params.get('state') || 'default';
+    if (VALID_STATES.indexOf(stateId) === -1) stateId = 'default';
+    var fromState = params.get('from') || 'default';
+    if (BACK_STATES.indexOf(fromState) === -1) fromState = 'default';
+    var recordNo = params.get('id') || P.DEFAULT_DETAIL_ID;
+    var root = document.getElementById('detail-root');
+    var toastHost = document.getElementById('toast-host');
+    var modalRoot = document.getElementById('modal-root');
+    var currentOrder = null;
+    var modalOpen = false;
+
+    function esc(value) {
+      return String(value == null ? '' : value)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function backHref() {
+      return './temp-outbound-list.html?state=' + encodeURIComponent(fromState);
+    }
+
+    function showToast(message) {
+      var node = document.createElement('div');
+      node.className = 'u-toast warning';
+      node.innerHTML = '<span class="toast-ico">!</span><span>' + esc(message) + '</span>';
+      toastHost.appendChild(node);
+      window.setTimeout(function () {
+        node.classList.add('is-leaving');
+        window.setTimeout(function () { if (node.parentNode) node.parentNode.removeChild(node); }, 210);
+      }, 3000);
+    }
+
+    function typeTagClass(type) {
+      return (type === 'T4' || type === 'T5') ? 'tag-dealer-type' : 'tag-factory-type';
+    }
+
+    function backButton(extraDisabled) {
+      if (extraDisabled) {
+        return '<div class="detail-actions"><button class="btn" type="button" disabled>返回</button></div>';
+      }
+      return '<div class="detail-actions"><a class="btn" href="' + backHref() + '" data-anno="back-btn" data-label="返回按钮">返回</a></div>';
+    }
+
+    function notifyReady(finalState) {
+      try {
+        window.parent.postMessage({ source: 'proto-studio', type: 'ready', pageId: PAGE_ID, state: finalState }, '*');
+      } catch (err) { /* 独立打开时可忽略 */ }
+    }
+
+    function skeletonBar(width) {
+      return '<span class="skeleton-bar" style="width:' + width + '"></span>';
+    }
+
+    /**
+     * 产品信息区标题行：标题 + 已录入盒码数 + 查看详情按钮，最右侧为产品批次数。
+     */
+    function productHead(boxTotal, batchCount, cleared, loading) {
+      var countHtml;
+      var btnHtml;
+      var batchHtml;
+      if (loading) {
+        countHtml = '<span class="section-meta is-inline sk-inline">' + skeletonBar('84px') + '</span>';
+        btnHtml = '<button class="btn btn-soft btn-sm btn-box-detail" type="button" disabled>查看详情</button>';
+        batchHtml = '<span class="section-meta sk-inline">' + skeletonBar('96px') + '</span>';
+      } else {
+        countHtml = '<span class="section-meta is-inline" data-anno="detail-box-count" data-label="已录入盒码数">已录入 <b>' + boxTotal + '</b> 个盒码</span>';
+        btnHtml = cleared
+          ? '<button class="btn btn-soft btn-sm btn-box-detail" type="button" disabled title="PDA 已清空产品明细，暂无盒码可查看" data-anno="detail-box-btn" data-label="产品信息-查看详情按钮">查看详情</button>'
+          : '<button class="btn btn-soft btn-sm btn-box-detail" type="button" data-box-open aria-haspopup="dialog" aria-expanded="false" data-anno="detail-box-btn" data-label="产品信息-查看详情按钮">查看详情</button>';
+        batchHtml = '<span class="section-meta" data-anno="detail-product-count" data-label="产品批次数">共 <b>' + batchCount + '</b> 个产品批次</span>';
+      }
+      return '<div class="section-head" data-anno="detail-product-head" data-label="产品信息标题行">' +
+        '<div class="section-title">产品信息</div>' + countHtml + btnHtml + batchHtml +
+      '</div>';
+    }
+
+    function renderLoading() {
+      var infoRows = '';
+      [58, 72, 80, 64, 68, 46].forEach(function (w) {
+        infoRows += '<div class="sk-detail-row"><span class="sk-label">' + skeletonBar(w + '%') + '</span><span class="sk-value"></span></div>';
+      });
+      var skBody = '';
+      for (var r = 0; r < 3; r += 1) {
+        skBody += '<tr class="sk-row">' +
+          '<td>' + skeletonBar('40%') + '</td>' +
+          '<td>' + skeletonBar('72%') + '</td>' +
+          '<td>' + skeletonBar('84%') + '</td>' +
+          '<td>' + skeletonBar('62%') + '</td>' +
+          '<td>' + skeletonBar('78%') + '</td>' +
+          '<td>' + skeletonBar('78%') + '</td>' +
+          '<td>' + skeletonBar('68%') + '</td>' +
+        '</tr>';
+      }
+      root.innerHTML =
+        '<div class="detail-wrap">' +
+          '<section class="panel detail-panel" data-anno="detail-skeleton" data-label="详情骨架屏">' +
+            '<div class="detail-head"><div class="panel-title">暂存出库单详情</div><span class="head-hint">正在加载单据…</span></div>' +
+            '<div class="detail-section">' +
+              '<div class="section-head"><div class="section-title">基本信息</div></div>' +
+              '<div class="sk-detail-grid">' + infoRows + '</div>' +
+            '</div>' +
+            '<div class="detail-section">' +
+              '<div class="section-head"><div class="section-title">产品信息</div><span class="section-meta is-inline sk-inline">' + skeletonBar('84px') + '</span><button class="btn btn-soft btn-sm btn-box-detail" type="button" disabled>查看详情</button><span class="section-meta sk-inline">' + skeletonBar('96px') + '</span></div>' +
+              '<div class="table-wrap"><table class="data-table detail-table">' + detailCols() +
+                '<thead><tr><th>序号</th><th>生产批次</th><th>产品名称</th><th>产品规格</th><th>有效日期</th><th>生产日期</th><th>商品编码</th></tr></thead>' +
+                '<tbody>' + skBody + '</tbody>' +
+              '</table></div>' +
+            '</div>' +
+          '</section>' +
+          backButton(true) +
+        '</div>';
+    }
+
+    function detailCols() {
+      return '<colgroup><col class="d-seq"><col class="d-batch"><col class="d-name"><col class="d-spec"><col class="d-exp"><col class="d-prod"><col class="d-code"></colgroup>';
+    }
+
+    function renderNotFound() {
+      root.innerHTML =
+        '<div class="detail-wrap">' +
+          '<section class="panel detail-panel" data-anno="detail-not-found" data-label="记录不存在提示">' +
+            '<div class="detail-empty">' +
+              '<svg class="empty-ico"><use href="#i-inbox"></use></svg>' +
+              '<div class="empty-title">未找到该暂存出库单</div>' +
+              '<div class="empty-desc">记录可能已被 PDA 删除，或链接中的出库记录号不存在。</div>' +
+              '<a class="btn" href="' + backHref() + '" data-anno="back-btn" data-label="返回列表按钮">返回列表</a>' +
+            '</div>' +
+          '</section>' +
+        '</div>';
+    }
+
+    function renderDetail(order, cleared) {
+      currentOrder = order;
+      var products = cleared ? [] : order.items.filter(function (item) { return item.qty > 0; });
+      var boxTotal = cleared ? 0 : P.countBoxes(order);
+      var productHtml;
+
+      if (!products.length) {
+        productHtml =
+          '<div class="empty-block compact" data-anno="detail-product-empty" data-label="产品信息空状态">' +
+            '<svg class="empty-ico"><use href="#i-inbox"></use></svg>' +
+            '<span class="empty-title">该暂存出库单暂无产品明细</span>' +
+            '<span class="empty-desc">PDA 已清空数据，对应产品的暂存出库数量已同步扣减；单据仍保留，可在 PDA 重新保存或删除。</span>' +
+          '</div>';
+      } else {
+        var rows = products.map(function (item, index) {
+          return '<tr class="data-row">' +
+            '<td class="num">' + (index + 1) + '</td>' +
+            '<td class="num">' + esc(item.batch) + '</td>' +
+            '<td title="' + esc(item.productName) + '">' + esc(item.productName) + '</td>' +
+            '<td>' + esc(item.spec) + '</td>' +
+            '<td class="num">' + esc(item.expDate) + '</td>' +
+            '<td class="num">' + esc(item.prodDate) + '</td>' +
+            '<td class="num">' + esc(item.code) + '</td>' +
+          '</tr>';
+        }).join('');
+        productHtml =
+          '<div class="table-wrap">' +
+            '<table class="data-table detail-table" data-anno="detail-product-table" data-label="产品信息表格">' +
+              detailCols() +
+              '<thead><tr><th>序号</th><th>生产批次</th><th>产品名称</th><th>产品规格</th><th>有效日期</th><th>生产日期</th><th>商品编码</th></tr></thead>' +
+              '<tbody>' + rows + '</tbody>' +
+            '</table>' +
+          '</div>';
+      }
+
+      var hint = cleared ? '只读查看 · PDA 已清空产品明细' : '只读查看 · 单据由 PDA 暂存生成';
+
+      root.innerHTML =
+        '<div class="detail-wrap">' +
+          '<section class="panel detail-panel" data-anno="detail-card" data-label="暂存出库单详情卡片">' +
+            '<div class="detail-head">' +
+              '<div class="panel-title">暂存出库单详情</div>' +
+              '<span class="head-hint">' + hint + '</span>' +
+            '</div>' +
+            '<div class="detail-section">' +
+              '<div class="section-head">' +
+                '<div class="section-title">基本信息</div>' +
+                '<span class="section-meta">记录号 ' + esc(order.recordNo) + '</span>' +
+              '</div>' +
+              '<div class="info-grid" data-anno="detail-info" data-label="基本信息区">' +
+                '<div class="info-row"><span class="info-label">出库记录号：</span><div class="readonly-value is-record" data-anno="detail-record" data-label="详情-出库记录号">' + esc(order.recordNo) + '</div></div>' +
+                '<div class="info-row"><span class="info-label">出库类型：</span><div class="info-value-tag" data-anno="detail-type" data-label="详情-出库类型"><span class="tag ' + typeTagClass(order.type) + '">' + esc(order.typeName) + '</span></div></div>' +
+                '<div class="info-row"><span class="info-label">入库地点：</span><div class="readonly-value" title="' + esc(order.toName) + '" data-anno="detail-to" data-label="详情-入库地点">' + esc(order.toName) + '</div></div>' +
+                '<div class="info-row"><span class="info-label">出库地点：</span><div class="readonly-value" title="' + esc(order.fromName) + '" data-anno="detail-from" data-label="详情-出库地点">' + esc(order.fromName) + '</div></div>' +
+                '<div class="info-row"><span class="info-label">添加时间：</span><div class="readonly-value is-record" data-anno="detail-time" data-label="详情-添加时间">' + esc(order.addTime) + '</div></div>' +
+                '<div class="info-row"><span class="info-label">添加人：</span><div class="readonly-value" data-anno="detail-creator" data-label="详情-添加人">' + esc(order.creator) + '</div></div>' +
+              '</div>' +
+            '</div>' +
+            '<div class="detail-section">' +
+              productHead(boxTotal, products.length, cleared, false) +
+              productHtml +
+            '</div>' +
+          '</section>' +
+          backButton(false) +
+        '</div>';
+    }
+
+    /* ---------- 盒码明细弹窗 ---------- */
+    function renderBoxModal(order, boxes) {
+      var rows = boxes.map(function (box) {
+        return '<tr class="data-row">' +
+          '<td class="num">' + box.seq + '</td>' +
+          '<td class="num">' + esc(box.boxCode) + '</td>' +
+          '<td title="' + esc(box.productName) + '">' + esc(box.productName) + '</td>' +
+          '<td class="num">' + esc(box.batch) + '</td>' +
+          '<td>' + esc(box.spec) + '</td>' +
+          '<td class="num">' + esc(box.code) + '</td>' +
+        '</tr>';
+      }).join('');
+      modalRoot.innerHTML =
+        '<div class="modal-mask" id="box-mask">' +
+          '<div class="modal is-wide" role="dialog" aria-modal="true" aria-labelledby="box-modal-title" data-anno="box-modal" data-label="盒码明细弹窗">' +
+            '<div class="modal-head">' +
+              '<div class="modal-title" id="box-modal-title">盒码明细</div>' +
+              '<button class="modal-close" type="button" data-box-close aria-label="关闭盒码明细"><svg><use href="#i-close"></use></svg></button>' +
+            '</div>' +
+            '<div class="modal-body">' +
+              '<div class="box-summary">出库记录号 <b>' + esc(order.recordNo) + '</b><span class="dot">·</span>已录入 <b>' + boxes.length + '</b> 个盒码</div>' +
+              '<div class="box-table-wrap">' +
+                '<table class="data-table box-table" data-anno="box-table" data-label="盒码明细表格">' +
+                  '<colgroup><col class="b-seq"><col class="b-code"><col class="b-name"><col class="b-batch"><col class="b-spec"><col class="b-pcode"></colgroup>' +
+                  '<thead><tr><th>序号</th><th>盒码</th><th>产品名称</th><th>生产批次</th><th>产品规格</th><th>商品编码</th></tr></thead>' +
+                  '<tbody>' + rows + '</tbody>' +
+                '</table>' +
+              '</div>' +
+            '</div>' +
+            '<div class="modal-foot">' +
+              '<button class="btn" type="button" data-box-close data-anno="box-close" data-label="盒码弹窗-关闭按钮">关闭</button>' +
+            '</div>' +
+          '</div>' +
+        '</div>';
+    }
+
+    function openBoxModal() {
+      if (!currentOrder || modalOpen) return;
+      var boxes = P.boxCodesFor(currentOrder);
+      if (!boxes.length) return;
+      modalOpen = true;
+      renderBoxModal(currentOrder, boxes);
+      var trigger = document.querySelector('[data-box-open]');
+      if (trigger) trigger.setAttribute('aria-expanded', 'true');
+      var closeBtn = modalRoot.querySelector('.modal-close');
+      if (closeBtn) closeBtn.focus();
+    }
+
+    function closeBoxModal() {
+      if (!modalOpen) return;
+      modalOpen = false;
+      modalRoot.innerHTML = '';
+      var trigger = document.querySelector('[data-box-open]');
+      if (trigger) {
+        trigger.setAttribute('aria-expanded', 'false');
+        trigger.focus();
+      }
+      if (stateId === 'boxes') notifyReady('default');
+    }
+
+    function init() {
+      var finalState = stateId;
+
+      if (stateId === 'loading') {
+        renderLoading();
+      } else if (stateId === 'not-found') {
+        renderNotFound();
+      } else {
+        var order = P.findOrder(recordNo);
+        if (!order) {
+          finalState = 'not-found';
+          renderNotFound();
+        } else {
+          renderDetail(order, stateId === 'cleared');
+          if (stateId === 'boxes') openBoxModal();
+        }
+      }
+
+      notifyReady(finalState);
+
+      document.addEventListener('click', function (event) {
+        if (event.target.closest('[data-box-open]')) {
+          openBoxModal();
+          return;
+        }
+        if (event.target.closest('[data-box-close]')) {
+          closeBoxModal();
+          return;
+        }
+        if (event.target && event.target.id === 'box-mask') {
+          closeBoxModal();
+          return;
+        }
+        var scope = event.target.closest('[data-scope-note]');
+        if (!scope) return;
+        if (scope.classList.contains('menu-item') && scope.classList.contains('active')) return;
+        showToast(scope.getAttribute('data-scope-note'));
+      });
+
+      document.addEventListener('keydown', function (event) {
+        if (event.key === 'Escape' && modalOpen) {
+          event.preventDefault();
+          closeBoxModal();
+        }
+      });
+    }
+
+    init();
+  })();
+  </script>
+  <script src="../shared/hub.js"></script>
+</body>
+</html>

@@ -13,7 +13,7 @@
 | 端口 | 状态 | 端口入口页 | 需求原型 |
 |---|---|---|---|
 | PDA端 | 已上线 1 个需求原型 | [`outbound-scan-hold/index.html`](outbound-scan-hold/index.html) | 01 出库给商家 · 扫码暂存（v14） |
-| 管理中台端 | 待补充 | — | — |
+| 管理中台端 | 已上线 1 个需求原型 | [`temp-outbound/index.html`](temp-outbound/index.html) | 01 暂存出库单 |
 
 ## 目录结构
 
@@ -22,15 +22,20 @@
 ├─ index.html             门户：端口卡片（PDA端 / 管理中台端）
 ├─ .nojekyll              跳过 GitHub Pages 的 Jekyll 构建
 ├─ .gitattributes         统一 LF 换行
-└─ outbound-scan-hold/    PDA端入口页 + 需求原型 01 · 出库给商家 · 扫码暂存（v14）
-   ├─ index.html          该入口页承载：承载 PDA端 的「需求原型入口」列表（当前 1 个入口）+ 文档入口
-   ├─ pages/              5 个页面（01-home / 02-merchant-select / 03-drafts / 05-history / 06-history-detail）
-   ├─ pda.css · tokens.css
-   ├─ DELIVERY.md         交付说明（打开方式 / 核心口径 / 接口建议 / 待对齐事项）
-   ├─ prototype-plan.md   需求口径与流程、接口细则
-   ├─ README.md           该需求原型的版本记录
-   ├─ project.json        页面 / 模块索引（含 port 字段）
-   └─ tools/              本地预览器（preview-server / viewer / runtime）
+├─ outbound-scan-hold/    PDA端入口页 + 需求原型 01 · 出库给商家 · 扫码暂存（v14）
+│  ├─ index.html          该入口页承载：承载 PDA端 的「需求原型入口」列表（当前 1 个入口）+ 文档入口
+│  ├─ pages/              5 个页面（01-home / 02-merchant-select / 03-drafts / 05-history / 06-history-detail）
+│  ├─ pda.css · tokens.css
+│  ├─ DELIVERY.md         交付说明（打开方式 / 核心口径 / 接口建议 / 待对齐事项）
+│  ├─ prototype-plan.md   需求口径与流程、接口细则
+│  ├─ README.md           该需求原型的版本记录
+│  ├─ project.json        页面 / 模块索引（含 port 字段）
+│  └─ tools/              本地预览器（preview-server / viewer / runtime）
+└─ temp-outbound/         管理中台端入口页 + 需求原型 01 · 暂存出库单
+   ├─ index.html          管理中台端「需求原型入口」页（当前 1 个入口），链接到列表页
+   ├─ pages/              2 个页面：temp-outbound-list（暂存出库单列表）/ temp-outbound-detail（暂存出库单详情）
+   ├─ shared/             admin.css（若依风格样式，含桌面屏幕适配）/ data.js（脱敏虚拟数据）/ hub.css · hub.js（原型库导航条）
+   └─ README.md           该需求原型的访问与交互说明
 ```
 
 ## 约定

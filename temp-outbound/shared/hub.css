@@ -1,0 +1,47 @@
+/* 原型库导航条：仅随仓库发布，独立打开原型页时使用（iframe 嵌入时不加载） */
+.hub-bar {
+  position: sticky;
+  top: 0;
+  z-index: 80;
+  height: 38px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 0 16px;
+  border-bottom: 1px solid #e3e9f2;
+  background: #fff;
+  box-shadow: 0 1px 2px rgba(15, 23, 42, .04);
+  color: #64748b;
+  font-family: var(--font);
+  font-size: 12.5px;
+  line-height: 1;
+}
+.hub-bar-l,
+.hub-bar-r {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  white-space: nowrap;
+}
+.hub-bar-brand { color: #1f2937; font-weight: 800; letter-spacing: .01em; }
+.hub-bar-sep { color: #cbd5e1; }
+.hub-bar a { color: #1d4ed8; font-weight: 600; text-decoration: none; }
+.hub-bar a:hover { text-decoration: underline; }
+.hub-bar-cur { color: #334155; font-weight: 600; overflow: hidden; text-overflow: ellipsis; }
+.hub-bar-back {
+  display: inline-flex;
+  align-items: center;
+  height: 26px;
+  padding: 0 10px;
+  border-radius: 6px;
+  background: #f1f5fb;
+}
+.hub-bar-back:hover { background: #e3ecfb; text-decoration: none !important; }
+html.has-hub .app-body { min-height: calc(100vh - 94px); }
+
+@media (max-width: 720px) {
+  .hub-bar { padding: 0 10px; font-size: 12px; }
+  .hub-bar-brand { display: none; }
+}

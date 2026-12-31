@@ -1,0 +1,462 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>原型预览</title>
+<style>
+  * { box-sizing: border-box; }
+  html, body { margin: 0; height: 100%; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", system-ui, sans-serif;
+    color: #0f172a; background: #eef2f7; overflow: hidden;
+  }
+  button { font-family: inherit; }
+
+  .topbar {
+    height: 56px; padding: 0 18px;
+    display: flex; align-items: center; gap: 14px;
+    background: #fff; border-bottom: 1px solid #e2e8f0;
+  }
+  .brand { display: flex; align-items: baseline; gap: 10px; min-width: 0; }
+  .brand b { font-size: 16px; font-weight: 700; white-space: nowrap; }
+  .brand span { font-size: 12px; color: #94a3b8; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .seg {
+    margin-left: auto; display: inline-flex; padding: 3px; gap: 2px;
+    background: #f1f5f9; border-radius: 9px;
+  }
+  .seg button {
+    height: 30px; padding: 0 14px; border: 0; border-radius: 7px;
+    background: transparent; font-size: 13px; color: #475569; cursor: pointer;
+  }
+  .seg button.on { background: #fff; color: #0f172a; font-weight: 600; box-shadow: 0 1px 2px rgba(15,23,42,.1); }
+  .top-hint { font-size: 12px; color: #94a3b8; }
+
+  .app { display: flex; height: calc(100% - 56px); }
+
+  .sidebar {
+    width: 220px; flex: none; background: #fff; border-right: 1px solid #e2e8f0;
+    overflow-y: auto; padding: 14px 10px 24px;
+  }
+  .mod-label {
+    padding: 10px 8px 6px; font-size: 11px; color: #94a3b8;
+    letter-spacing: .04em; font-weight: 600;
+  }
+  .mod-label:first-child { padding-top: 2px; }
+  .page-btn {
+    width: 100%; text-align: left; border: 0; background: transparent;
+    padding: 9px 10px; border-radius: 9px; cursor: pointer;
+    display: block; margin-bottom: 2px;
+  }
+  .page-btn .no {
+    display: inline-block; min-width: 22px; font-size: 11px; color: #94a3b8;
+    font-variant-numeric: tabular-nums;
+  }
+  .page-btn .t { font-size: 13.5px; color: #334155; font-weight: 500; }
+  .page-btn .sc { display: block; margin: 3px 0 0 22px; font-size: 11px; color: #94a3b8; }
+  .page-btn:hover { background: #f8fafc; }
+  .page-btn.on { background: #eff5ff; }
+  .page-btn.on .t { color: #1d4ed8; font-weight: 600; }
+  .page-btn.on .no, .page-btn.on .sc { color: #60a5fa; }
+
+  .main { flex: 1; min-width: 0; display: flex; overflow: hidden; }
+
+  .stage {
+    flex: 1; min-width: 0; overflow: auto; padding: 24px;
+    display: flex; align-items: flex-start; justify-content: center; gap: 26px;
+  }
+  .phone-col { flex: none; display: flex; flex-direction: column; align-items: center; gap: 12px; }
+  .state-chips { display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; max-width: 400px; }
+  .state-chip {
+    height: 28px; padding: 0 11px; border-radius: 14px; border: 1px solid #dbe3ee;
+    background: #fff; color: #475569; font-size: 12px; cursor: pointer;
+    display: inline-flex; align-items: center; gap: 5px;
+  }
+  .state-chip i {
+    width: 6px; height: 6px; border-radius: 50%; background: #cbd5e1; font-style: normal;
+  }
+  .state-chip.on { background: #2563eb; border-color: #2563eb; color: #fff; font-weight: 600; }
+  .state-chip.on i { background: #fff; }
+  .phone {
+    width: 395px; height: 832px; flex: none;
+    background: #0f172a; border-radius: 48px; padding: 10px;
+    box-shadow: 0 24px 60px -18px rgba(15, 23, 42, .45), 0 0 0 2px #334155 inset;
+  }
+  .phone iframe {
+    width: 375px; height: 812px; border: 0; border-radius: 38px;
+    background: #fff; display: block;
+  }
+
+  .panel {
+    width: 340px; flex: none; overflow-y: auto; background: #fff;
+    border-left: 1px solid #e2e8f0; padding: 16px 16px 30px;
+  }
+  .panel h2 { margin: 4px 0 0; font-size: 16px; font-weight: 700; }
+  .panel .mod { margin-top: 4px; font-size: 11px; color: #94a3b8; }
+  .panel .sum { margin: 10px 0 0; font-size: 12.5px; line-height: 1.65; color: #475569; }
+
+  .p-sec { margin-top: 18px; }
+  .p-sec > h3 {
+    margin: 0 0 8px; font-size: 12px; font-weight: 700; color: #64748b;
+    letter-spacing: .04em; display: flex; align-items: center; gap: 6px;
+  }
+  .p-sec > h3 em {
+    font-style: normal; font-size: 11px; font-weight: 500; color: #94a3b8;
+  }
+  .state-item {
+    border: 1px solid #e2e8f0; border-radius: 10px; padding: 9px 10px; margin-bottom: 8px;
+    cursor: pointer; background: #fff;
+  }
+  .state-item.on { border-color: #93c5fd; background: #f5f9ff; }
+  .state-item .row { display: flex; align-items: center; gap: 6px; }
+  .state-item b { font-size: 13px; font-weight: 600; }
+  .state-item code {
+    font-size: 10.5px; color: #64748b; background: #f1f5f9;
+    padding: 1px 5px; border-radius: 4px; font-family: ui-monospace, Consolas, monospace;
+  }
+  .state-item p { margin: 5px 0 0; font-size: 12px; line-height: 1.55; color: #475569; }
+  .state-item dl { margin: 6px 0 0; font-size: 11.5px; line-height: 1.55; }
+  .state-item dt { color: #94a3b8; float: left; clear: left; width: 38px; }
+  .state-item dd { margin: 0 0 2px 42px; color: #475569; }
+
+  .region {
+    border: 1px solid #e2e8f0; border-radius: 10px; padding: 9px 10px; margin-bottom: 8px;
+    cursor: default;
+  }
+  .region:hover { border-color: #93c5fd; background: #f8fbff; }
+  .region .r-top { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+  .region b { font-size: 13px; font-weight: 600; }
+  .badge {
+    font-size: 10px; padding: 1px 6px; border-radius: 999px;
+    background: #f1f5f9; color: #64748b; font-weight: 600;
+  }
+  .badge.navigation { background: #eff5ff; color: #1d4ed8; }
+  .badge.interaction { background: #e9f7ef; color: #15803d; }
+  .badge.input { background: #fdf3e4; color: #b45309; }
+  .badge.feedback { background: #f3e8ff; color: #7e22ce; }
+  .region .hit { font-size: 10.5px; color: #94a3b8; font-family: ui-monospace, Consolas, monospace; }
+  .region .nav { font-size: 10.5px; color: #1d4ed8; margin-top: 4px; }
+  .region p { margin: 5px 0 0; font-size: 12px; line-height: 1.55; color: #334155; }
+  .region ul { margin: 6px 0 0; padding-left: 15px; }
+  .region li { font-size: 11.5px; line-height: 1.55; color: #64748b; margin-bottom: 2px; }
+
+  /* 画布 */
+  .canvas-wrap { flex: 1; overflow: auto; padding: 22px 24px 40px; }
+  .canvas-row { display: flex; gap: 18px; margin-bottom: 26px; align-items: flex-start; }
+  .row-info { width: 150px; flex: none; padding-top: 6px; }
+  .row-info .idx { font-size: 11px; color: #94a3b8; font-variant-numeric: tabular-nums; }
+  .row-info h3 { margin: 3px 0 0; font-size: 14px; font-weight: 700; }
+  .row-info p { margin: 5px 0 0; font-size: 11.5px; line-height: 1.5; color: #64748b; }
+  .row-info .cnt { margin-top: 7px; display: inline-block; font-size: 10.5px; color: #475569; background: #fff; border: 1px solid #e2e8f0; border-radius: 999px; padding: 2px 8px; }
+  .row-cells { display: flex; gap: 14px; flex-wrap: nowrap; }
+  .cell { flex: none; width: 184px; cursor: pointer; }
+  .cell-head { font-size: 11.5px; margin-bottom: 6px; display: flex; align-items: center; gap: 6px; }
+  .cell-head b { font-weight: 600; color: #334155; }
+  .cell-head span { font-size: 10px; color: #94a3b8; font-family: ui-monospace, Consolas, monospace; }
+  .mini-phone {
+    width: 184px; height: 398px; border-radius: 18px; overflow: hidden;
+    background: #fff; border: 1px solid #dbe3ee; position: relative;
+    box-shadow: 0 8px 20px -10px rgba(15,23,42,.25);
+  }
+  .mini-phone iframe {
+    width: 375px; height: 812px; border: 0;
+    transform: scale(.4906); transform-origin: top left; display: block;
+  }
+  .cell:hover .mini-phone { border-color: #60a5fa; box-shadow: 0 10px 24px -10px rgba(37,99,235,.4); }
+
+  .hidden { display: none !important; }
+  @media (max-width: 1180px) { .panel { width: 300px; } .sidebar { width: 190px; } }
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="brand"><b id="brandName">原型预览</b><span id="brandDesc"></span></div>
+  <div class="top-hint">点击页面里的按钮可跨页跳转 · 左侧切状态 · 右侧看功能标注</div>
+  <div class="seg">
+    <button id="modeSingle" class="on">单页</button>
+    <button id="modeCanvas">画布</button>
+  </div>
+</div>
+
+<div class="app">
+  <aside class="sidebar" id="sidebar"></aside>
+
+  <div class="main">
+    <div class="stage" id="stage"></div>
+    <div class="canvas-wrap hidden" id="canvasWrap"></div>
+    <aside class="panel" id="panel"></aside>
+  </div>
+</div>
+
+<script>
+(function () {
+  var project = null;
+  var metas = {};
+  var current = { page: null, state: null };
+  var mode = 'single';
+  var iframeEl = null;
+  var cellFrames = [];
+
+  function esc(s) {
+    return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c];
+    });
+  }
+
+  function pageById(id) { return project.pages.filter(function (p) { return p.id === id; })[0]; }
+  function moduleById(id) { return project.modules.filter(function (m) { return m.id === id; })[0]; }
+
+  async function boot() {
+    project = await (await fetch('/project.json', { cache: 'no-store' })).json();
+    document.getElementById('brandName').textContent = project.name;
+    document.getElementById('brandDesc').textContent = project.pages.length + ' 个页面 · ' +
+      project.pages.reduce(function (n, p) { return n; }, 0) + ' 个模块';
+    for (var i = 0; i < project.pages.length; i++) {
+      var p = project.pages[i];
+      var html = await (await fetch('/' + p.file, { cache: 'no-store' })).text();
+      var m = html.match(/<script type="application\/json" id="proto-meta">([\s\S]*?)<\/script>/);
+      try {
+        metas[p.id] = m ? JSON.parse(m[1]) : { states: [{ id: 'default', label: '默认态' }], regions: [] };
+      } catch (e) {
+        console.error('proto-meta 解析失败: ' + p.id, e);
+        metas[p.id] = { states: [{ id: 'default', label: '默认态' }], regions: [], error: String(e) };
+      }
+    }
+    document.getElementById('brandDesc').textContent = project.pages.length + ' 个页面 · ' +
+      Object.keys(metas).reduce(function (n, k) { return n + (metas[k].states || []).length; }, 0) + ' 个状态';
+
+    renderSidebar();
+    var entry = project.pages.filter(function (p) { return p.entry; })[0] || project.pages[0];
+    selectPage(entry.id, null);
+    bindMode();
+    window.addEventListener('message', onMessage);
+  }
+
+  function renderSidebar() {
+    var sb = document.getElementById('sidebar');
+    var html = '';
+    var order = 0;
+    project.modules.forEach(function (mod) {
+      var pages = project.pages.filter(function (p) { return p.module === mod.id; });
+      if (!pages.length) return;
+      html += '<div class="mod-label">' + esc(mod.label) + '</div>';
+      pages.forEach(function (p) {
+        order++;
+        var st = metas[p.id] && metas[p.id].states ? metas[p.id].states.length : 1;
+        html += '<button class="page-btn" data-page="' + esc(p.id) + '">' +
+          '<span class="no">' + String(order).padStart(2, '0') + '</span>' +
+          '<span class="t">' + esc(p.title) + '</span>' +
+          '<span class="sc">' + st + ' 个状态</span></button>';
+      });
+    });
+    sb.innerHTML = html;
+    sb.querySelectorAll('.page-btn').forEach(function (btn) {
+      btn.addEventListener('click', function () { selectPage(btn.getAttribute('data-page'), null); });
+    });
+  }
+
+  function highlightSidebar() {
+    document.querySelectorAll('.page-btn').forEach(function (btn) {
+      btn.classList.toggle('on', btn.getAttribute('data-page') === current.page);
+    });
+  }
+
+  function selectPage(pageId, stateId) {
+    var page = pageById(pageId);
+    if (!page) return;
+    var meta = metas[page.id] || { states: [] };
+    var state = stateId && meta.states.some(function (s) { return s.id === stateId; })
+      ? stateId : (meta.states[0] ? meta.states[0].id : 'default');
+    current.page = page.id;
+    current.state = state;
+    highlightSidebar();
+    if (mode === 'single') renderSingle();
+  }
+
+  function setState(stateId) {
+    current.state = stateId;
+    if (mode === 'single') {
+      if (iframeEl) iframeEl.contentWindow.postMessage({ type: 'proto-set-state', state: stateId }, '*');
+      renderPanel();
+      renderChips();
+    }
+  }
+
+  function renderSingle() {
+    var page = pageById(current.page);
+    var meta = metas[page.id] || { states: [], regions: [] };
+    var stage = document.getElementById('stage');
+    stage.innerHTML = '';
+
+    var col = document.createElement('div');
+    col.className = 'phone-col';
+
+    var chips = document.createElement('div');
+    chips.className = 'state-chips';
+    chips.id = 'stateChips';
+    col.appendChild(chips);
+
+    var phone = document.createElement('div');
+    phone.className = 'phone';
+    var iframe = document.createElement('iframe');
+    iframe.title = page.title;
+    iframe.src = '/' + page.file + '?__s=' + encodeURIComponent(current.state);
+    phone.appendChild(iframe);
+    col.appendChild(phone);
+    stage.appendChild(col);
+    iframeEl = iframe;
+
+    renderChips();
+    renderPanel();
+  }
+
+  function renderChips() {
+    var page = pageById(current.page);
+    var meta = metas[page.id] || { states: [] };
+    var box = document.getElementById('stateChips');
+    if (!box) return;
+    box.innerHTML = meta.states.map(function (s) {
+      return '<button class="state-chip' + (s.id === current.state ? ' on' : '') + '" data-state="' + esc(s.id) + '">' +
+        '<i></i>' + esc(s.label || s.id) + '</button>';
+    }).join('');
+    box.querySelectorAll('.state-chip').forEach(function (b) {
+      b.addEventListener('click', function () { setState(b.getAttribute('data-state')); });
+    });
+  }
+
+  function renderPanel() {
+    var page = pageById(current.page);
+    var meta = metas[page.id] || { states: [], regions: [] };
+    var mod = moduleById(page.module);
+    var panel = document.getElementById('panel');
+    var html = '';
+    html += '<h2>' + esc(page.title) + '</h2>';
+    html += '<div class="mod">' + esc(mod ? mod.label : '') + ' · ' + esc(page.id) + '</div>';
+    html += '<p class="sum">' + esc(meta.summary || page.summary || '') + '</p>';
+    if (meta.error) html += '<p class="sum" style="color:#dc2626">proto-meta 解析失败：' + esc(meta.error) + '</p>';
+
+    html += '<div class="p-sec"><h3>页面状态 <em>' + meta.states.length + ' 个</em></h3>';
+    meta.states.forEach(function (s) {
+      var on = s.id === current.state;
+      html += '<div class="state-item' + (on ? ' on' : '') + '" data-state="' + esc(s.id) + '">' +
+        '<div class="row"><b>' + esc(s.label || s.id) + '</b><code>' + esc(s.id) + '</code></div>' +
+        '<p>' + esc(s.summary || '') + '</p>' +
+        (on ? '<dl>' +
+          (s.enter ? '<dt>进入</dt><dd>' + esc(s.enter) + '</dd>' : '') +
+          (s.data ? '<dt>数据</dt><dd>' + esc(s.data) + '</dd>' : '') +
+          (s.events && s.events.length ? '<dt>事件</dt><dd>' + esc(s.events.join('、')) + '</dd>' : '') +
+          '</dl>' : '') +
+        '</div>';
+    });
+    html += '</div>';
+
+    var regions = (meta.regions || []).filter(function (r) {
+      return !r.states || r.states.indexOf(current.state) > -1;
+    });
+    html += '<div class="p-sec"><h3>功能区 <em>' + regions.length + ' 个（当前状态）</em></h3>';
+    if (!regions.length) html += '<p class="sum">当前状态没有标注区域。</p>';
+    regions.forEach(function (r) {
+      html += '<div class="region" data-hit="' + esc(r.hit) + '">' +
+        '<div class="r-top"><b>' + esc(r.label || r.hit) + '</b>' +
+        '<span class="badge ' + esc(r.type) + '">' + esc(r.type) + '</span>' +
+        '<span class="hit">' + esc(r.hit) + '</span></div>' +
+        (r.nav ? '<div class="nav">跳转 → ' + esc(r.nav) + '</div>' : '') +
+        (r.note ? '<p>' + esc(r.note) + '</p>' : '') +
+        (r.rules && r.rules.length ? '<ul>' + r.rules.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ul>' : '') +
+        '</div>';
+    });
+    html += '</div>';
+    panel.innerHTML = html;
+
+    panel.querySelectorAll('.state-item').forEach(function (el) {
+      el.addEventListener('click', function () { setState(el.getAttribute('data-state')); });
+    });
+    panel.querySelectorAll('.region').forEach(function (el) {
+      var hit = el.getAttribute('data-hit');
+      el.addEventListener('mouseenter', function () { focusHit(hit); });
+      el.addEventListener('mouseleave', function () { focusHit(null); });
+    });
+  }
+
+  function focusHit(hit) {
+    if (iframeEl) iframeEl.contentWindow.postMessage({ type: 'proto-focus', hit: hit }, '*');
+  }
+
+  function onMessage(e) {
+    var d = e.data || {};
+    if (d.type === 'proto-state') {
+      if (mode === 'single' && iframeEl && e.source === iframeEl.contentWindow) {
+        current.state = d.state;
+        renderChips();
+        renderPanel();
+      }
+      return;
+    }
+    if (d.type === 'proto-navigate') {
+      if (mode === 'single' && iframeEl && e.source === iframeEl.contentWindow) {
+        selectPage(d.id, d.state || null);
+      } else if (mode === 'canvas') {
+        var f = cellFrames.filter(function (x) { return x.frame.contentWindow === e.source; })[0];
+        if (f) { setMode('single'); selectPage(d.id, d.state || null); }
+      }
+    }
+  }
+
+  function setMode(next) {
+    mode = next;
+    document.getElementById('modeSingle').classList.toggle('on', mode === 'single');
+    document.getElementById('modeCanvas').classList.toggle('on', mode === 'canvas');
+    document.getElementById('stage').classList.toggle('hidden', mode !== 'single');
+    document.getElementById('panel').classList.toggle('hidden', mode !== 'single');
+    document.getElementById('canvasWrap').classList.toggle('hidden', mode !== 'canvas');
+    if (mode === 'single') renderSingle();
+    else renderCanvas();
+  }
+
+  function bindMode() {
+    document.getElementById('modeSingle').addEventListener('click', function () { setMode('single'); });
+    document.getElementById('modeCanvas').addEventListener('click', function () { setMode('canvas'); });
+  }
+
+  function renderCanvas() {
+    var wrap = document.getElementById('canvasWrap');
+    var html = '';
+    var idx = 0;
+    cellFrames = [];
+    project.pages.forEach(function (p) {
+      idx++;
+      var meta = metas[p.id] || { states: [] };
+      html += '<div class="canvas-row">' +
+        '<div class="row-info">' +
+          '<div class="idx">' + String(idx).padStart(2, '0') + ' · ' + esc(p.id) + '</div>' +
+          '<h3>' + esc(p.title) + '</h3>' +
+          '<p>' + esc(p.summary || '') + '</p>' +
+          '<span class="cnt">' + meta.states.length + ' 个状态</span>' +
+        '</div><div class="row-cells">';
+      meta.states.forEach(function (s) {
+        html += '<div class="cell" data-page="' + esc(p.id) + '" data-state="' + esc(s.id) + '">' +
+          '<div class="cell-head"><b>' + esc(s.label || s.id) + '</b><span>' + esc(s.id) + '</span></div>' +
+          '<div class="mini-phone"><iframe data-page="' + esc(p.id) + '" src="/' + esc(p.file) + '?__s=' + encodeURIComponent(s.id) + '" title="' + esc(p.title + ' · ' + (s.label || s.id)) + '" loading="lazy"></iframe></div>' +
+          '</div>';
+      });
+      html += '</div></div>';
+    });
+    wrap.innerHTML = html;
+
+    wrap.querySelectorAll('.mini-phone iframe').forEach(function (f) { cellFrames.push({ frame: f }); });
+    wrap.querySelectorAll('.cell').forEach(function (cell) {
+      cell.addEventListener('click', function () {
+        setMode('single');
+        selectPage(cell.getAttribute('data-page'), cell.getAttribute('data-state'));
+      });
+    });
+  }
+
+  boot().catch(function (err) {
+    document.body.innerHTML = '<pre style="padding:24px;color:#dc2626">加载失败：' + esc(err && err.message || err) + '</pre>';
+  });
+})();
+</script>
+</body>
+</html>

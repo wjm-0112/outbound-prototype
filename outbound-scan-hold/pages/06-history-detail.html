@@ -1,0 +1,699 @@
+<!doctype html>
+<html lang="zh-CN" data-proto-state="detail">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>出库单详情</title>
+<link rel="stylesheet" href="../tokens.css">
+<link rel="stylesheet" href="../pda.css">
+</head>
+<body>
+
+<div class="screen hist">
+  <div class="statusbar">
+    <span>11:49</span>
+    <span class="icons">
+      <svg viewBox="0 0 18 12" fill="currentColor" width="16" height="11"><rect x="0" y="8" width="3" height="4" rx=".6"/><rect x="5" y="5" width="3" height="7" rx=".6"/><rect x="10" y="2.5" width="3" height="9.5" rx=".6"/><rect x="15" y="0" width="3" height="12" rx=".6"/></svg>
+      <svg viewBox="0 0 26 12" fill="none" stroke="currentColor" stroke-width="1.2" width="22" height="11"><rect x=".6" y=".6" width="21" height="10.8" rx="3"/><rect x="2.4" y="2.4" width="6" height="7.2" rx="1.2" fill="currentColor" stroke="none"/></svg>
+      <span style="font-size:11px;font-weight:500">95%</span>
+    </span>
+  </div>
+
+  <div class="appbar">
+    <div class="ic" data-hit="d-back" data-nav="history" aria-label="返回">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 5-7 7 7 7"/></svg>
+    </div>
+    <div class="ttl">出库单详情</div>
+    <div class="ic" style="visibility:hidden"></div>
+  </div>
+
+  <div class="scroll">
+    <div class="hpage">
+      <!-- 信息卡 A：待签收（本单 PD1798688652046001097） -->
+      <div class="dinfo" data-when="detail, box-detail, confirm, confirm-1, confirm-ready, confirm-wrong" data-hit="dinfo-wait">
+        <div class="dinfo-in">
+          <div class="di-row"><span class="k">出库记录号：</span><span class="v">PD1798688652046001097</span></div>
+          <div class="di-row"><span class="k">出库时间：</span><span class="v">2026-12-31 11:44:12</span></div>
+          <div class="di-row"><span class="k">出库人：</span><span class="v">王嘉铭</span></div>
+          <div class="di-row"><span class="k">商家：</span><span class="v">健安吉米UU医品cs</span></div>
+          <div class="di-row"><span class="k">状态：</span><span class="v st-wait">待签收</span></div>
+        </div>
+      </div>
+
+      <!-- 信息卡 B：已撤销（历史单 PD179815620976001081 · 只读） -->
+      <div class="dinfo" data-when="revoked" data-hit="dinfo-canceled">
+        <div class="dinfo-in">
+          <div class="di-row"><span class="k">出库记录号：</span><span class="v">PD179815620976001081</span></div>
+          <div class="di-row"><span class="k">出库时间：</span><span class="v">2026-12-25 10:27:01</span></div>
+          <div class="di-row"><span class="k">出库人：</span><span class="v">王嘉铭</span></div>
+          <div class="di-row"><span class="k">商家：</span><span class="v">健安吉米UU医品cs</span></div>
+          <div class="di-row"><span class="k">状态：</span><span class="v st-canceled">已撤销</span></div>
+          <div class="di-row"><span class="k">撤销时间：</span><span class="v">2026-12-25 10:27:19</span></div>
+        </div>
+      </div>
+
+      <!-- 信息卡 C：已签收（历史单 PD1798165890198001082 · 只读） -->
+      <div class="dinfo" data-when="signed" data-hit="dinfo-signed">
+        <div class="dinfo-in">
+          <div class="di-row"><span class="k">出库记录号：</span><span class="v">PD1798165890198001082</span></div>
+          <div class="di-row"><span class="k">出库时间：</span><span class="v">2026-12-25 10:31:30</span></div>
+          <div class="di-row"><span class="k">出库人：</span><span class="v">王嘉铭</span></div>
+          <div class="di-row"><span class="k">商家：</span><span class="v">健安吉米UU医品cs</span></div>
+          <div class="di-row"><span class="k">状态：</span><span class="v st-signed">全部签收</span></div>
+          <div class="di-row"><span class="k">签收时间：</span><span class="v">2026-12-25 10:31:30</span></div>
+        </div>
+      </div>
+
+      <!-- 产品 / 批次 / 数量 -->
+      <div class="dtable" data-hit="dtable">
+        <table>
+          <colgroup><col style="width:42%"><col style="width:34%"><col style="width:24%"></colgroup>
+          <thead><tr><th>产品</th><th>批次</th><th>数量</th></tr></thead>
+          <tbody>
+            <tr><td>306版本产品</td><td>20261225b</td><td class="qty">23</td></tr>
+            <tr><td>氨糖软骨素胶囊</td><td>20261210</td><td class="qty">20</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- 箱码信息卡 1 -->
+      <div class="dbox" data-hit="dbox-1">
+        <div class="dbox-sn"><span class="k">箱码流水号：</span><span class="v">XCAA01501687</span></div>
+        <div class="dbox-row"><span class="k">产品编码：</span><span class="v">456123</span></div>
+        <div class="dbox-row"><span class="k">产品名称：</span><span class="v">306版本产品</span></div>
+        <div class="dbox-row"><span class="k">批次：</span><span class="v">20261225b</span></div>
+        <div class="dbox-row"><span class="k">内包装数量：</span><span class="v">23</span></div>
+        <div class="dbox-foot">
+          <div class="dbox-btn" data-hit="dbox-detail-btn" data-state="box-detail">流水号详情</div>
+        </div>
+      </div>
+
+      <!-- 箱码信息卡 2 -->
+      <div class="dbox" data-hit="dbox-2">
+        <div class="dbox-sn"><span class="k">箱码流水号：</span><span class="v">XCAA01502233</span></div>
+        <div class="dbox-row"><span class="k">产品编码：</span><span class="v">456128</span></div>
+        <div class="dbox-row"><span class="k">产品名称：</span><span class="v">氨糖软骨素胶囊</span></div>
+        <div class="dbox-row"><span class="k">批次：</span><span class="v">20261210</span></div>
+        <div class="dbox-row"><span class="k">内包装数量：</span><span class="v">20</span></div>
+        <div class="dbox-foot">
+          <div class="dbox-btn" data-hit="dbox-detail-btn2" data-state="box-detail">流水号详情</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 底部操作（仅待签收状态展示） -->
+  <div class="dfoot" data-when="detail, box-detail, confirm, confirm-1, confirm-ready, confirm-wrong">
+    <div class="btn btn-soft" data-hit="d-upload">上传物流</div>
+    <div class="btn btn-main" data-hit="d-revoke" data-state="confirm">撤销</div>
+  </div>
+
+  <!-- 流水号详情弹窗（只读：仅查看盒码，无删除盒码操作） -->
+  <div class="mask" data-when="box-detail">
+    <div class="dlg" data-hit="boxdlg">
+      <div class="dlg-head">
+        <span class="dg-ic">i</span>
+        <span class="dg-t">流水号详情</span>
+        <span class="dg-x" data-hit="bd-close" data-state="detail">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg>
+        </span>
+      </div>
+      <div class="dlg-body">
+        <div class="dg-sub">流水号详情：</div>
+        <div class="dg-row"><span class="k">箱码流水号</span><span class="v" style="font-weight:600;color:#1d4ed8">XCAA01501687</span></div>
+        <div class="dg-cap">盒码流水号（共 <b>23 盒</b>）</div>
+                <div class="bx-row ro"><span>HCAA01990301</span></div>
+        <div class="bx-row ro"><span>HCAA01990302</span></div>
+        <div class="bx-row ro"><span>HCAA01990303</span></div>
+        <div class="bx-row ro"><span>HCAA01990304</span></div>
+        <div class="bx-row ro"><span>HCAA01990305</span></div>
+        <div class="bx-row ro"><span>HCAA01990306</span></div>
+        <div class="bx-row ro"><span>HCAA01990307</span></div>
+        <div class="bx-row ro"><span>HCAA01990308</span></div>
+        <div class="bx-row ro"><span>HCAA01990309</span></div>
+        <div class="bx-row ro"><span>HCAA01990310</span></div>
+        <div class="bx-row ro"><span>HCAA01990311</span></div>
+        <div class="bx-row ro"><span>HCAA01990312</span></div>
+        <div class="bx-row ro"><span>HCAA01990313</span></div>
+        <div class="bx-row ro"><span>HCAA01990314</span></div>
+        <div class="bx-row ro"><span>HCAA01990315</span></div>
+        <div class="bx-row ro"><span>HCAA01990316</span></div>
+        <div class="bx-row ro"><span>HCAA01990317</span></div>
+        <div class="bx-row ro"><span>HCAA01990318</span></div>
+        <div class="bx-row ro"><span>HCAA01990319</span></div>
+        <div class="bx-row ro"><span>HCAA01990320</span></div>
+        <div class="bx-row ro"><span>HCAA01990321</span></div>
+        <div class="bx-row ro"><span>HCAA01990322</span></div>
+        <div class="bx-row ro"><span>HCAA01990323</span></div>
+      </div>
+      <div class="dlg-foot">
+        <div class="btn btn-main" data-hit="bd-done" data-state="detail">关闭</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 撤销二次确认弹窗（含扫码校验：扫到本单全部箱码后才可点「确定」） -->
+  <div class="mask center" data-when="confirm, confirm-1, confirm-ready, confirm-wrong">
+    <div class="cfm rv-cfm" data-hit="revoke-cfm">
+      <h4>提示</h4>
+      <p class="rv-q">是否确认完成撤销?</p>
+      <div class="rv-head">
+        <span>请扫描本单全部二维码</span>
+        <b data-when="confirm">0/2</b><b data-when="confirm-1, confirm-wrong">1/2</b><b data-when="confirm-ready">2/2</b>
+      </div>
+      <div class="rv-list">
+        <div class="rv-item" data-hit="rv-1">
+          <span class="rv-ck"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span>
+          <div class="rv-main"><b>XCAA01501687</b><em>306版本产品 · 23 盒</em></div>
+          <span class="rv-st wait" data-when="confirm">待扫描</span>
+          <span class="rv-st ok" data-when="confirm-1, confirm-ready, confirm-wrong">已扫描</span>
+        </div>
+        <div class="rv-item" data-hit="rv-2">
+          <span class="rv-ck"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span>
+          <div class="rv-main"><b>XCAA01502233</b><em>氨糖软骨素胶囊 · 20 盒</em></div>
+          <span class="rv-st wait" data-when="confirm, confirm-1, confirm-wrong">待扫描</span>
+          <span class="rv-st ok" data-when="confirm-ready">已扫描</span>
+        </div>
+      </div>
+
+      <div class="rv-scan" data-when="confirm" data-hit="rv-scan-a" data-state="confirm-1">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8V6a2 2 0 0 1 2-2h2M20 8V6a2 2 0 0 0-2-2h-2M4 16v2a2 2 0 0 0 2 2h2M20 16v2a2 2 0 0 1-2 2h-2"/><path d="M4 12h16"/></svg>
+        <span>扫描二维码</span>
+      </div>
+      <div class="rv-scan" data-when="confirm-1, confirm-wrong" data-hit="rv-scan-b" data-state="confirm-ready">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8V6a2 2 0 0 1 2-2h2M20 8V6a2 2 0 0 0-2-2h-2M4 16v2a2 2 0 0 0 2 2h2M20 16v2a2 2 0 0 1-2 2h-2"/><path d="M4 12h16"/></svg>
+        <span>扫描二维码</span>
+      </div>
+      <span class="link-demo" data-when="confirm-1" data-hit="rv-wrong-demo" data-state="confirm-wrong">模拟扫到不属于本单的二维码 HCAA01990324 ›</span>
+
+      <div class="cfm-btns">
+        <div class="btn btn-ghost" data-hit="rv-cancel" data-state="detail">取消</div>
+        <div class="btn btn-dis" data-when="confirm, confirm-1, confirm-wrong" data-hit="rv-ok-off">确定</div>
+        <div class="btn btn-main" data-when="confirm-ready" data-hit="rv-ok" data-nav="history" data-nav-state="revoked">确定</div>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<script type="application/json" id="proto-meta">
+{
+  "id": "history-detail",
+  "title": "出库单详情",
+  "module": "history",
+  "summary": "沿用现有 PDA「出库单详情」页：信息卡（出库记录号 / 出库时间 / 出库人 / 商家 / 状态）+ 产品·批次·数量表 + 箱码信息卡（箱码流水号、产品编码、产品名称、批次、内包装数量 + 流水号详情）。仅「待签收」状态底部展示「上传物流 / 撤销」；点撤销弹出二次确认，需扫描本单全部二维码（示例 2 个箱码）后才可点「确定」，确定后本单撤销。流水号详情为只读查看盒码，无删除盒码操作。",
+  "states": [
+    {
+      "id": "detail",
+      "label": "出库单详情 · 待签收",
+      "summary": "出库记录号 PD1798688652046001097 · 出库时间 2026-12-31 11:44:12 · 出库人 王嘉铭 · 商家 健安吉米UU医品cs · 状态 待签收；产品表 306版本产品 23 盒 / 氨糖软骨素胶囊 20 盒；箱码卡 2 张（XCAA01501687 内包装 23、XCAA01502233 内包装 20）；底部「上传物流」「撤销」",
+      "enter": "在出库历史列表点击待签收卡片主体",
+      "data": "GET /outbound/orders/PD1798688652046001097 → 出库单基础信息 + 商品明细 + 箱码/盒码信息",
+      "events": [
+        "撤销（弹二次确认弹窗）",
+        "流水号详情（只读查看盒码）",
+        "上传物流（既有能力）",
+        "返回出库历史"
+      ]
+    },
+    {
+      "id": "box-detail",
+      "label": "流水号详情 · 只读",
+      "summary": "底部圆角弹层只展示箱码流水号 XCAA01501687 与 23 个盒码（HCAA01990301 ~ HCAA01990323），不展示产品名称；只有「关闭」按钮与右上角 ×，没有勾选、没有「删除所选」，即出库单详情中的流水号详情无删除盒码操作",
+      "enter": "在箱码信息卡点「流水号详情」",
+      "data": "GET /outbound/orders/PD1798688652046001097/boxes?boxCode=XCAA01501687 → 已出库盒码列表（只读）",
+      "events": [
+        "关闭（回 detail）"
+      ]
+    },
+    {
+      "id": "confirm",
+      "label": "撤销 · 待扫二维码（0/2）",
+      "summary": "点底部「撤销」弹出居中二次确认：标题「提示」+「是否确认完成撤销?」+ 本单 2 个箱码均为「待扫描」，计数 0/2；底部「确定」置灰不可点",
+      "enter": "在 detail 态点底部「撤销」",
+      "data": "GET /outbound/orders/PD1798688652046001097/codes → 本单需回收的 2 个箱码（不下发撤销请求）",
+      "events": [
+        "扫描二维码（→ confirm-1）",
+        "取消（回 detail）"
+      ]
+    },
+    {
+      "id": "confirm-1",
+      "label": "撤销 · 已扫 1/2",
+      "summary": "扫到第 1 个箱码 XCAA01501687：对应箱码行高亮「已扫描」，计数 1/2，第 2 个仍「待扫描」，「确定」仍置灰；可继续扫描或模拟扫到不属于本单的二维码",
+      "enter": "在 confirm 态点「扫描二维码」",
+      "data": "本地校验 scanCode ∈ 本单箱码集合 → 标记第 1 个已扫描",
+      "events": [
+        "扫描二维码（→ confirm-ready）",
+        "模拟扫到不一致二维码（→ confirm-wrong）",
+        "取消"
+      ]
+    },
+    {
+      "id": "confirm-wrong",
+      "label": "撤销 · 扫到不属于本单的码",
+      "summary": "扫到 HCAA01990324（不属于本单）不计入已扫描：计数仍 1/2，第 2 个仍「待扫描」，「确定」保持置灰",
+      "enter": "在 confirm-1 态点「模拟扫到不属于本单的二维码」",
+      "data": "本地校验 scanCode ∉ 本单箱码集合 → 忽略，无后端写操作",
+      "events": [
+        "扫描二维码（→ confirm-ready）",
+        "取消"
+      ]
+    },
+    {
+      "id": "confirm-ready",
+      "label": "撤销 · 全部扫齐 2/2",
+      "summary": "2 个箱码全部扫到并高亮「已扫描」，计数 2/2，「确定」变为可点；点「确定」后本单撤销，并回到出库历史列表（该单已变「已撤销」）",
+      "enter": "在 confirm-1 / confirm-wrong 态继续扫描，扫齐本单全部箱码",
+      "data": "本地校验：已扫描集合 = 本单全部箱码",
+      "events": [
+        "确定（执行撤销 → 出库历史 revoked 态）",
+        "取消"
+      ]
+    },
+    {
+      "id": "revoked",
+      "label": "已撤销出库单 · 只读详情",
+      "summary": "查看已撤销的历史出库单 PD179815620976001081：出库时间 2026-12-25 10:27:01、撤销时间 2026-12-25 10:27:19、状态 已撤销；底部无「上传物流 / 撤销」按钮；流水号详情仍可只读查看",
+      "enter": "在出库历史列表点击已撤销卡片主体",
+      "data": "GET /outbound/orders/PD179815620976001081 → 已撤销出库单（只读）",
+      "events": [
+        "流水号详情（只读）",
+        "返回出库历史"
+      ]
+    },
+    {
+      "id": "signed",
+      "label": "已签收出库单 · 只读详情",
+      "summary": "查看已签收的历史出库单 PD1798165890198001082：出库时间 / 签收时间 2026-12-25 10:31:30、状态 全部签收；底部无操作按钮；流水号详情仍可只读查看",
+      "enter": "在出库历史列表点击已签收卡片主体",
+      "data": "GET /outbound/orders/PD1798165890198001082 → 已签收出库单（只读）",
+      "events": [
+        "流水号详情（只读）",
+        "返回出库历史"
+      ]
+    }
+  ],
+  "regions": [
+    {
+      "hit": "d-back",
+      "label": "返回",
+      "type": "navigation",
+      "note": "返回出库历史列表",
+      "nav": "history",
+      "states": [
+        "detail",
+        "box-detail",
+        "confirm",
+        "confirm-1",
+        "confirm-ready",
+        "confirm-wrong",
+        "revoked",
+        "signed"
+      ]
+    },
+    {
+      "hit": "dinfo-wait",
+      "label": "出库单信息卡（待签收）",
+      "type": "existing",
+      "note": "出库记录号 PD1798688652046001097、出库时间 2026-12-31 11:44:12、出库人 王嘉铭、商家 健安吉米UU医品cs、状态 待签收（橙色）",
+      "rules": [
+        "仅已出库且待签收的单允许撤销"
+      ],
+      "states": [
+        "detail",
+        "box-detail",
+        "confirm",
+        "confirm-1",
+        "confirm-ready",
+        "confirm-wrong"
+      ]
+    },
+    {
+      "hit": "dinfo-canceled",
+      "label": "出库单信息卡（已撤销）",
+      "type": "existing",
+      "note": "历史已撤销单 PD179815620976001081：状态 已撤销，额外展示撤销时间 2026-12-25 10:27:19",
+      "states": [
+        "revoked"
+      ]
+    },
+    {
+      "hit": "dinfo-signed",
+      "label": "出库单信息卡（已签收）",
+      "type": "existing",
+      "note": "历史已签收单 PD1798165890198001082：状态 全部签收，额外展示签收时间 2026-12-25 10:31:30",
+      "states": [
+        "signed"
+      ]
+    },
+    {
+      "hit": "dtable",
+      "label": "产品 / 批次 / 数量表",
+      "type": "existing",
+      "note": "306版本产品 · 20261225b · 23；氨糖软骨素胶囊 · 20261210 · 20（该单出库的 2 款商品，数量为出库盒数）",
+      "states": [
+        "detail",
+        "box-detail",
+        "confirm",
+        "confirm-1",
+        "confirm-ready",
+        "confirm-wrong",
+        "revoked",
+        "signed"
+      ]
+    },
+    {
+      "hit": "dbox-1",
+      "label": "箱码信息卡 · XCAA01501687",
+      "type": "existing",
+      "note": "箱码流水号 XCAA01501687（蓝色高亮）；产品编码 456123、产品名称 306版本产品、批次 20261225b、内包装数量 23；右下「流水号详情」",
+      "rules": [
+        "撤销时需扫描本单的全部箱码（本单 2 个：XCAA01501687、XCAA01502233）"
+      ],
+      "states": [
+        "detail",
+        "box-detail",
+        "confirm",
+        "confirm-1",
+        "confirm-ready",
+        "confirm-wrong",
+        "revoked",
+        "signed"
+      ]
+    },
+    {
+      "hit": "dbox-2",
+      "label": "箱码信息卡 · XCAA01502233",
+      "type": "existing",
+      "note": "箱码流水号 XCAA01502233；产品编码 456128、产品名称 氨糖软骨素胶囊、批次 20261210、内包装数量 20；右下「流水号详情」",
+      "states": [
+        "detail",
+        "box-detail",
+        "confirm",
+        "confirm-1",
+        "confirm-ready",
+        "confirm-wrong",
+        "revoked",
+        "signed"
+      ]
+    },
+    {
+      "hit": "dbox-detail-btn",
+      "label": "流水号详情",
+      "type": "interaction",
+      "note": "打开流水号详情弹层（只读查看该箱盒码）；出库单详情中的流水号详情没有删除盒码操作",
+      "rules": [
+        "只读：无勾选、无「删除所选」、仅有「关闭」"
+      ],
+      "states": [
+        "detail",
+        "box-detail",
+        "confirm",
+        "confirm-1",
+        "confirm-ready",
+        "confirm-wrong",
+        "revoked",
+        "signed"
+      ]
+    },
+    {
+      "hit": "dbox-detail-btn2",
+      "label": "流水号详情（第 2 箱）",
+      "type": "interaction",
+      "note": "同上；原型示例统一展示 XCAA01501687 的 23 个盒码",
+      "states": [
+        "detail",
+        "box-detail",
+        "confirm",
+        "confirm-1",
+        "confirm-ready",
+        "confirm-wrong",
+        "revoked",
+        "signed"
+      ]
+    },
+    {
+      "hit": "boxdlg",
+      "label": "流水号详情弹层（只读）",
+      "type": "existing",
+      "note": "展示箱码流水号 XCAA01501687 与 23 个盒码 HCAA01990301 ~ HCAA01990323（不展示产品名称）；无删除盒码操作",
+      "rules": [
+        "出库单详情里的流水号详情只做查看，不能删除盒码（删盒只在出库给商家页的扫码暂存阶段）"
+      ],
+      "states": [
+        "box-detail"
+      ]
+    },
+    {
+      "hit": "bd-close",
+      "label": "关闭弹层（×）",
+      "type": "interaction",
+      "note": "关闭流水号详情弹层回到出库单详情",
+      "states": [
+        "box-detail"
+      ]
+    },
+    {
+      "hit": "bd-done",
+      "label": "关闭",
+      "type": "interaction",
+      "note": "关闭流水号详情弹层回到出库单详情",
+      "states": [
+        "box-detail"
+      ]
+    },
+    {
+      "hit": "d-upload",
+      "label": "上传物流",
+      "type": "existing",
+      "note": "既有能力（补传物流单号），本期不改动",
+      "states": [
+        "detail",
+        "box-detail",
+        "confirm",
+        "confirm-1",
+        "confirm-ready",
+        "confirm-wrong"
+      ]
+    },
+    {
+      "hit": "d-revoke",
+      "label": "撤销（详情）",
+      "type": "interaction",
+      "note": "仅待签收状态展示：点击打开撤销二次确认弹窗，需扫描本单全部二维码后才可点「确定」完成撤销",
+      "rules": [
+        "只有待签收状态底部才展示撤销按钮",
+        "撤销前必须扫齐本单全部箱码"
+      ],
+      "states": [
+        "detail",
+        "box-detail",
+        "confirm",
+        "confirm-1",
+        "confirm-ready",
+        "confirm-wrong"
+      ]
+    },
+    {
+      "hit": "revoke-cfm",
+      "label": "撤销二次确认弹窗",
+      "type": "interaction",
+      "note": "居中弹窗：标题「提示」+「是否确认完成撤销?」+ 本单箱码扫描清单（已扫/待扫）+ 扫描按钮 +「取消 / 确定」；本单全部二维码扫到后才可点「确定」",
+      "rules": [
+        "未扫齐本单全部二维码时「确定」置灰不可点",
+        "扫到不属于本单的码不计入已扫描",
+        "确定后本单状态改为已撤销并记录撤销时间"
+      ],
+      "states": [
+        "confirm",
+        "confirm-1",
+        "confirm-ready",
+        "confirm-wrong"
+      ]
+    },
+    {
+      "hit": "rv-1",
+      "label": "待扫描箱码 · XCAA01501687",
+      "type": "feedback",
+      "note": "未扫到时为灰色「待扫描」；扫到后整行高亮选中并标蓝色「已扫描」",
+      "states": [
+        "confirm",
+        "confirm-1",
+        "confirm-ready",
+        "confirm-wrong"
+      ]
+    },
+    {
+      "hit": "rv-2",
+      "label": "待扫描箱码 · XCAA01502233",
+      "type": "feedback",
+      "note": "第 2 个箱码扫到后高亮并标「已扫描」，计数 2/2，「确定」变为可点",
+      "states": [
+        "confirm",
+        "confirm-1",
+        "confirm-ready",
+        "confirm-wrong"
+      ]
+    },
+    {
+      "hit": "rv-scan-a",
+      "label": "扫描二维码（0/2 → 1/2）",
+      "type": "interaction",
+      "note": "模拟 PDA 扫到本单第 1 个箱码 XCAA01501687：对应行高亮「已扫描」，计数 1/2，确定仍置灰",
+      "states": [
+        "confirm"
+      ]
+    },
+    {
+      "hit": "rv-scan-b",
+      "label": "扫描二维码（继续扫）",
+      "type": "interaction",
+      "note": "模拟扫到本单剩余的箱码 XCAA01502233：两行全部高亮「已扫描」，计数 2/2，「确定」变为可点",
+      "states": [
+        "confirm-1",
+        "confirm-wrong"
+      ]
+    },
+    {
+      "hit": "rv-wrong-demo",
+      "label": "模拟扫到不属于本单的二维码",
+      "type": "interaction",
+      "note": "演示拦截分支：扫到 HCAA01990324 不计入已扫描，进度仍 1/2，确定保持置灰",
+      "states": [
+        "confirm-1"
+      ]
+    },
+    {
+      "hit": "rv-cancel",
+      "label": "取消",
+      "type": "interaction",
+      "note": "放弃本次撤销，弹窗关闭回到出库单详情（待签收），本单状态不变",
+      "states": [
+        "confirm",
+        "confirm-1",
+        "confirm-ready",
+        "confirm-wrong"
+      ]
+    },
+    {
+      "hit": "rv-ok-off",
+      "label": "确定（置灰）",
+      "type": "feedback",
+      "note": "本单二维码未全部扫描到时「确定」置灰不可点",
+      "states": [
+        "confirm",
+        "confirm-1",
+        "confirm-wrong"
+      ]
+    },
+    {
+      "hit": "rv-ok",
+      "label": "确定（完成撤销）",
+      "type": "interaction",
+      "note": "本单全部二维码扫齐后才可点：点击后本单撤销，回到出库历史列表（该单已变「已撤销」并记录撤销时间）",
+      "nav": "history",
+      "rules": [
+        "提交时携带已扫的全部箱码用于服务端二次校验",
+        "撤销仅限待签收状态；撤销后不可恢复，需重新出库"
+      ],
+      "states": [
+        "confirm-ready"
+      ]
+    }
+  ]
+}
+</script>
+
+<script>
+/* proto-runtime-inline */
+/* Minimal prototype runtime: state switching (data-when), nav postMessage, focus highlight. */
+(function () {
+  var state = null;
+  var prevState = null;
+
+  function meta() {
+    var el = document.getElementById('proto-meta');
+    if (!el) return null;
+    try { return JSON.parse(el.textContent); } catch (e) { console.error('[proto] bad proto-meta', e); return null; }
+  }
+
+  function setState(id) {
+    if (!id) return;
+    if (id === '__back') id = prevState || state || 'default';
+    if (id === state) { document.documentElement.setAttribute('data-proto-state', id); return; }
+    prevState = state;
+    state = id;
+    document.documentElement.setAttribute('data-proto-state', id);
+    document.querySelectorAll('[data-when]').forEach(function (el) {
+      var list = (el.getAttribute('data-when') || '').split(',').map(function (s) { return s.trim(); });
+      el.style.display = list.indexOf(id) > -1 ? '' : 'none';
+    });
+    document.body.dispatchEvent(new CustomEvent('proto:statechange', { detail: { id: id } }));
+    if (window.parent !== window) window.parent.postMessage({ type: 'proto-state', state: id }, '*');
+  }
+
+  function clearFocus() {
+    document.querySelectorAll('[data-hit]').forEach(function (el) {
+      el.style.outline = '';
+      el.style.outlineOffset = '';
+    });
+  }
+
+  function focusHit(hit) {
+    clearFocus();
+    if (!hit) return;
+    var el = document.querySelector('[data-hit="' + hit.replace(/"/g, '\\"') + '"]');
+    if (el) {
+      el.style.outline = '2px dashed #2563eb';
+      el.style.outlineOffset = '2px';
+    }
+  }
+
+  var style = document.createElement('style');
+  style.textContent = '[data-nav],[data-state]{cursor:pointer} [data-hit]{cursor:default} [data-nav][data-hit],[data-state][data-hit]{cursor:pointer}';
+  document.head.appendChild(style);
+
+  var params = new URLSearchParams(location.search);
+  var start = params.get('__s') || document.documentElement.getAttribute('data-proto-state') || 'default';
+  setState(start);
+
+  document.addEventListener('click', function (e) {
+    var st = e.target.closest && e.target.closest('[data-state]');
+    if (st) {
+      e.preventDefault();
+      setState(st.getAttribute('data-state'));
+      return;
+    }
+    var nav = e.target.closest && e.target.closest('[data-nav]');
+    if (!nav) return;
+    e.preventDefault();
+    var id = nav.getAttribute('data-nav');
+    var navState = nav.getAttribute('data-nav-state') || null;
+    if (window.parent !== window) {
+      window.parent.postMessage({ type: 'proto-navigate', id: id, state: navState }, '*');
+      return;
+    }
+    // 独立打开（非预览器 iframe）时：直接跳转到对应页面文件，可带初始状态
+    var pageFiles = {
+      home: '01-home.html',
+      'merchant-select': '02-merchant-select.html',
+      drafts: '03-drafts.html',
+      history: '05-history.html',
+      'history-detail': '06-history-detail.html'
+    };
+    if (pageFiles[id]) location.href = pageFiles[id] + (navState ? '?__s=' + encodeURIComponent(navState) : '');
+  });
+
+  window.addEventListener('message', function (e) {
+    var d = e.data || {};
+    if (d.type === 'proto-set-state') setState(d.state);
+    if (d.type === 'proto-focus') focusHit(d.hit);
+  });
+
+  window.__proto = { setState: setState, getState: function () { return state; }, getMeta: meta };
+})();
+
+</script>
+</body>
+</html>

@@ -1,0 +1,608 @@
+<!doctype html>
+<html lang="zh-CN" data-proto-state="default">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>暂存出库单</title>
+<link rel="stylesheet" href="../tokens.css">
+<link rel="stylesheet" href="../pda.css">
+</head>
+<body>
+
+<div class="screen">
+  <div class="statusbar">
+    <span>4:09</span>
+    <span class="icons">
+      <svg viewBox="0 0 18 12" fill="currentColor" width="16" height="11"><rect x="0" y="8" width="3" height="4" rx=".6"/><rect x="5" y="5" width="3" height="7" rx=".6"/><rect x="10" y="2.5" width="3" height="9.5" rx=".6"/><rect x="15" y="0" width="3" height="12" rx=".6"/></svg>
+      <svg viewBox="0 0 26 12" fill="none" stroke="currentColor" stroke-width="1.2" width="22" height="11"><rect x=".6" y=".6" width="21" height="10.8" rx="3"/><rect x="2.4" y="2.4" width="6" height="7.2" rx="1.2" fill="currentColor" stroke="none"/></svg>
+      <span style="font-size:11px;font-weight:500">38%</span>
+    </span>
+  </div>
+
+  <div class="appbar">
+    <div class="ic" data-hit="back" data-nav="home" aria-label="返回">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 5-7 7 7 7"/></svg>
+    </div>
+    <div class="ttl">暂存出库单</div>
+    <div class="ic" style="visibility:hidden"></div>
+  </div>
+
+  <div class="scroll">
+    <div class="page">
+
+      <!-- 有暂存单 -->
+      <div data-when="default, deleted, confirm-del, moved, merged, separate">
+        <!-- 卡片 1：健安吉米UU医品cs（moved 态已迁出至出库页） -->
+        <div class="dcard" data-when="default, deleted, confirm-del, merged, separate" data-hit="d-jian">
+          <div class="dc-top">
+            <span class="dc-code">CK20261230-001</span>
+            <b>健安吉米UU医品cs</b>
+          </div>
+          <table class="grid dgrid">
+            <colgroup><col style="width:42%"><col style="width:31%"><col style="width:27%"></colgroup>
+            <thead><tr><th>产品</th><th>批次</th><th>数量</th></tr></thead>
+            <tbody>
+              <tr><td class="p">306版本产品</td><td class="code">20261225b</td><td class="qty">23</td></tr>
+              <tr><td class="p">氨糖软骨素胶囊</td><td class="code">20261210</td><td class="qty">20</td></tr>
+              <tr><td class="p">鱼油软胶囊</td><td class="code">20261118</td><td class="qty" data-when="default, deleted, confirm-del, separate">20</td><td class="qty" data-when="merged">40</td></tr>
+            </tbody>
+          </table>
+          <div class="dc-foot" data-when="default, deleted, confirm-del, separate"><span>3 款商品 · 共 <b>63 盒</b></span></div>
+          <div class="dc-foot" data-when="merged"><span>3 款商品 · 共 <b>83 盒</b></span></div>
+          <div class="dc-acts">
+            <div class="btn btn-del-o" data-hit="del-jian" data-state="confirm-del">删除</div>
+            <div class="btn btn-line" data-hit="scan-jian" data-nav="home" data-nav-state="loaded">扫码</div>
+          </div>
+        </div>
+
+        <!-- 卡片 2：李姐便利店（deleted 态移除） -->
+        <div class="dcard" data-when="default, confirm-del, moved, merged, separate" data-hit="d-li">
+          <div class="dc-top">
+            <span class="dc-code">CK20261230-002</span>
+            <b>李姐便利店</b>
+          </div>
+          <table class="grid dgrid">
+            <colgroup><col style="width:42%"><col style="width:31%"><col style="width:27%"></colgroup>
+            <thead><tr><th>产品</th><th>批次</th><th>数量</th></tr></thead>
+            <tbody>
+              <tr><td class="p">鱼油软胶囊</td><td class="code">20261118</td><td class="qty">20</td></tr>
+            </tbody>
+          </table>
+          <div class="dc-foot"><span>1 款商品 · 共 <b>20 盒</b></span></div>
+          <div class="dc-acts">
+            <div class="btn btn-del-o" data-hit="del-li" data-state="confirm-del">删除</div>
+            <div class="btn btn-line" data-hit="scan-li" data-nav="home" data-nav-state="loaded">扫码</div>
+          </div>
+        </div>
+
+        <!-- 卡片 3：兴隆超市 -->
+        <div class="dcard" data-when="default, deleted, confirm-del, moved, merged, separate" data-hit="d-xing">
+          <div class="dc-top">
+            <span class="dc-code">CK20261230-003</span>
+            <b>兴隆超市</b>
+          </div>
+          <table class="grid dgrid">
+            <colgroup><col style="width:42%"><col style="width:31%"><col style="width:27%"></colgroup>
+            <thead><tr><th>产品</th><th>批次</th><th>数量</th></tr></thead>
+            <tbody>
+              <tr><td class="p">氨糖软骨素胶囊</td><td class="code">20261210</td><td class="qty">12</td></tr>
+              <tr><td class="p">鱼油软胶囊</td><td class="code">20261118</td><td class="qty">8</td></tr>
+            </tbody>
+          </table>
+          <div class="dc-foot"><span>2 款商品 · 共 <b>20 盒</b></span></div>
+          <div class="dc-acts">
+            <div class="btn btn-del-o" data-hit="del-xing" data-state="confirm-del">删除</div>
+            <div class="btn btn-line" data-hit="scan-xing" data-nav="home" data-nav-state="loaded">扫码</div>
+          </div>
+        </div>
+
+        <!-- 卡片 4：康民大药房 -->
+        <div class="dcard" data-when="default, deleted, confirm-del, moved, merged, separate" data-hit="d-kang">
+          <div class="dc-top">
+            <span class="dc-code">CK20261230-004</span>
+            <b>康民大药房</b>
+          </div>
+          <table class="grid dgrid">
+            <colgroup><col style="width:42%"><col style="width:31%"><col style="width:27%"></colgroup>
+            <thead><tr><th>产品</th><th>批次</th><th>数量</th></tr></thead>
+            <tbody>
+              <tr><td class="p">306版本产品</td><td class="code">20261225b</td><td class="qty">23</td></tr>
+              <tr><td class="p">氨糖软骨素胶囊</td><td class="code">20261210</td><td class="qty">20</td></tr>
+            </tbody>
+          </table>
+          <div class="dc-foot"><span>2 款商品 · 共 <b>43 盒</b></span></div>
+          <div class="dc-acts">
+            <div class="btn btn-del-o" data-hit="del-kang" data-state="confirm-del">删除</div>
+            <div class="btn btn-line" data-hit="scan-kang" data-nav="home" data-nav-state="loaded">扫码</div>
+          </div>
+        </div>
+
+        <!-- 卡片 5：健安吉米UU医品cs 单独成单（separate 态；同一商家第 2 张单，单号不同） -->
+        <div class="dcard" data-when="separate" data-hit="d-jian-new">
+          <div class="dc-top">
+            <span class="dc-code">CK20261230-005</span>
+            <b>健安吉米UU医品cs</b>
+          </div>
+          <table class="grid dgrid">
+            <colgroup><col style="width:42%"><col style="width:31%"><col style="width:27%"></colgroup>
+            <thead><tr><th>产品</th><th>批次</th><th>数量</th></tr></thead>
+            <tbody>
+              <tr><td class="p">鱼油软胶囊</td><td class="code">20261118</td><td class="qty">20</td></tr>
+            </tbody>
+          </table>
+          <div class="dc-foot"><span>1 款商品 · 共 <b>20 盒</b></span></div>
+          <div class="dc-acts">
+            <div class="btn btn-del-o" data-hit="del-new" data-state="confirm-del">删除</div>
+            <div class="btn btn-line" data-hit="scan-new" data-nav="home" data-nav-state="loaded">扫码</div>
+          </div>
+        </div>
+
+        <p class="list-end">没有更多了</p>
+      </div>
+
+      <!-- 空态 -->
+      <div class="spane" data-when="empty">
+        <div class="blank">
+          <div class="b-ic">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M18 4H6a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2Z"/><path d="M8 9h8M8 13h5"/></svg>
+          </div>
+          <h3>本批还没有暂存出库单</h3>
+          <p>在出库给商家页选择商家并扫描产品二维码，点扫码信息区的「保存」即可为这个商家生成一张暂存单。</p>
+        </div>
+        <div class="foot">
+          <div class="btn btn-main foot-btn" data-hit="empty-scan" data-nav="home">去扫码建单</div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- 删除确认弹窗（示例：删除李姐便利店 CK20261230-002） -->
+  <div class="mask center" data-when="confirm-del">
+    <div class="cfm">
+      <h4>删除暂存出库单？</h4>
+      <p>将删除 <b>李姐便利店</b> 的暂存单 <b>CK20261230-002</b>（1 款 · 20 盒）。删除后本单已扫的码信息不可恢复，不影响其他商家的暂存单。</p>
+      <div class="cfm-btns">
+        <div class="btn btn-ghost" data-hit="del-cancel" data-state="default">取消</div>
+        <div class="btn btn-danger" data-hit="del-ok" data-state="deleted">确认删除</div>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<script type="application/json" id="proto-meta">
+{
+  "id": "drafts",
+  "title": "暂存出库单",
+  "module": "drafts",
+  "summary": "列表与详情合并：每张暂存单顶部同一行「左侧暂存单号（蓝色放大高亮）+ 右侧商家名称」，下方为产品/批次/数量表格（数量列只展示数字，无单位、无「已删 1 盒」等小字）+ 合计 +「删除」「扫码」按钮；无本批统计条、无暂存中标签、无更新时间与箱码数量、无提示文案，列表末尾展示「没有更多了」。同一商家可以有多张暂存单（单号不同）：出库页保存时选「合并」则并入已有单（仍 1 张），选「单独成单」则新建一张（如健安吉米UU医品cs 的 CK20261230-001 与 CK20261230-005）。",
+  "states": [
+    {
+      "id": "default",
+      "label": "暂存单列表（4 张）",
+      "summary": "4 个商家各 1 张暂存单；每张卡片含蓝色高亮单号、产品/批次/数量表格（纯数字）与「删除」「扫码」按钮，底部为「没有更多了」",
+      "enter": "出库给商家页点常驻入口条「暂存出库单」或右上角「···」",
+      "data": "GET /outbound/drafts → 暂存单列表（含商家、暂存单号、每款产品名称、批次、数量与合计）",
+      "events": [
+        "删除（弹出确认）",
+        "扫码（整单迁移至出库页）",
+        "返回出库给商家"
+      ]
+    },
+    {
+      "id": "confirm-del",
+      "label": "删除确认弹窗",
+      "summary": "点任一卡片「删除」弹出二次确认（示例为 李姐便利店 CK20261230-002 · 1 款 20 盒），取消返回列表、确认后删除该单",
+      "enter": "点击任一暂存单卡片底部的「删除」",
+      "data": "本地二次确认，未发起删除请求",
+      "events": [
+        "取消",
+        "确认删除"
+      ]
+    },
+    {
+      "id": "deleted",
+      "label": "已删除 1 张",
+      "summary": "确认删除后李姐便利店的暂存单移除，列表剩 3 张（7 款 126 盒），其他商家不受影响",
+      "enter": "在删除确认弹窗点「确认删除」",
+      "data": "DELETE /outbound/drafts/CK20261230-002 → 204；列表刷新为 3 张",
+      "events": [
+        "删除其他暂存单",
+        "扫码（迁移）",
+        "返回出库给商家"
+      ]
+    },
+    {
+      "id": "moved",
+      "label": "已迁移 1 张至出库页",
+      "summary": "在 健安吉米UU医品cs 的卡片点「扫码」后：该单 CK20261230-001 的全部已扫数据已迁移到出库页，本列表移除该单；剩 3 张（李姐 / 兴隆 / 康民，5 款 83 盒）。实际点击「扫码」会直接跳到出库给商家页的 loaded 态",
+      "enter": "在 健安 卡片点「扫码」并进入出库页（出库页 loaded 态即迁移结果，本页 moved 态用于查看迁移后的列表）",
+      "data": "POST /outbound/drafts/CK20261230-001/move → 整单已扫数据迁移至出库页，暂存列表移除该单",
+      "events": [
+        "扫码（迁移其他暂存单）",
+        "删除",
+        "返回出库给商家"
+      ]
+    },
+    {
+      "id": "merged",
+      "label": "合并后 · 健安仍 1 张单",
+      "summary": "出库页保存询问弹窗点「合并」后回到暂存列表：健安吉米UU医品cs 的 CK20261230-001 吸收本次新扫的 鱼油软胶囊 20（同品同批次累加 20 → 40），仍只有 1 张暂存单（3 款 83 盒）；其余暂存单不变",
+      "enter": "在出库页「该商家已有暂存出库单」询问弹窗点「合并」",
+      "data": "POST /outbound/drafts/CK20261230-001/merge { codes[] } → 同品同批次累加；该商家仍 1 张暂存单",
+      "events": [
+        "删除",
+        "扫码（迁移）",
+        "返回出库给商家"
+      ]
+    },
+    {
+      "id": "separate",
+      "label": "单独成单 · 健安 2 张单",
+      "summary": "出库页保存询问弹窗点「单独成单」后回到暂存列表：新建 CK20261230-005（健安吉米UU医品cs · 鱼油软胶囊 20），原 CK20261230-001 不变；同一商家存在 2 张暂存单、单号不同",
+      "enter": "在出库页「该商家已有暂存出库单」询问弹窗点「单独成单」",
+      "data": "POST /outbound/drafts { merchantId, codes[] } → 新建 CK20261230-005；同一商家允许多张单",
+      "events": [
+        "删除其中一张单",
+        "扫码（迁移）",
+        "返回出库给商家"
+      ]
+    },
+    {
+      "id": "empty",
+      "label": "暂无暂存单",
+      "summary": "尚未生成任何暂存单（或全部出库 / 删除）时展示空态，引导回到出库给商家扫码并保存",
+      "enter": "全部暂存单出库或删除后为空；或首次进入",
+      "data": "GET /outbound/drafts 返回空数组",
+      "events": [
+        "去扫码建单",
+        "返回出库给商家"
+      ]
+    }
+  ],
+  "regions": [
+    {
+      "hit": "back",
+      "label": "返回",
+      "type": "navigation",
+      "note": "返回出库给商家页，当前商家不变",
+      "nav": "home",
+      "states": [
+        "default",
+        "deleted",
+        "confirm-del",
+        "empty",
+        "moved",
+        "merged",
+        "separate"
+      ]
+    },
+    {
+      "hit": "d-jian",
+      "label": "健安吉米UU医品cs 的暂存单",
+      "type": "existing",
+      "note": "CK20261230-001：306版本产品 23、氨糖软骨素胶囊 20、鱼油软胶囊 20（合并后 40），默认 3 款 63 盒；数量列只展示纯数字，无「已删 1 盒」等小字",
+      "rules": [
+        "列表卡片即详情：不再单独进详情页，不再展示操作记录",
+        "保存时选择「合并」则本次码信息并入该单（同品同批次累加），该商家仍 1 张单",
+        "保存时选择「单独成单」则该商家出现多张单（单号不同）"
+      ],
+      "states": [
+        "default",
+        "confirm-del",
+        "merged",
+        "separate"
+      ]
+    },
+    {
+      "hit": "d-li",
+      "label": "李姐便利店 的暂存单",
+      "type": "existing",
+      "note": "CK20261230-002：鱼油软胶囊 20，1 款 20 盒；deleted 态删除后该卡片从列表移除",
+      "states": [
+        "default",
+        "confirm-del",
+        "moved",
+        "merged",
+        "separate"
+      ]
+    },
+    {
+      "hit": "d-xing",
+      "label": "兴隆超市 的暂存单",
+      "type": "existing",
+      "note": "CK20261230-003：氨糖软骨素胶囊 12、鱼油软胶囊 8，2 款 20 盒",
+      "states": [
+        "default",
+        "deleted",
+        "confirm-del",
+        "moved",
+        "merged",
+        "separate"
+      ]
+    },
+    {
+      "hit": "d-kang",
+      "label": "康民大药房 的暂存单",
+      "type": "existing",
+      "note": "CK20261230-004：306版本产品 23、氨糖软骨素胶囊 20，2 款 43 盒；数量列只展示纯数字，无任何小字",
+      "states": [
+        "default",
+        "deleted",
+        "confirm-del",
+        "moved",
+        "merged",
+        "separate"
+      ]
+    },
+    {
+      "hit": "del-jian",
+      "label": "删除（健安）",
+      "type": "interaction",
+      "note": "打开删除确认弹窗（原型弹窗示例为李姐便利店），确认后移除该商家的整张暂存单",
+      "rules": [
+        "删除需二次确认",
+        "只影响该商家，其他暂存单不受影响"
+      ],
+      "states": [
+        "default",
+        "merged",
+        "separate"
+      ]
+    },
+    {
+      "hit": "del-li",
+      "label": "删除（李姐）",
+      "type": "interaction",
+      "note": "打开删除确认弹窗；确认后演示删除的就是李姐便利店 CK20261230-002",
+      "rules": [
+        "删除后列表同步移除，删的是最后一张时回到空态"
+      ],
+      "states": [
+        "default",
+        "merged",
+        "separate"
+      ]
+    },
+    {
+      "hit": "del-xing",
+      "label": "删除（兴隆）",
+      "type": "interaction",
+      "note": "打开删除确认弹窗（原型弹窗示例为李姐便利店）",
+      "states": [
+        "default",
+        "merged",
+        "separate"
+      ]
+    },
+    {
+      "hit": "del-kang",
+      "label": "删除（康民）",
+      "type": "interaction",
+      "note": "打开删除确认弹窗（原型弹窗示例为李姐便利店）",
+      "states": [
+        "default",
+        "merged",
+        "separate"
+      ]
+    },
+    {
+      "hit": "scan-jian",
+      "label": "扫码（健安）",
+      "type": "navigation",
+      "note": "把 CK20261230-001 的全部已扫数据迁移至出库给商家页（home 的 loaded 态），本单随即从暂存列表移出；在出库页可继续扫描追加，扫完点「出库」→ 物流弹窗填单号 → 确认出库",
+      "nav": "home",
+      "rules": [
+        "迁移后出库页表格与箱码信息卡完整展示该单内容（2 款 43 盒）",
+        "迁移后该单不再留在暂存出库单列表（详见 moved 态）",
+        "在出库页点「扫描二维码」为页内浮层，扫到后自动追加到该单"
+      ],
+      "states": [
+        "default",
+        "deleted",
+        "merged",
+        "separate"
+      ]
+    },
+    {
+      "hit": "scan-li",
+      "label": "扫码（李姐）",
+      "type": "navigation",
+      "note": "把李姐便利店的暂存单已扫数据迁移至出库页继续扫码；原型统一以健安 CK20261230-001 演示迁移效果",
+      "nav": "home",
+      "states": [
+        "default",
+        "moved",
+        "merged",
+        "separate"
+      ]
+    },
+    {
+      "hit": "scan-xing",
+      "label": "扫码（兴隆）",
+      "type": "navigation",
+      "note": "把兴隆超市的暂存单已扫数据迁移至出库页继续扫码；原型统一以健安 CK20261230-001 演示迁移效果",
+      "nav": "home",
+      "states": [
+        "default",
+        "deleted",
+        "moved",
+        "merged",
+        "separate"
+      ]
+    },
+    {
+      "hit": "scan-kang",
+      "label": "扫码（康民）",
+      "type": "navigation",
+      "note": "把康民大药房的暂存单已扫数据迁移至出库页继续扫码；原型统一以健安 CK20261230-001 演示迁移效果",
+      "nav": "home",
+      "states": [
+        "default",
+        "deleted",
+        "moved",
+        "merged",
+        "separate"
+      ]
+    },
+    {
+      "hit": "del-cancel",
+      "label": "取消",
+      "type": "interaction",
+      "note": "关闭确认弹窗，暂存单保留",
+      "states": [
+        "confirm-del"
+      ]
+    },
+    {
+      "hit": "del-ok",
+      "label": "确认删除",
+      "type": "interaction",
+      "note": "删除李姐便利店的暂存单 CK20261230-002，列表剩 3 张并提示删除成功",
+      "rules": [
+        "删除后不可恢复，已删盒记录随单一并作废",
+        "不影响其他商家暂存单"
+      ],
+      "states": [
+        "confirm-del"
+      ]
+    },
+    {
+      "hit": "empty-scan",
+      "label": "去扫码建单",
+      "type": "navigation",
+      "note": "空态主操作，返回出库给商家页",
+      "nav": "home",
+      "states": [
+        "empty"
+      ]
+    },
+    {
+      "hit": "d-jian-new",
+      "label": "健安吉米UU医品cs 单独成单的新暂存单",
+      "type": "existing",
+      "note": "CK20261230-005：鱼油软胶囊 20，1 款 20 盒；仅在 separate 态出现，与 CK20261230-001 同属 健安吉米UU医品cs（单号不同）",
+      "rules": [
+        "同一商家可存在多张暂存单，各自独立删除 / 迁移",
+        "与已有暂存单同品同批次时不做累加"
+      ],
+      "states": [
+        "separate"
+      ]
+    },
+    {
+      "hit": "del-new",
+      "label": "删除（健安新单 CK20261230-005）",
+      "type": "interaction",
+      "note": "打开删除确认弹窗（原型弹窗示例为李姐便利店）；确认后删除该新建的暂存单",
+      "states": [
+        "separate"
+      ]
+    },
+    {
+      "hit": "scan-new",
+      "label": "扫码（健安新单 CK20261230-005）",
+      "type": "navigation",
+      "note": "把新建的 CK20261230-005 迁移至出库页继续扫码；原型统一以健安 CK20261230-001 演示迁移效果",
+      "nav": "home",
+      "states": [
+        "separate"
+      ]
+    }
+  ]
+}
+</script>
+
+<script>
+/* proto-runtime-inline */
+/* Minimal prototype runtime: state switching (data-when), nav postMessage, focus highlight. */
+(function () {
+  var state = null;
+  var prevState = null;
+
+  function meta() {
+    var el = document.getElementById('proto-meta');
+    if (!el) return null;
+    try { return JSON.parse(el.textContent); } catch (e) { console.error('[proto] bad proto-meta', e); return null; }
+  }
+
+  function setState(id) {
+    if (!id) return;
+    if (id === '__back') id = prevState || state || 'default';
+    if (id === state) { document.documentElement.setAttribute('data-proto-state', id); return; }
+    prevState = state;
+    state = id;
+    document.documentElement.setAttribute('data-proto-state', id);
+    document.querySelectorAll('[data-when]').forEach(function (el) {
+      var list = (el.getAttribute('data-when') || '').split(',').map(function (s) { return s.trim(); });
+      el.style.display = list.indexOf(id) > -1 ? '' : 'none';
+    });
+    document.body.dispatchEvent(new CustomEvent('proto:statechange', { detail: { id: id } }));
+    if (window.parent !== window) window.parent.postMessage({ type: 'proto-state', state: id }, '*');
+  }
+
+  function clearFocus() {
+    document.querySelectorAll('[data-hit]').forEach(function (el) {
+      el.style.outline = '';
+      el.style.outlineOffset = '';
+    });
+  }
+
+  function focusHit(hit) {
+    clearFocus();
+    if (!hit) return;
+    var el = document.querySelector('[data-hit="' + hit.replace(/"/g, '\\"') + '"]');
+    if (el) {
+      el.style.outline = '2px dashed #2563eb';
+      el.style.outlineOffset = '2px';
+    }
+  }
+
+  var style = document.createElement('style');
+  style.textContent = '[data-nav],[data-state]{cursor:pointer} [data-hit]{cursor:default} [data-nav][data-hit],[data-state][data-hit]{cursor:pointer}';
+  document.head.appendChild(style);
+
+  var params = new URLSearchParams(location.search);
+  var start = params.get('__s') || document.documentElement.getAttribute('data-proto-state') || 'default';
+  setState(start);
+
+  document.addEventListener('click', function (e) {
+    var st = e.target.closest && e.target.closest('[data-state]');
+    if (st) {
+      e.preventDefault();
+      setState(st.getAttribute('data-state'));
+      return;
+    }
+    var nav = e.target.closest && e.target.closest('[data-nav]');
+    if (!nav) return;
+    e.preventDefault();
+    var id = nav.getAttribute('data-nav');
+    var navState = nav.getAttribute('data-nav-state') || null;
+    if (window.parent !== window) {
+      window.parent.postMessage({ type: 'proto-navigate', id: id, state: navState }, '*');
+      return;
+    }
+    // 独立打开（非预览器 iframe）时：直接跳转到对应页面文件，可带初始状态
+    var pageFiles = {
+      home: '01-home.html',
+      'merchant-select': '02-merchant-select.html',
+      drafts: '03-drafts.html',
+      history: '05-history.html',
+      'history-detail': '06-history-detail.html'
+    };
+    if (pageFiles[id]) location.href = pageFiles[id] + (navState ? '?__s=' + encodeURIComponent(navState) : '');
+  });
+
+  window.addEventListener('message', function (e) {
+    var d = e.data || {};
+    if (d.type === 'proto-set-state') setState(d.state);
+    if (d.type === 'proto-focus') focusHit(d.hit);
+  });
+
+  window.__proto = { setState: setState, getState: function () { return state; }, getMeta: meta };
+})();
+
+</script>
+</body>
+</html>

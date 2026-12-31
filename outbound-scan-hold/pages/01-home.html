@@ -1,0 +1,1967 @@
+<!doctype html>
+<html lang="zh-CN" data-proto-state="empty">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>出库给商家</title>
+<link rel="stylesheet" href="../tokens.css">
+<link rel="stylesheet" href="../pda.css">
+</head>
+<body>
+
+<div class="screen">
+  <div class="statusbar">
+    <span>4:09</span>
+    <span class="icons">
+      <svg viewBox="0 0 18 12" fill="currentColor" width="16" height="11"><rect x="0" y="8" width="3" height="4" rx=".6"/><rect x="5" y="5" width="3" height="7" rx=".6"/><rect x="10" y="2.5" width="3" height="9.5" rx=".6"/><rect x="15" y="0" width="3" height="12" rx=".6"/></svg>
+      <svg viewBox="0 0 26 12" fill="none" stroke="currentColor" stroke-width="1.2" width="22" height="11"><rect x=".6" y=".6" width="21" height="10.8" rx="3"/><rect x="2.4" y="2.4" width="6" height="7.2" rx="1.2" fill="currentColor" stroke="none"/></svg>
+      <span style="font-size:11px;font-weight:500">38%</span>
+    </span>
+  </div>
+
+  <div class="appbar">
+    <div class="ic" data-hit="menu-left" aria-label="菜单">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 6.5h16M4 12h16M4 17.5h16"/></svg>
+    </div>
+    <div class="ttl">出库给商家</div>
+    <div class="ic" data-hit="menu-more" data-nav="drafts" aria-label="暂存出库单">
+      <svg viewBox="0 0 24 24" fill="currentColor"><circle cx="5.5" cy="12" r="1.9"/><circle cx="12" cy="12" r="1.9"/><circle cx="18.5" cy="12" r="1.9"/></svg>
+    </div>
+  </div>
+
+  <div class="scroll">
+    <div class="page">
+      <!-- 操作卡 A：空白态（康民大药房，暂无暂存单） -->
+      <div class="opcard" data-when="empty, scanning, scanned, scanned-more, scanned-after, box-detail, box-selected, box-scan, box-scanned, box-mismatch, box-deleted, save-confirm, saved, logi, logi-filled, out-ok, out-fail">
+        <div class="scan-btn" data-hit="scan-btn" data-state="scanning">扫描二维码</div>
+        <div class="mrow">
+          <div class="lab"><i>＊</i>商家</div>
+          <div class="val" data-hit="merchant-val">康民大药房</div>
+          <div class="pick" data-hit="pick-btn" data-nav="merchant-select">选择商家</div>
+        </div>
+      </div>
+
+      <!-- 操作卡 B：带入暂存单后在出库页继续扫码（健安吉米UU医品cs） -->
+      <div class="opcard" data-when="loaded, scanning-append, appended">
+        <div class="scan-btn" data-hit="scan-btn" data-state="scanning-append">扫描二维码</div>
+        <div class="mrow">
+          <div class="lab"><i>＊</i>商家</div>
+          <div class="val" data-hit="merchant-val">健安吉米UU医品cs</div>
+          <div class="pick" data-hit="pick-btn" data-nav="merchant-select">选择商家</div>
+        </div>
+      </div>
+
+      <!-- 操作卡 C：选择已有暂存单的商家（健安吉米UU医品cs）后，在出库页空白态扫码（保存时询问是否合并） -->
+      <div class="opcard" data-when="fresh-jian, scanning-jian, scanned-jian, merge-ask, merge-ask-sep, cleared">
+        <div class="scan-btn" data-hit="scan-btn" data-state="scanning-jian">扫描二维码</div>
+        <div class="mrow">
+          <div class="lab"><i>＊</i>商家</div>
+          <div class="val" data-hit="merchant-val">健安吉米UU医品cs</div>
+          <div class="pick" data-hit="pick-btn" data-nav="merchant-select">选择商家</div>
+        </div>
+      </div>
+
+      <!-- 暂存出库单常驻入口 -->
+      <div class="dentry" data-hit="draft-entry" data-nav="drafts">
+        <span class="di">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3.5h10a1.5 1.5 0 0 1 1.5 1.5v14a1.5 1.5 0 0 1-1.5 1.5H7A1.5 1.5 0 0 1 5.5 19V5A1.5 1.5 0 0 1 7 3.5Z"/><path d="M8.5 8.5h7M8.5 12h7M8.5 15.5h4"/></svg>
+        </span>
+        <b>暂存出库单</b>
+        <span class="go">查看<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg></span>
+      </div>
+
+      <!-- 表格：空态（空白态 / 保存成功后清空） -->
+      <div class="tcard min" data-when="empty, scanning, saved, fresh-jian, scanning-jian, cleared" data-hit="grid-card">
+        <table class="grid">
+          <colgroup><col style="width:46%"><col style="width:28%"><col style="width:26%"></colgroup>
+          <thead><tr><th>产品</th><th>批次</th><th>数量</th></tr></thead>
+          <tbody><tr><td class="empty-td" colspan="3">暂无数据</td></tr></tbody>
+        </table>
+      </div>
+
+      <!-- 表格：306版本产品 24 盒 -->
+      <div class="tcard" data-when="scanned, box-detail, box-selected, box-scan, box-scanned, box-mismatch" data-hit="grid-card">
+        <table class="grid">
+          <colgroup><col style="width:46%"><col style="width:28%"><col style="width:26%"></colgroup>
+          <thead><tr><th>产品</th><th>批次</th><th>数量</th></tr></thead>
+          <tbody>
+            <tr><td class="p">306版本产品</td><td class="code">20261225b</td><td class="qty">24</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- 表格：删 1 盒后 306版本产品 23 盒（仅 1 款；删除完成弹窗覆盖在已更新的页面之上） -->
+      <div class="tcard" data-when="box-deleted, scanned-after" data-hit="grid-card">
+        <table class="grid">
+          <colgroup><col style="width:46%"><col style="width:28%"><col style="width:26%"></colgroup>
+          <thead><tr><th>产品</th><th>批次</th><th>数量</th></tr></thead>
+          <tbody>
+            <tr><td class="p">306版本产品</td><td class="code">20261225b</td><td class="qty">23</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- 表格：2 款（306版本产品 23 盒 + 氨糖软骨素胶囊 20 盒） -->
+      <div class="tcard" data-when="scanned-more, save-confirm, logi, logi-filled, out-ok, out-fail, loaded, scanning-append" data-hit="grid-card">
+        <table class="grid">
+          <colgroup><col style="width:46%"><col style="width:28%"><col style="width:26%"></colgroup>
+          <thead><tr><th>产品</th><th>批次</th><th>数量</th></tr></thead>
+          <tbody>
+            <tr><td class="p">306版本产品</td><td class="code">20261225b</td><td class="qty">23</td></tr>
+            <tr><td class="p">氨糖软骨素胶囊</td><td class="code">20261210</td><td class="qty">20</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- 表格：3 款（继续扫码追加 鱼油软胶囊 20 盒） -->
+      <div class="tcard" data-when="appended" data-hit="grid-card">
+        <table class="grid">
+          <colgroup><col style="width:46%"><col style="width:28%"><col style="width:26%"></colgroup>
+          <thead><tr><th>产品</th><th>批次</th><th>数量</th></tr></thead>
+          <tbody>
+            <tr><td class="p">306版本产品</td><td class="code">20261225b</td><td class="qty">23</td></tr>
+            <tr><td class="p">氨糖软骨素胶囊</td><td class="code">20261210</td><td class="qty">20</td></tr>
+            <tr><td class="p">鱼油软胶囊</td><td class="code">20261118</td><td class="qty">20</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- 表格：健安吉米UU医品cs 新扫 鱼油软胶囊 20 盒（未保存，点保存时询问是否合并至已有暂存单） -->
+      <div class="tcard" data-when="scanned-jian, merge-ask, merge-ask-sep" data-hit="grid-card">
+        <table class="grid">
+          <colgroup><col style="width:46%"><col style="width:28%"><col style="width:26%"></colgroup>
+          <thead><tr><th>产品</th><th>批次</th><th>数量</th></tr></thead>
+          <tbody>
+            <tr><td class="p">鱼油软胶囊</td><td class="code">20261118</td><td class="qty">20</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- 信息分区标题：有二维码数据时统一为「二维码信息」，不展示箱码数量 / 未保存等附加文案 -->
+      <div class="sec-h" data-when="scanned, box-detail, box-selected, box-scan, box-scanned, box-mismatch, box-deleted, scanned-after">
+        <b>二维码信息</b>
+        <span class="save-btn" data-hit="save-btn" data-state="save-confirm">保存</span>
+      </div>
+      <div class="sec-h" data-when="scanned-more, save-confirm, logi, logi-filled, out-ok, out-fail">
+        <b>二维码信息</b>
+        <span class="save-btn" data-hit="save-btn" data-state="save-confirm">保存</span>
+      </div>
+      <div class="sec-h" data-when="scanned-jian, merge-ask, merge-ask-sep">
+        <b>二维码信息</b>
+        <span class="save-btn" data-hit="save-btn" data-state="merge-ask">保存</span>
+      </div>
+      <div class="sec-h" data-when="loaded, scanning-append">
+        <b>二维码信息</b>
+      </div>
+      <div class="sec-h" data-when="appended">
+        <b>二维码信息</b>
+      </div>
+
+      <!-- 箱码信息卡：1 箱 24 盒 -->
+      <div class="boxinfo" data-when="scanned, box-detail, box-selected, box-scan, box-scanned, box-mismatch" data-hit="boxinfo">
+        <div class="bi-row sn"><span class="k">箱码流水号：</span><span class="v">XCAA01501687</span></div>
+        <div class="bi-row"><span class="k">产品编码：</span><span class="v">456123</span></div>
+        <div class="bi-row"><span class="k">产品名称：</span><span class="v">306版本产品</span></div>
+        <div class="bi-row"><span class="k">批次：</span><span class="v">20261225b</span></div>
+        <div class="bi-row"><span class="k">内包装数量：</span><span class="v">24</span></div>
+        <div class="bi-btn" data-hit="box-detail-btn" data-state="box-detail">流水号详情</div>
+      </div>
+
+      <!-- 箱码信息卡：删 1 盒后 23 盒（仅 1 款） -->
+      <div class="boxinfo" data-when="box-deleted, scanned-after" data-hit="boxinfo">
+        <div class="bi-row sn"><span class="k">箱码流水号：</span><span class="v">XCAA01501687</span></div>
+        <div class="bi-row"><span class="k">产品编码：</span><span class="v">456123</span></div>
+        <div class="bi-row"><span class="k">产品名称：</span><span class="v">306版本产品</span></div>
+        <div class="bi-row"><span class="k">批次：</span><span class="v">20261225b</span></div>
+        <div class="bi-row"><span class="k">内包装数量：</span><span class="v">23</span></div>
+        <div class="bi-btn" data-hit="box-detail-btn" data-state="box-detail">流水号详情</div>
+      </div>
+
+      <!-- 箱码信息卡：2 箱（306版本产品 23 盒 + 氨糖软骨素胶囊 20 盒） -->
+      <div class="boxinfo" data-when="scanned-more, save-confirm, logi, logi-filled, out-ok, out-fail, loaded, scanning-append" data-hit="boxinfo">
+        <div class="bi-row sn"><span class="k">箱码流水号：</span><span class="v">XCAA01501687</span></div>
+        <div class="bi-row"><span class="k">产品编码：</span><span class="v">456123</span></div>
+        <div class="bi-row"><span class="k">产品名称：</span><span class="v">306版本产品</span></div>
+        <div class="bi-row"><span class="k">批次：</span><span class="v">20261225b</span></div>
+        <div class="bi-row"><span class="k">内包装数量：</span><span class="v">23</span></div>
+        <div class="bi-btn" data-hit="box-detail-btn" data-state="box-detail">流水号详情</div>
+      </div>
+      <div class="boxinfo" data-when="scanned-more, save-confirm, logi, logi-filled, out-ok, out-fail, loaded, scanning-append" data-hit="boxinfo">
+        <div class="bi-row sn"><span class="k">箱码流水号：</span><span class="v">XCAA01502233</span></div>
+        <div class="bi-row"><span class="k">产品编码：</span><span class="v">456128</span></div>
+        <div class="bi-row"><span class="k">产品名称：</span><span class="v">氨糖软骨素胶囊</span></div>
+        <div class="bi-row"><span class="k">批次：</span><span class="v">20261210</span></div>
+        <div class="bi-row"><span class="k">内包装数量：</span><span class="v">20</span></div>
+        <div class="bi-btn" data-hit="box-detail-btn2" data-state="box-detail">流水号详情</div>
+      </div>
+
+      <!-- 箱码信息卡：3 箱（继续扫码追加 鱼油软胶囊 20 盒） -->
+      <div class="boxinfo" data-when="appended" data-hit="boxinfo">
+        <div class="bi-row sn"><span class="k">箱码流水号：</span><span class="v">XCAA01501687</span></div>
+        <div class="bi-row"><span class="k">产品编码：</span><span class="v">456123</span></div>
+        <div class="bi-row"><span class="k">产品名称：</span><span class="v">306版本产品</span></div>
+        <div class="bi-row"><span class="k">批次：</span><span class="v">20261225b</span></div>
+        <div class="bi-row"><span class="k">内包装数量：</span><span class="v">23</span></div>
+        <div class="bi-btn" data-hit="box-detail-btn" data-state="box-detail">流水号详情</div>
+      </div>
+      <div class="boxinfo" data-when="appended" data-hit="boxinfo">
+        <div class="bi-row sn"><span class="k">箱码流水号：</span><span class="v">XCAA01502233</span></div>
+        <div class="bi-row"><span class="k">产品编码：</span><span class="v">456128</span></div>
+        <div class="bi-row"><span class="k">产品名称：</span><span class="v">氨糖软骨素胶囊</span></div>
+        <div class="bi-row"><span class="k">批次：</span><span class="v">20261210</span></div>
+        <div class="bi-row"><span class="k">内包装数量：</span><span class="v">20</span></div>
+        <div class="bi-btn" data-hit="box-detail-btn2" data-state="box-detail">流水号详情</div>
+      </div>
+      <div class="boxinfo" data-when="appended" data-hit="boxinfo">
+        <div class="bi-row sn"><span class="k">箱码流水号：</span><span class="v">XCAA01503321</span></div>
+        <div class="bi-row"><span class="k">产品编码：</span><span class="v">456131</span></div>
+        <div class="bi-row"><span class="k">产品名称：</span><span class="v">鱼油软胶囊</span></div>
+        <div class="bi-row"><span class="k">批次：</span><span class="v">20261118</span></div>
+        <div class="bi-row"><span class="k">内包装数量：</span><span class="v">20</span></div>
+        <div class="bi-btn" data-hit="box-detail-btn3" data-state="box-detail">流水号详情</div>
+      </div>
+
+      <!-- 箱码信息卡：健安吉米UU医品cs 新扫 鱼油软胶囊 20 盒 -->
+      <div class="boxinfo" data-when="scanned-jian, merge-ask, merge-ask-sep" data-hit="boxinfo">
+        <div class="bi-row sn"><span class="k">箱码流水号：</span><span class="v">XCAA01504410</span></div>
+        <div class="bi-row"><span class="k">产品编码：</span><span class="v">456131</span></div>
+        <div class="bi-row"><span class="k">产品名称：</span><span class="v">鱼油软胶囊</span></div>
+        <div class="bi-row"><span class="k">批次：</span><span class="v">20261118</span></div>
+        <div class="bi-row"><span class="k">内包装数量：</span><span class="v">20</span></div>
+        <div class="bi-btn" data-hit="box-detail-btn3" data-state="box-detail">流水号详情</div>
+      </div>
+
+      <!-- 底部按钮：所有状态固定为 清空数据 / 出库 / 查看出库历史（出库按钮永不变化） -->
+      <div class="foot">
+        <div class="frow">
+          <div class="btn btn-soft" data-when="empty, scanning, saved, fresh-jian, cleared" data-hit="clear-btn">清空数据</div>
+          <div class="btn btn-soft" data-when="scanned, scanned-more, box-detail, box-selected, box-scan, box-mismatch, box-scanned, box-deleted, scanned-after, save-confirm, logi, logi-filled, out-ok, out-fail, scanned-jian, merge-ask, merge-ask-sep" data-hit="clear-btn" data-state="empty">清空数据</div>
+          <div class="btn btn-soft" data-when="loaded, scanning-append, appended" data-hit="clear-btn" data-state="cleared">清空数据</div>
+          <div class="btn btn-main" data-hit="out-btn" data-state="logi">出库</div>
+        </div>
+        <div class="btn-hist" data-hit="hist-btn" data-nav="history">查看出库历史</div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- 页面内扫码浮层：空白态（不跳新页面） -->
+  <div class="scam" data-when="scanning">
+    <div class="statusbar">
+      <span>4:09</span>
+      <span class="icons">
+        <svg viewBox="0 0 18 12" fill="currentColor" width="16" height="11"><rect x="0" y="8" width="3" height="4" rx=".6"/><rect x="5" y="5" width="3" height="7" rx=".6"/><rect x="10" y="2.5" width="3" height="9.5" rx=".6"/><rect x="15" y="0" width="3" height="12" rx=".6"/></svg>
+        <svg viewBox="0 0 26 12" fill="none" stroke="currentColor" stroke-width="1.2" width="22" height="11"><rect x=".6" y=".6" width="21" height="10.8" rx="3"/><rect x="2.4" y="2.4" width="6" height="7.2" rx="1.2" fill="currentColor" stroke="none"/></svg>
+        <span style="font-size:11px;font-weight:500">38%</span>
+      </span>
+    </div>
+    <div class="appbar">
+      <div class="ic" data-hit="scam-back" data-state="empty" aria-label="返回">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 5-7 7 7 7"/></svg>
+      </div>
+      <div class="ttl">扫描二维码</div>
+      <div class="ic" data-hit="scam-torch" aria-label="手电筒">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3h8l-1.2 5.2a2 2 0 0 1-1 1.5V19a1.5 1.5 0 0 1-1.5 1.5h-.6A1.5 1.5 0 0 1 10.2 19V9.7a2 2 0 0 1-1-1.5L8 3Z"/><path d="M10.2 12h3.6"/></svg>
+      </div>
+    </div>
+    <div class="cam-view">
+      <div class="finder">
+        <i class="c tl"></i><i class="c tr"></i><i class="c bl"></i><i class="c br"></i>
+        <div class="laser"></div>
+      </div>
+      <div class="cam-hint">将箱码 / 盒码放入框内，自动识别</div>
+    </div>
+    <div class="sheet">
+      <div class="sh-title">对准产品二维码（页面内扫码）</div>
+      <div class="sh-mer">
+        <span class="sh-lab">当前商家</span>
+        <b>康民大药房</b>
+      </div>
+      <div class="sh-btns">
+        <div class="btn btn-soft" data-hit="scam-cancel" data-state="empty">取消</div>
+        <div class="btn btn-main" data-hit="scam-sim" data-state="scanned">模拟扫到箱码</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 页面内扫码浮层：带入暂存单后在出库页继续扫码 -->
+  <div class="scam" data-when="scanning-append">
+    <div class="statusbar">
+      <span>4:12</span>
+      <span class="icons">
+        <svg viewBox="0 0 18 12" fill="currentColor" width="16" height="11"><rect x="0" y="8" width="3" height="4" rx=".6"/><rect x="5" y="5" width="3" height="7" rx=".6"/><rect x="10" y="2.5" width="3" height="9.5" rx=".6"/><rect x="15" y="0" width="3" height="12" rx=".6"/></svg>
+        <svg viewBox="0 0 26 12" fill="none" stroke="currentColor" stroke-width="1.2" width="22" height="11"><rect x=".6" y=".6" width="21" height="10.8" rx="3"/><rect x="2.4" y="2.4" width="6" height="7.2" rx="1.2" fill="currentColor" stroke="none"/></svg>
+        <span style="font-size:11px;font-weight:500">39%</span>
+      </span>
+    </div>
+    <div class="appbar">
+      <div class="ic" data-hit="scam-back2" data-state="loaded" aria-label="返回">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 5-7 7 7 7"/></svg>
+      </div>
+      <div class="ttl">扫描二维码</div>
+      <div class="ic" data-hit="scam-torch2" aria-label="手电筒">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3h8l-1.2 5.2a2 2 0 0 1-1 1.5V19a1.5 1.5 0 0 1-1.5 1.5h-.6A1.5 1.5 0 0 1 10.2 19V9.7a2 2 0 0 1-1-1.5L8 3Z"/><path d="M10.2 12h3.6"/></svg>
+      </div>
+    </div>
+    <div class="cam-view">
+      <div class="finder">
+        <i class="c tl"></i><i class="c tr"></i><i class="c bl"></i><i class="c br"></i>
+        <div class="laser"></div>
+      </div>
+      <div class="cam-hint">将箱码 / 盒码放入框内，自动识别</div>
+    </div>
+    <div class="sheet">
+      <div class="sh-title">在出库页继续扫描（页面内扫码）</div>
+      <div class="sh-mer">
+        <span class="sh-lab">当前商家</span>
+        <b>健安吉米UU医品cs</b>
+      </div>
+      <div class="sh-btns">
+        <div class="btn btn-soft" data-hit="scam-cancel2" data-state="loaded">取消</div>
+        <div class="btn btn-main" data-hit="scam-sim2" data-state="appended">模拟扫到箱码</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 页面内扫码浮层：健安吉米UU医品cs 空白态（选择已有暂存单的商家后新扫） -->
+  <div class="scam" data-when="scanning-jian">
+    <div class="statusbar">
+      <span>4:13</span>
+      <span class="icons">
+        <svg viewBox="0 0 18 12" fill="currentColor" width="16" height="11"><rect x="0" y="8" width="3" height="4" rx=".6"/><rect x="5" y="5" width="3" height="7" rx=".6"/><rect x="10" y="2.5" width="3" height="9.5" rx=".6"/><rect x="15" y="0" width="3" height="12" rx=".6"/></svg>
+        <svg viewBox="0 0 26 12" fill="none" stroke="currentColor" stroke-width="1.2" width="22" height="11"><rect x=".6" y=".6" width="21" height="10.8" rx="3"/><rect x="2.4" y="2.4" width="6" height="7.2" rx="1.2" fill="currentColor" stroke="none"/></svg>
+        <span style="font-size:11px;font-weight:500">39%</span>
+      </span>
+    </div>
+    <div class="appbar">
+      <div class="ic" data-hit="scam-back3" data-state="fresh-jian" aria-label="返回">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 5-7 7 7 7"/></svg>
+      </div>
+      <div class="ttl">扫描二维码</div>
+      <div class="ic" data-hit="scam-torch3" aria-label="手电筒">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3h8l-1.2 5.2a2 2 0 0 1-1 1.5V19a1.5 1.5 0 0 1-1.5 1.5h-.6A1.5 1.5 0 0 1 10.2 19V9.7a2 2 0 0 1-1-1.5L8 3Z"/><path d="M10.2 12h3.6"/></svg>
+      </div>
+    </div>
+    <div class="cam-view">
+      <div class="finder">
+        <i class="c tl"></i><i class="c tr"></i><i class="c bl"></i><i class="c br"></i>
+        <div class="laser"></div>
+      </div>
+      <div class="cam-hint">将箱码 / 盒码放入框内，自动识别</div>
+    </div>
+    <div class="sheet">
+      <div class="sh-title">对准产品二维码（页面内扫码）</div>
+      <div class="sh-mer">
+        <span class="sh-lab">当前商家</span>
+        <b>健安吉米UU医品cs</b>
+      </div>
+      <div class="sh-btns">
+        <div class="btn btn-soft" data-hit="scam-cancel3" data-state="fresh-jian">取消</div>
+        <div class="btn btn-main" data-hit="scam-sim3" data-state="scanned-jian">模拟扫到箱码</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 流水号详情弹窗 -->
+  <div class="mask" data-when="box-detail,box-selected,box-scan,box-scanned,box-mismatch">
+    <div class="dlg">
+      <div class="dlg-head">
+        <span class="dg-ic">i</span>
+        <span class="dg-t">流水号详情</span>
+        <span class="dg-x" data-hit="bx-close" data-state="scanned">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg>
+        </span>
+      </div>
+
+      <div class="dlg-body">
+        <!-- 盒码列表 -->
+        <div data-when="box-detail,box-selected">
+          <div class="dg-sub">流水号详情：</div>
+          <div class="dg-row"><span class="k">箱码流水号</span><span class="v" style="font-weight:600;color:#1d4ed8">XCAA01501687</span></div>
+          <div class="dg-cap">盒码流水号（共 <b>24 盒</b>）· 勾选要删除的盒</div>
+
+          <div class="bx-row"><span class="ck"></span><span>HCAA01990301</span></div>
+          <div class="bx-row"><span class="ck"></span><span>HCAA01990302</span></div>
+          <div class="bx-row"><span class="ck"></span><span>HCAA01990303</span></div>
+          <div class="bx-row"><span class="ck"></span><span>HCAA01990304</span></div>
+          <div class="bx-row"><span class="ck"></span><span>HCAA01990305</span></div>
+          <div class="bx-row"><span class="ck"></span><span>HCAA01990306</span></div>
+          <div class="bx-row"><span class="ck"></span><span>HCAA01990307</span></div>
+          <div class="bx-row"><span class="ck"></span><span>HCAA01990308</span></div>
+          <div class="bx-row"><span class="ck"></span><span>HCAA01990309</span></div>
+          <div class="bx-row"><span class="ck"></span><span>HCAA01990310</span></div>
+          <div class="bx-row"><span class="ck"></span><span>HCAA01990311</span></div>
+          <div class="bx-row"><span class="ck"></span><span>HCAA01990312</span></div>
+          <div class="bx-row"><span class="ck"></span><span>HCAA01990313</span></div>
+          <div class="bx-row"><span class="ck"></span><span>HCAA01990314</span></div>
+          <div class="bx-row"><span class="ck"></span><span>HCAA01990315</span></div>
+          <div class="bx-row"><span class="ck"></span><span>HCAA01990316</span></div>
+          <div class="bx-row"><span class="ck"></span><span>HCAA01990317</span></div>
+          <div class="bx-row"><span class="ck"></span><span>HCAA01990318</span></div>
+          <div class="bx-row"><span class="ck"></span><span>HCAA01990319</span></div>
+          <div class="bx-row"><span class="ck"></span><span>HCAA01990320</span></div>
+          <div class="bx-row"><span class="ck"></span><span>HCAA01990321</span></div>
+          <div class="bx-row"><span class="ck"></span><span>HCAA01990322</span></div>
+          <div class="bx-row"><span class="ck"></span><span>HCAA01990323</span></div>
+          <div class="bx-row" data-hit="bx-row" data-state="box-selected">
+            <span class="ck"></span><span>HCAA01990324</span>
+            <span class="bn"><span data-when="box-detail">点选删除</span><span data-when="box-selected">已选</span></span>
+          </div>
+        </div>
+
+        <!-- 扫码确认删除（待扫描 / 扫错 / 已扫描到 → 流水号框高亮选中） -->
+        <div data-when="box-scan,box-mismatch,box-scanned">
+          <div class="dg-sub">删除确认</div>
+          <div class="del-card" data-hit="del-card">
+            <div class="dc-main">
+              <span class="k">待删除盒码流水号</span>
+              <span class="v">HCAA01990324</span>
+            </div>
+            <span class="dc-st wait" data-when="box-scan,box-mismatch">待扫描</span>
+            <span class="dc-st ok" data-when="box-scanned">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>已扫描
+            </span>
+          </div>
+          <div class="scan-trigger" data-when="box-scan,box-mismatch" data-hit="bx-scan" data-state="box-scanned">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8V6a2 2 0 0 1 2-2h2M20 8V6a2 2 0 0 0-2-2h-2M4 16v2a2 2 0 0 0 2 2h2M20 16v2a2 2 0 0 1-2 2h-2"/><path d="M4 12h16"/></svg>
+            <span data-when="box-scan">扫描盒码</span><span data-when="box-mismatch">重新扫描盒码</span>
+          </div>
+          <div class="scan-trigger" data-when="box-scanned" data-hit="bx-scan-again" data-state="box-scan">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8V6a2 2 0 0 1 2-2h2M20 8V6a2 2 0 0 0-2-2h-2M4 16v2a2 2 0 0 0 2 2h2M20 16v2a2 2 0 0 1-2 2h-2"/><path d="M4 12h16"/></svg>
+            <span>重新扫描盒码</span>
+          </div>
+          <span class="link-demo" data-when="box-scan" data-hit="bx-mismatch-demo" data-state="box-mismatch">模拟扫到不一致的盒码 HCAA01990305 ›</span>
+        </div>
+      </div>
+
+      <!-- 弹窗底部操作：未选择要删除的盒码时（box-detail）弹窗下方不展示任何按钮 -->
+      <div class="dlg-foot" data-when="box-selected">
+        <div class="btn btn-ghost" data-hit="bx-cancel" data-state="box-detail">取消</div>
+        <div class="btn btn-danger" data-hit="bx-del" data-state="box-scan">删除所选（1）</div>
+      </div>
+      <div class="dlg-foot" data-when="box-scan, box-mismatch">
+        <div class="btn btn-ghost" data-hit="bx-cancel-scan" data-state="box-selected">取消</div>
+        <div class="btn btn-dis" data-hit="bx-confirm-off">确认删除</div>
+      </div>
+      <div class="dlg-foot" data-when="box-scanned">
+        <div class="btn btn-ghost" data-hit="bx-cancel-scan2" data-state="box-selected">取消</div>
+        <div class="btn btn-danger" data-hit="bx-del-ok" data-state="box-deleted">确认删除</div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- 删除完成弹窗（确认删除后弹出；底层本页数量已刷新为 23 盒，点「完成」回到出库页） -->
+  <div class="mask center" data-when="box-deleted">
+    <div class="cfm del-ok-cfm" data-hit="del-ok-cfm">
+      <span class="okic">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
+      </span>
+      <h4>已删除 1 盒</h4>
+      <div class="cfm-btns">
+        <div class="btn btn-main" data-hit="bx-done" data-state="scanned-after">完成</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 保存二次确认弹窗 -->
+  <div class="mask center" data-when="save-confirm">
+    <div class="cfm" data-hit="save-cfm">
+      <h4>保存为暂存出库单？</h4>
+      <div class="cfm-btns">
+        <div class="btn btn-ghost" data-hit="save-cancel" data-state="__back">取消</div>
+        <div class="btn btn-main" data-hit="save-ok" data-state="saved">确认保存</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 保存询问弹窗：该商家已有暂存出库单 → 页签切换「合并至已有暂存单 / 单独成单」，底部固定 取消 / 确定 -->
+  <div class="mask center" data-when="merge-ask, merge-ask-sep">
+    <div class="cfm merge-cfm" data-hit="merge-cfm">
+      <h4>提示</h4>
+      <p class="mlead">该商家已有暂存出库单，请选择成单方式</p>
+      <div class="mtabs">
+        <span class="mtab" data-hit="mtab-merge" data-state="merge-ask">合并成单</span>
+        <span class="mtab" data-hit="mtab-sep" data-state="merge-ask-sep">单独成单</span>
+      </div>
+      <div class="msum" data-when="merge-ask">
+        <div class="mtxt">当前商家已有暂存出库单 <b>CK20261230-001</b>，确定后将本次扫码数据合并入该出库单中。</div>
+      </div>
+      <div class="msum" data-when="merge-ask-sep">
+        <div class="mtxt">确定后将本次扫码数据保存为一张新的暂存出库单。</div>
+      </div>
+      <div class="cfm-btns">
+        <div class="btn btn-ghost" data-hit="merge-cancel" data-state="scanned-jian">取消</div>
+        <div class="btn btn-main" data-when="merge-ask" data-hit="merge-ok" data-nav="drafts" data-nav-state="merged">确定</div>
+        <div class="btn btn-main" data-when="merge-ask-sep" data-hit="merge-ok-sep" data-nav="drafts" data-nav-state="separate">确定</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 出库：物流单号弹窗 -->
+  <div class="mask center" data-when="logi,logi-filled">
+    <div class="cfm" data-hit="logi-cfm">
+      <div class="w-row" data-when="logi">
+        <label><i>＊</i>物流单号</label>
+        <input class="w-input" data-hit="w1" placeholder="请输入物流单号">
+      </div>
+      <div class="w-row" data-when="logi-filled">
+        <label><i>＊</i>物流单号</label>
+        <input class="w-input done" data-hit="w1" value="SF1482736450123">
+      </div>
+      <span class="link-demo" data-when="logi" data-hit="w-demo" data-state="logi-filled">模拟填写物流单号 SF1482736450123 ›</span>
+      <div class="cfm-btns">
+        <div class="btn btn-ghost" data-hit="logi-cancel" data-state="__back">取消</div>
+        <div class="btn btn-dis" data-when="logi" data-hit="logi-ok-off">确认出库</div>
+        <div class="btn btn-main" data-when="logi-filled" data-hit="logi-ok" data-state="out-ok">确认出库</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 出库成功：过场提示弹窗（约 2 秒自动消失，随后回到该商家空白态） -->
+  <div class="mask center" data-when="out-ok">
+    <div class="cfm out-cfm" data-hit="out-ok-cfm" data-state="empty">
+      <div class="out-ic ok">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
+      </div>
+      <h4>出库成功</h4>
+    </div>
+  </div>
+
+  <!-- 出库失败：保留已填物流单号，可返回修改或重新提交 -->
+  <div class="mask center" data-when="out-fail">
+    <div class="cfm out-cfm" data-hit="out-fail-cfm">
+      <div class="out-ic fail">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 8v5M12 16.5h.01"/><circle cx="12" cy="12" r="9"/></svg>
+      </div>
+      <h4>出库失败</h4>
+      <div class="cfm-btns">
+        <div class="btn btn-ghost" data-hit="out-back" data-state="logi-filled">返回</div>
+        <div class="btn btn-main" data-hit="out-retry" data-state="out-ok">重新提交</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+(function () {
+  var timer = null;
+  function arm() {
+    var cur = document.documentElement.getAttribute("data-proto-state");
+    if (timer) { clearTimeout(timer); timer = null; }
+    if (cur === "out-ok") {
+      timer = setTimeout(function () {
+        if (window.__proto && window.__proto.getState() === "out-ok") window.__proto.setState("empty");
+      }, 2000);
+    }
+  }
+  window.addEventListener("load", function () {
+    document.body.addEventListener("proto:statechange", arm);
+  });
+})();
+</script>
+
+<script type="application/json" id="proto-meta">
+{
+  "id": "home",
+  "title": "出库给商家",
+  "module": "outbound",
+  "summary": "沿用现有 PDA「出库给商家」骨架。底部固定为「清空数据 / 出库 / 查看出库历史」，出库按钮在任何状态都不变形、不替换。正常直接出库：页内扫码 → 点「出库」→ 弹出物流单号弹窗 → 填单号点「确认出库」→ 出库结果。暂存是旁路能力：本页有未保存的扫码信息时，二维码信息区右侧出现小号「保存」按钮，点击先弹二次确认，确认后生成暂存出库单并清空本页；若该商家已有暂存出库单（如 健安吉米UU医品cs 的 CK20261230-001），点「保存」改为询问是否合并至已有暂存单——合并则同商家仍只有 1 张单，不合并则单独成单（同商家多张单、单号不同）。数量列只展示数字（盒数，无单位）；删 1 盒 24 → 23，内包装数量=该箱当前剩余盒数；删盒必须勾选后点删除、再手动扫描对应的盒码并标识「已扫描到」，才能点「确认删除」。流水号详情弹窗不展示产品名称；未选择要删除的盒码时弹窗下方无按钮。",
+  "states": [
+    {
+      "id": "empty",
+      "label": "空白态 · 未扫码",
+      "summary": "商家 康民大药房 暂无暂存单：表格暂无数据，底部仍是 清空数据（置灰）/ 出库（外观不变，无数据时点击不响应）/ 查看出库历史；无「保存」按钮",
+      "enter": "进入页面；或切换到还没有暂存单的商家",
+      "data": "GET /outbound/current?merchantId= → 当前商家、暂存单为空",
+      "events": [
+        "扫描二维码",
+        "选择商家",
+        "进入暂存出库单"
+      ]
+    },
+    {
+      "id": "scanning",
+      "label": "页面内扫码（空白态）",
+      "summary": "点「扫描二维码」在当前页拉起取景浮层，不是新页面；识别后浮层收起，结果直接展示在本页下方",
+      "enter": "空白态点「扫描二维码」",
+      "data": "页内调起 PDA 扫码；识别后只在本页缓冲已扫的码",
+      "events": [
+        "模拟扫到箱码 XCAA01501687",
+        "取消"
+      ]
+    },
+    {
+      "id": "scanned",
+      "label": "扫到箱码 · 可直接出库",
+      "summary": "本页下方出现 306版本产品 / 20261225b / 24 盒 与箱码信息卡（内包装数量 24）和「流水号详情」；扫码信息区右侧出现小号「保存」按钮；底部「出库」保持原样可点，点它弹出物流单号弹窗",
+      "enter": "页面内扫码识别到箱码 XCAA01501687",
+      "data": "GET /trace/case/XCAA01501687 → 产品编码 456123、批次 20261225b、内包装数量 24 及 24 个盒码；仅本页缓冲",
+      "events": [
+        "出库（弹物流弹窗）",
+        "保存（先弹二次确认）",
+        "流水号详情",
+        "再次扫描二维码",
+        "清空数据"
+      ]
+    },
+    {
+      "id": "scanned-more",
+      "label": "再扫一箱 · 2 款 43 盒",
+      "summary": "继续扫到第二个箱码 XCAA01502233（氨糖软骨素胶囊 20）：表格两行 23 + 20，下方两张箱码信息卡；二维码信息区标题为「二维码信息」，右侧「保存」按钮；点「出库」弹物流弹窗，点「保存」弹保存确认弹窗",
+      "enter": "删盒后再扫一箱（或连续扫两箱）",
+      "data": "GET /trace/case/XCAA01502233；本页缓冲累计 2 个箱码，未建暂存单",
+      "events": [
+        "出库（弹物流弹窗，2 款 43 盒）",
+        "保存（弹确认弹窗）",
+        "流水号详情",
+        "清空数据"
+      ]
+    },
+    {
+      "id": "box-detail",
+      "label": "流水号详情 · 未选",
+      "summary": "弹窗只展示箱码流水号 XCAA01501687 与 24 个盒码流水号（不展示产品名称）；未选择要删除的盒码时，弹窗下方没有任何按钮",
+      "enter": "在箱码信息卡点「流水号详情」",
+      "data": "GET /trace/case/XCAA01501687/boxes → 24 条盒码流水号，无产品名称行",
+      "events": [
+        "点选盒码",
+        "关闭弹窗"
+      ]
+    },
+    {
+      "id": "box-selected",
+      "label": "流水号详情 · 勾选 1 盒",
+      "summary": "勾选第 24 盒 HCAA01990324 后，弹窗下方出现「取消」与红色「删除所选（1）」可点",
+      "enter": "在盒码列表中点击某一盒",
+      "data": "本地选中态：selected=[HCAA01990324]",
+      "events": [
+        "删除所选（1）",
+        "取消",
+        "关闭弹窗"
+      ]
+    },
+    {
+      "id": "box-scan",
+      "label": "删除确认 · 待扫盒码",
+      "summary": "点「删除所选（1）」后进入扫描确认：流水号框展示待删除盒码 HCAA01990324，框右侧标签为灰色「待扫描」，底部「确认删除」置灰不可点；只有手动扫描对应盒码后才能确认",
+      "enter": "点击「删除所选（1）」",
+      "data": "待校验盒码 HCAA01990324（不下发删除请求）",
+      "events": [
+        "扫描盒码（正确→box-scanned）",
+        "扫到不一致盒码",
+        "取消"
+      ]
+    },
+    {
+      "id": "box-mismatch",
+      "label": "删除确认 · 扫错盒码",
+      "summary": "扫到的盒码 HCAA01990305 与所选不一致：流水号框仍为未高亮的「待扫描」状态，「确认删除」仍置灰，扫码按钮文案变为「重新扫描盒码」，可继续重扫",
+      "enter": "在待扫状态扫到非所选盒码",
+      "data": "本地校验 scanCode !== selected → 拦截，无后端写操作",
+      "events": [
+        "重新扫描盒码",
+        "取消"
+      ]
+    },
+    {
+      "id": "box-scanned",
+      "label": "删除确认 · 已扫描到盒码",
+      "summary": "扫描到一致盒码后，原「待删除盒码流水号」框整体高亮选中（蓝底 + 蓝色描边 + 选中光圈），框右侧标签变为蓝色带勾「已扫描」，不再额外新增提示框；底部「确认删除」变为可点的红色按钮；扫码按钮变为「重新扫描盒码」；还未真正删除",
+      "enter": "待扫状态点「扫描盒码」扫到一致盒码",
+      "data": "本地校验通过，仅标记扫描已匹配（仍未下发删除请求）",
+      "events": [
+        "确认删除（执行删除）",
+        "重新扫描盒码",
+        "取消"
+      ]
+    },
+    {
+      "id": "box-deleted",
+      "label": "删除完成弹窗 · 剩 23 盒",
+      "summary": "点「确认删除」后流水号详情弹窗关闭，弹出居中的删除完成弹窗（绿色对勾 +「已删除 1 盒」+「完成」按钮，无其他文案）；底层本页数量已刷新为 23 / 内包装数量 23；点「完成」弹窗关闭，回到出库页",
+      "enter": "已扫描到盒码后点击「确认删除」",
+      "data": "POST /trace/case/XCAA01501687/boxes/delete { boxCode } → 返回剩余 23 盒",
+      "events": [
+        "完成（关闭弹窗回到出库页 scanned-after）"
+      ]
+    },
+    {
+      "id": "scanned-after",
+      "label": "删 1 盒后的出库页",
+      "summary": "删除完成弹窗关闭后回到本页：表格数量 23，箱码信息卡内包装数量 23；二维码信息区标题为「二维码信息」+ 保存按钮；底部仍是 出库",
+      "enter": "删除完成弹窗点「完成」",
+      "data": "沿用删除结果刷新本页缓冲：该箱 24 → 23 盒",
+      "events": [
+        "出库（弹物流弹窗）",
+        "保存（弹确认弹窗）",
+        "再次扫描二维码",
+        "流水号详情"
+      ]
+    },
+    {
+      "id": "save-confirm",
+      "label": "保存二次确认弹窗",
+      "summary": "点「保存」后先弹居中二次确认「保存为暂存出库单？」——只保留标题与「取消 / 确认保存」两个按钮，无其他文案；点「取消」回到上一状态，点「确认保存」才真正暂存",
+      "enter": "在 scanned / scanned-after / scanned-more 态点扫码信息区的「保存」",
+      "data": "本地二次确认，未调用保存接口；示例以 scanned-more（2 个箱码 · 2 款 43 盒）为准",
+      "events": [
+        "取消（回到上一状态）",
+        "确认保存"
+      ]
+    },
+    {
+      "id": "saved",
+      "label": "保存成功 · 本页清空",
+      "summary": "点「确认保存」后把本页展示的全部码信息存为 CK20261230-004（2 款 · 43 盒）；本页清空（表格暂无数据、二维码信息区消失）；底部按钮没有变化，仍是 清空数据 / 出库 / 查看出库历史",
+      "enter": "在保存确认弹窗点「确认保存」",
+      "data": "POST /outbound/drafts { merchantId, codes[] } → 返回 draftNo CK20261230-004；成功后清空本页缓冲",
+      "events": [
+        "选择商家（下一个商家）",
+        "进入暂存出库单",
+        "关闭提示"
+      ]
+    },
+    {
+      "id": "fresh-jian",
+      "label": "已选商家 · 健安吉米UU医品cs（空白态）",
+      "summary": "在选择商家页选中 健安吉米UU医品cs 并确认后回到出库页：该商家在本批已有暂存出库单 CK20261230-001，但不会自动带入，本页为空白态（暂无数据、无保存按钮、清空数据置灰）；点「扫描二维码」在当前页内扫码",
+      "enter": "在选择商家页选中 健安吉米UU医品cs 并点「确认选择」",
+      "data": "GET /outbound/current?merchantId= → 仅切换当前商家，不加载该商家的暂存单",
+      "events": [
+        "扫描二维码",
+        "选择商家",
+        "进入暂存出库单"
+      ]
+    },
+    {
+      "id": "scanning-jian",
+      "label": "页面内扫码（健安 · 空白态）",
+      "summary": "对 健安吉米UU医品cs 在当前页拉起扫码浮层；识别到新箱码后浮层收起，结果直接展示在本页下方，仅在本页缓冲、尚未保存",
+      "enter": "fresh-jian 点「扫描二维码」",
+      "data": "页内扫码；只在本页缓冲新扫到的码，不自动并入该商家已有的暂存单",
+      "events": [
+        "模拟扫到箱码 XCAA01504410（鱼油软胶囊 20 盒）",
+        "取消"
+      ]
+    },
+    {
+      "id": "scanned-jian",
+      "label": "健安新扫一箱 · 待保存",
+      "summary": "扫到 鱼油软胶囊 / 20261118 / 20：表格 1 行，二维码信息区右侧出现「保存」，下方 1 张箱码信息卡；本页只是本次新扫的未保存数据，与该商家已有暂存单 CK20261230-001 互不影响，点「保存」时再询问是否合并",
+      "enter": "scanning-jian 扫到箱码 XCAA01504410",
+      "data": "GET /trace/case/XCAA01504410 → 鱼油软胶囊、批次 20261118、内包装 20 盒；仅本页缓冲",
+      "events": [
+        "保存（弹出是否合并的询问）",
+        "流水号详情",
+        "再次扫描二维码",
+        "清空数据"
+      ]
+    },
+    {
+      "id": "merge-ask",
+      "label": "保存询问 · 合并成单（默认页签）",
+      "summary": "点「保存」时检测到该商家已有暂存出库单：弹出居中「提示」弹窗，标题「提示」+ 正文「该商家已有暂存出库单，请选择成单方式」位于页签上方；分段页签为「合并成单 / 单独成单」，默认选中「合并成单」，下方说明「当前商家已有暂存出库单 CK20261230-001（蓝色字体），确定后将本次扫码数据合并入该出库单中。」；底部固定「取消 / 确定」，点「确定」执行合并（同商家仍只有 1 张单）",
+      "enter": "scanned-jian 点「保存」",
+      "data": "GET /outbound/drafts?merchantId= → 命中已有暂存单 CK20261230-001；此步仅弹询问，尚未写数据",
+      "events": [
+        "切换页签（单独成单 → merge-ask-sep）",
+        "取消（回到 scanned-jian）",
+        "确定（合并成单 → drafts 的 merged 态）"
+      ]
+    },
+    {
+      "id": "merge-ask-sep",
+      "label": "保存询问 · 单独成单（页签切换）",
+      "summary": "把页签切到「单独成单」：页签下方说明「确定后将本次扫码数据保存为一张新的暂存出库单。」；底部仍固定「取消 / 确定」，点「确定」执行单独成单（新建一张暂存单，同商家 2 张单、单号不同）",
+      "enter": "merge-ask 点弹窗顶部「单独成单」页签",
+      "data": "切换为新建暂存单分支；此步仅切换选择，尚未写数据",
+      "events": [
+        "切换页签（合并成单 → merge-ask）",
+        "取消（回到 scanned-jian）",
+        "确定（单独成单 → drafts 的 separate 态）"
+      ]
+    },
+    {
+      "id": "loaded",
+      "label": "暂存单迁移至出库页",
+      "summary": "在暂存出库单列表点「扫码」后回到本页：健安吉米UU医品cs 的 CK20261230-001 已扫数据全部迁移过来（表格 2 款 43 盒 + 2 张箱码信息卡），该单从暂存列表移出（本批剩 3 张）；底部「出库」可点，继续扫描会自动追加",
+      "enter": "暂存出库单列表点该单的「扫码」",
+      "data": "POST /outbound/drafts/CK20261230-001/move → 整单已扫数据迁移到出库页，暂存列表移除该单",
+      "events": [
+        "扫描二维码（继续扫描）",
+        "出库（弹物流弹窗）",
+        "流水号详情",
+        "清空数据"
+      ]
+    },
+    {
+      "id": "scanning-append",
+      "label": "页面内扫码（迁移后继续扫）",
+      "summary": "迁移暂存单后同样在本页拉起取景浮层、不跳页；扫到后直接追加到本单，识别完回到本页下方展示新增箱码",
+      "enter": "loaded 状态点「扫描二维码」",
+      "data": "页内调起 PDA 扫码；当前单 CK20261230-001 已有 2 款 43 盒",
+      "events": [
+        "模拟扫到箱码 XCAA01503321",
+        "取消"
+      ]
+    },
+    {
+      "id": "appended",
+      "label": "继续扫码 · 自动追加",
+      "summary": "扫到箱码 XCAA01504410 后自动追加进 CK20261230-001：表格 3 行、下方 3 张箱码信息卡；底部仍是 出库",
+      "enter": "loaded 状态页面内扫码识别到新箱码",
+      "data": "POST /outbound/drafts/CK20261230-001/items → 追加明细并同步箱码信息",
+      "events": [
+        "出库（3 款 63 盒）",
+        "流水号详情",
+        "进入暂存出库单"
+      ]
+    },
+    {
+      "id": "cleared",
+      "label": "清空带出的暂存单码信息",
+      "summary": "经暂存出库单列表「扫码」把 CK20261230-001 的码信息带出到出库页后点「清空数据」：清空的是这张暂存出库单里带出的码信息数据（该暂存单随之作废、不再留在暂存列表），不是单纯清空页面显示；本页回到 健安吉米UU医品cs 的空白态",
+      "enter": "loaded / scanning-append / appended 点「清空数据」",
+      "data": "DELETE /outbound/drafts/CK20261230-001/codes → 清空该暂存单的已扫码信息并作废该单；本页清空回到该商家空白态",
+      "events": [
+        "扫描二维码",
+        "选择商家",
+        "进入暂存出库单"
+      ]
+    },
+    {
+      "id": "logi",
+      "label": "出库 · 物流弹窗（未填单号）",
+      "summary": "点「出库」弹出物流弹窗：只保留「＊物流单号」填写项与「取消 / 确认出库」按钮，物流单号为空时「确认出库」置灰；无商家、明细、合计与任何提示文案",
+      "enter": "在 scanned-more / scanned-after / loaded / appended 等有码状态点「出库」",
+      "data": "GET /outbound/summary?merchantId= → 本单明细与合计盒数；弹窗示例以 康民大药房 2 款 43 盒为准",
+      "events": [
+        "输入物流单号",
+        "模拟填写物流单号",
+        "取消"
+      ]
+    },
+    {
+      "id": "logi-filled",
+      "label": "出库 · 物流弹窗（已填单号）",
+      "summary": "物流单号已填写（SF1482736450123），「确认出库」可点；点击后不跳页面，在本页弹出「出库成功」过场提示弹窗（约 2 秒自动消失，随后回到该商家空白态）",
+      "enter": "在物流弹窗填入物流单号（示例 SF1482736450123）",
+      "data": "POST /outbound/confirm { merchantId, draftNo, logisticsNo } → 生成正式出库单",
+      "events": [
+        "确认出库（弹出出库成功提示）",
+        "修改物流单号",
+        "取消"
+      ]
+    },
+    {
+      "id": "out-ok",
+      "label": "出库成功 · 过场提示弹窗",
+      "summary": "点「确认出库」后不离开出库页：居中弹出「出库成功」弹窗（绿色对勾 +「出库成功」，无按钮），约 2 秒自动消失回到该商家空白态（empty）；该商家 1 张正式出库单已生成（康民大药房 2 款 43 盒 · 物流单号 SF1482736450123），可到出库历史查看；不再单独做出库结果页面",
+      "enter": "logi-filled 点「确认出库」且接口成功",
+      "data": "POST /outbound/confirm { merchantId, draftNo, logisticsNo } → 生成正式出库单（康民大药房 · CK20261230-004）；成功后页面清空",
+      "events": [
+        "约 2 秒自动消失（回到 empty）",
+        "点击弹窗立即关闭（回到 empty）"
+      ]
+    },
+    {
+      "id": "out-fail",
+      "label": "出库失败 · 弹窗",
+      "summary": "提交超时/服务异常时在本页弹出「出库失败」弹窗（红色感叹号 +「出库失败」+「返回 / 重新提交」）；本单数据与已填物流单号保留，不丢数据",
+      "enter": "确认出库时网络超时 / 服务异常",
+      "data": "POST /outbound/confirm 超时或返回错误；该商家数据与物流单号保留",
+      "events": [
+        "返回（回到 logi-filled）",
+        "重新提交（out-ok）"
+      ]
+    }
+  ],
+  "regions": [
+    {
+      "hit": "menu-left",
+      "label": "左侧菜单",
+      "type": "existing",
+      "note": "现有系统既有入口，本期不改动",
+      "states": [
+        "empty",
+        "scanning",
+        "scanned",
+        "scanned-more",
+        "box-detail",
+        "box-selected",
+        "box-scan",
+        "box-mismatch",
+        "box-scanned",
+        "box-deleted",
+        "scanned-after",
+        "save-confirm",
+        "saved",
+        "fresh-jian",
+        "scanning-jian",
+        "scanned-jian",
+        "merge-ask",
+        "cleared",
+        "loaded",
+        "scanning-append",
+        "appended",
+        "logi",
+        "logi-filled",
+        "merge-ask-sep"
+      ]
+    },
+    {
+      "hit": "menu-more",
+      "label": "更多 · 暂存出库单",
+      "type": "navigation",
+      "note": "右上角「···」进入暂存出库单列表（与常驻入口条等价）",
+      "nav": "drafts",
+      "states": [
+        "empty",
+        "scanning",
+        "scanned",
+        "scanned-more",
+        "box-detail",
+        "box-selected",
+        "box-scan",
+        "box-mismatch",
+        "box-scanned",
+        "box-deleted",
+        "scanned-after",
+        "save-confirm",
+        "saved",
+        "fresh-jian",
+        "scanning-jian",
+        "scanned-jian",
+        "merge-ask",
+        "cleared",
+        "loaded",
+        "scanning-append",
+        "appended",
+        "logi",
+        "logi-filled",
+        "merge-ask-sep"
+      ]
+    },
+    {
+      "hit": "scan-btn",
+      "label": "扫描二维码",
+      "type": "navigation",
+      "note": "现有主按钮位置不变；点后在本页拉起扫码浮层（不跳新页面），识别结果展示在页面下方",
+      "rules": [
+        "空白态进入 scanning，迁移暂存单后进入 scanning-append",
+        "扫箱码带出箱内全部盒码，扫盒码单盒累加",
+        "空白态的扫码结果先缓冲在本页，可直接出库或点「保存」"
+      ],
+      "states": [
+        "empty",
+        "scanning",
+        "scanned",
+        "scanned-more",
+        "box-detail",
+        "box-selected",
+        "box-scan",
+        "box-mismatch",
+        "box-scanned",
+        "box-deleted",
+        "scanned-after",
+        "save-confirm",
+        "saved",
+        "fresh-jian",
+        "scanning-jian",
+        "scanned-jian",
+        "merge-ask",
+        "cleared",
+        "loaded",
+        "scanning-append",
+        "appended",
+        "logi",
+        "logi-filled",
+        "merge-ask-sep"
+      ]
+    },
+    {
+      "hit": "merchant-val",
+      "label": "当前商家",
+      "type": "existing",
+      "note": "空白态流程为 康民大药房（暂无暂存单）；迁移暂存单流程为 健安吉米UU医品cs（CK20261230-001）",
+      "states": [
+        "empty",
+        "scanning",
+        "scanned",
+        "scanned-more",
+        "box-detail",
+        "box-selected",
+        "box-scan",
+        "box-mismatch",
+        "box-scanned",
+        "box-deleted",
+        "scanned-after",
+        "save-confirm",
+        "saved",
+        "fresh-jian",
+        "scanning-jian",
+        "scanned-jian",
+        "merge-ask",
+        "cleared",
+        "loaded",
+        "scanning-append",
+        "appended",
+        "logi",
+        "logi-filled",
+        "merge-ask-sep"
+      ]
+    },
+    {
+      "hit": "pick-btn",
+      "label": "选择商家",
+      "type": "navigation",
+      "note": "进入选择商家页；保存成功后可点它切到下一个商家继续建暂存单",
+      "nav": "merchant-select",
+      "rules": [
+        "一商一单；已有暂存单的商家切换后按该单数据带入",
+        "保存成功后本页已清空，切换即开始下一个商家"
+      ],
+      "states": [
+        "empty",
+        "scanning",
+        "scanned",
+        "scanned-more",
+        "box-detail",
+        "box-selected",
+        "box-scan",
+        "box-mismatch",
+        "box-scanned",
+        "box-deleted",
+        "scanned-after",
+        "save-confirm",
+        "saved",
+        "fresh-jian",
+        "scanning-jian",
+        "scanned-jian",
+        "merge-ask",
+        "cleared",
+        "loaded",
+        "scanning-append",
+        "appended",
+        "logi",
+        "logi-filled",
+        "merge-ask-sep"
+      ]
+    },
+    {
+      "hit": "draft-entry",
+      "label": "暂存出库单入口（常驻）",
+      "type": "navigation",
+      "note": "固定入口条：仅「暂存出库单」文字 + 右侧「查看 ›」，不展示单号 / 张数 / 状态等任何附加文案；任何状态都可点击进入暂存出库单列表",
+      "nav": "drafts",
+      "rules": [
+        "任何状态常驻（空态也显示），版面不随扫码变化"
+      ],
+      "states": [
+        "empty",
+        "scanning",
+        "scanned",
+        "scanned-more",
+        "box-detail",
+        "box-selected",
+        "box-scan",
+        "box-mismatch",
+        "box-scanned",
+        "box-deleted",
+        "scanned-after",
+        "save-confirm",
+        "saved",
+        "fresh-jian",
+        "scanning-jian",
+        "scanned-jian",
+        "merge-ask",
+        "cleared",
+        "loaded",
+        "scanning-append",
+        "appended",
+        "logi",
+        "logi-filled",
+        "merge-ask-sep"
+      ]
+    },
+    {
+      "hit": "grid-card",
+      "label": "产品/批次/数量表格",
+      "type": "existing",
+      "note": "沿用现有三列表格；数量列只展示数字（盒数，无单位），如 24 → 删 1 盒后 23",
+      "rules": [
+        "同产品同批次重复扫只累加盒数",
+        "空白态未保存时显示本页缓冲的码，保存成功后清空",
+        "选择已有暂存单的商家后从空白态开始，新扫数据先缓冲在本页，保存时才决定合并或单独成单"
+      ],
+      "states": [
+        "empty",
+        "scanning",
+        "scanned",
+        "scanned-more",
+        "box-detail",
+        "box-selected",
+        "box-scan",
+        "box-mismatch",
+        "box-scanned",
+        "box-deleted",
+        "scanned-after",
+        "save-confirm",
+        "saved",
+        "fresh-jian",
+        "scanning-jian",
+        "scanned-jian",
+        "merge-ask",
+        "cleared",
+        "loaded",
+        "scanning-append",
+        "appended",
+        "logi",
+        "logi-filled",
+        "merge-ask-sep",
+        "out-ok",
+        "out-fail"
+      ]
+    },
+    {
+      "hit": "boxinfo",
+      "label": "箱码信息卡（新增）",
+      "type": "interaction",
+      "note": "在表格下方按已扫箱码逐张展示：箱码流水号、产品编码、产品名称、批次、内包装数量；内包装数量 = 该箱当前剩余盒数（删 1 盒后 24 → 23）",
+      "rules": [
+        "多箱共扫时每箱一张卡全部展示（页面中展示的所有码信息即保存与迁移的范围）",
+        "信息取自箱码主数据，不可在此修改",
+        "迁移暂存单时把该单所有箱码卡一并带出"
+      ],
+      "states": [
+        "scanned",
+        "scanned-more",
+        "box-detail",
+        "box-selected",
+        "box-scan",
+        "box-mismatch",
+        "box-scanned",
+        "box-deleted",
+        "scanned-after",
+        "save-confirm",
+        "scanned-jian",
+        "merge-ask",
+        "loaded",
+        "scanning-append",
+        "appended",
+        "logi",
+        "logi-filled",
+        "merge-ask-sep",
+        "out-ok",
+        "out-fail"
+      ]
+    },
+    {
+      "hit": "box-detail-btn",
+      "label": "流水号详情（第 1 箱）",
+      "type": "interaction",
+      "note": "打开该箱的流水号详情弹窗：只展示箱码流水号与箱内全部盒码（不展示产品名称），可勾选删除盒码；弹窗各状态以 306版本产品 的 24 盒为例演示",
+      "rules": [
+        "删盒后再次打开，列表只剩 23 盒",
+        "已删除的盒码不再出现在剩余列表中"
+      ],
+      "states": [
+        "scanned",
+        "scanned-more",
+        "box-detail",
+        "box-selected",
+        "box-scan",
+        "box-mismatch",
+        "box-scanned",
+        "box-deleted",
+        "scanned-after",
+        "save-confirm",
+        "scanned-jian",
+        "merge-ask",
+        "loaded",
+        "scanning-append",
+        "appended",
+        "logi",
+        "logi-filled",
+        "merge-ask-sep"
+      ]
+    },
+    {
+      "hit": "box-detail-btn2",
+      "label": "流水号详情（第 2 箱）",
+      "type": "interaction",
+      "note": "第二张箱码卡（氨糖软骨素胶囊）的详情入口，交互同上；原型统一以第 1 箱演示盒码列表",
+      "states": [
+        "scanned-more",
+        "loaded",
+        "scanning-append",
+        "appended",
+        "save-confirm",
+        "logi",
+        "logi-filled"
+      ]
+    },
+    {
+      "hit": "box-detail-btn3",
+      "label": "流水号详情（第 3 箱）",
+      "type": "interaction",
+      "note": "第三张箱码卡（鱼油软胶囊）的详情入口，交互同上",
+      "states": [
+        "appended",
+        "scanned-jian",
+        "merge-ask",
+        "merge-ask-sep"
+      ]
+    },
+    {
+      "hit": "save-btn",
+      "label": "保存（暂存为出库单）",
+      "type": "interaction",
+      "note": "位于「二维码信息」标题行右侧的小号按钮，只在有未保存的扫码信息时出现；点击后：商家暂无暂存单 → 弹保存二次确认；商家已有暂存出库单 → 弹询问是否合并至该暂存单。",
+      "rules": [
+        "按当前全部已扫箱码/盒码整体提交，不只提交最后扫的一个",
+        "保存是旁路操作：不保存也能直接点底部「出库」完成出库",
+        "商家无暂存单：先经保存二次确认，取消不产生任何数据，确认后新建 1 张暂存单（示例 CK20261230-004 · 2 款 43 盒）并清空本页",
+        "商家已有暂存单：弹询问 -> 合并则并入原单（同商家仍 1 张单）；不合并则单独成单（同商家多张单，单号不同，示例新建 CK20261230-005）",
+        "迁移暂存单后（loaded / appended）扫码自动追加，不再出现该按钮",
+        "未扫码（空白态）不显示"
+      ],
+      "states": [
+        "scanned",
+        "scanned-after",
+        "scanned-more",
+        "save-confirm",
+        "logi",
+        "logi-filled",
+        "scanned-jian",
+        "merge-ask",
+        "merge-ask-sep"
+      ]
+    },
+    {
+      "hit": "clear-btn",
+      "label": "清空数据",
+      "type": "interaction",
+      "note": "有数据时清空本页当前展示的码信息；空白态 / 保存成功后置灰不可点。若本页数据是从暂存出库单「扫码」带出的，点清空 = 清空该暂存出库单里的码信息数据（该单作废、不再留在暂存列表），不是单纯清空页面显示",
+      "rules": [
+        "空白态（含选择商家后的空白态）：置灰不可点",
+        "普通扫码未保存：清空本页缓冲，回到空白态，不影响已生成的暂存单",
+        "迁移暂存单后（loaded / scanning-append / appended）：清空带出的暂存出库单码信息，该暂存单作废，本页回到该商家空白态（cleared）"
+      ],
+      "states": [
+        "empty",
+        "scanning",
+        "scanned",
+        "scanned-more",
+        "box-detail",
+        "box-selected",
+        "box-scan",
+        "box-mismatch",
+        "box-scanned",
+        "box-deleted",
+        "scanned-after",
+        "save-confirm",
+        "saved",
+        "fresh-jian",
+        "scanning-jian",
+        "scanned-jian",
+        "merge-ask",
+        "cleared",
+        "loaded",
+        "scanning-append",
+        "appended",
+        "logi",
+        "logi-filled",
+        "merge-ask-sep",
+        "out-ok",
+        "out-fail"
+      ]
+    },
+    {
+      "hit": "out-btn",
+      "label": "出库（固定主按钮）",
+      "type": "navigation",
+      "note": "任何状态都保持「出库」不变形、不替换：扫完码直接点它，弹出物流单号弹窗，填单号后点「确认出库」完成出库；迁移暂存单后再点它即出库本单",
+      "rules": [
+        "本页有码（已扫或迁移）时始终可点，弹出物流弹窗输入物流单号后确认出库",
+        "无数据（空白态 / 保存后）时按钮外观不变，点击不响应（真机提示先扫码）",
+        "每个商家单独一张出库单，不做多商家汇总"
+      ],
+      "states": [
+        "empty",
+        "scanning",
+        "scanned",
+        "scanned-more",
+        "box-detail",
+        "box-selected",
+        "box-scan",
+        "box-mismatch",
+        "box-scanned",
+        "box-deleted",
+        "scanned-after",
+        "save-confirm",
+        "saved",
+        "fresh-jian",
+        "scanning-jian",
+        "scanned-jian",
+        "merge-ask",
+        "cleared",
+        "loaded",
+        "scanning-append",
+        "appended",
+        "logi",
+        "logi-filled",
+        "merge-ask-sep"
+      ]
+    },
+    {
+      "hit": "hist-btn",
+      "label": "查看出库历史",
+      "type": "navigation",
+      "note": "跳转至出库历史列表（全部 / 待签收 / 已签收 / 已撤销）；待签收的出库单可在列表或详情中撤销",
+      "nav": "history",
+      "states": [
+        "empty",
+        "scanning",
+        "scanned",
+        "scanned-more",
+        "box-detail",
+        "box-selected",
+        "box-scan",
+        "box-mismatch",
+        "box-scanned",
+        "box-deleted",
+        "scanned-after",
+        "save-confirm",
+        "saved",
+        "fresh-jian",
+        "scanning-jian",
+        "scanned-jian",
+        "merge-ask",
+        "cleared",
+        "loaded",
+        "scanning-append",
+        "appended",
+        "logi",
+        "logi-filled",
+        "merge-ask-sep"
+      ]
+    },
+    {
+      "hit": "scam-back",
+      "label": "返回（收起扫码浮层）",
+      "type": "interaction",
+      "note": "关闭本页扫码浮层回到空白态，不产生任何数据",
+      "states": [
+        "scanning"
+      ]
+    },
+    {
+      "hit": "scam-torch",
+      "label": "手电筒",
+      "type": "existing",
+      "note": "现有扫码页既有能力，本期不改动",
+      "states": [
+        "scanning",
+        "scanning-append"
+      ]
+    },
+    {
+      "hit": "scam-cancel",
+      "label": "取消扫码",
+      "type": "interaction",
+      "note": "收起浮层回到空白态",
+      "states": [
+        "scanning"
+      ]
+    },
+    {
+      "hit": "scam-sim",
+      "label": "模拟扫到箱码",
+      "type": "interaction",
+      "note": "模拟识别到箱码 XCAA01501687：浮层收起，结果直接出现在本页下方（表格 + 箱码信息卡），不跳新页面",
+      "rules": [
+        "识别后只在本页缓冲，不建暂存单、不发写请求",
+        "真机由扫码枪/摄像头自动触发"
+      ],
+      "states": [
+        "scanning"
+      ]
+    },
+    {
+      "hit": "scam-back2",
+      "label": "返回（收起扫码浮层）",
+      "type": "interaction",
+      "note": "关闭浮层回到迁移暂存单后的出库页，不产生任何数据",
+      "states": [
+        "scanning-append"
+      ]
+    },
+    {
+      "hit": "scam-torch2",
+      "label": "手电筒",
+      "type": "existing",
+      "note": "现有扫码页既有能力，本期不改动",
+      "states": [
+        "scanning-append"
+      ]
+    },
+    {
+      "hit": "scam-cancel2",
+      "label": "取消扫码",
+      "type": "interaction",
+      "note": "收起浮层回到迁移暂存单后的出库页",
+      "states": [
+        "scanning-append"
+      ]
+    },
+    {
+      "hit": "scam-sim2",
+      "label": "模拟扫到箱码（追加）",
+      "type": "interaction",
+      "note": "模拟识别到新箱码 XCAA01503321：浮层收起，自动追加到 CK20261230-001 并在本页下方新增第三张箱码信息卡",
+      "rules": [
+        "已迁移的暂存单扫码即追加，无需再点保存",
+        "同产品同批次重复扫只累加盒数"
+      ],
+      "states": [
+        "scanning-append"
+      ]
+    },
+    {
+      "hit": "bx-close",
+      "label": "关闭弹窗",
+      "type": "interaction",
+      "note": "未删除时关闭弹窗回到待保存态，不产生任何变更",
+      "rules": [
+        "删除确认流程中关闭 = 放弃本次删除，不产生任何变更"
+      ],
+      "states": [
+        "box-detail",
+        "box-selected",
+        "box-scan",
+        "box-mismatch",
+        "box-scanned"
+      ]
+    },
+    {
+      "hit": "bx-row",
+      "label": "盒码行（第 24 盒）",
+      "type": "interaction",
+      "note": "点击勾选该盒码；选中前弹窗下方没有任何按钮，选中后弹窗下方才出现「取消」与可点的「删除所选（1）」",
+      "rules": [
+        "可多选时逐个累加待删数量（示例单选 1 盒）",
+        "已删除的盒码不可勾选"
+      ],
+      "states": [
+        "box-detail",
+        "box-selected"
+      ]
+    },
+    {
+      "hit": "bx-cancel",
+      "label": "取消",
+      "type": "interaction",
+      "note": "取消本次勾选，回到未选状态",
+      "states": [
+        "box-selected"
+      ]
+    },
+    {
+      "hit": "bx-del",
+      "label": "删除所选（1）",
+      "type": "interaction",
+      "note": "点击后不立即删除，进入扫描确认步骤：必须手动扫描刚选中的盒码，扫描到并标识后才可确认删除",
+      "rules": [
+        "待删数量 = 勾选数量",
+        "进入扫描确认前不调用删除接口"
+      ],
+      "states": [
+        "box-selected"
+      ]
+    },
+    {
+      "hit": "del-card",
+      "label": "待删除盒码流水号框",
+      "type": "feedback",
+      "note": "未扫到对应盒码时：浅蓝底、右侧灰色「待扫描」标签；扫到一致盒码后：整框高亮选中（蓝底 #e7f0ff + 蓝色描边 #1668f5 + 3px 选中光圈），右侧标签变为蓝色带勾「已扫描」，不再另增提示框",
+      "rules": [
+        "已扫描到 = 仅标记匹配成功，尚未执行删除",
+        "扫错盒码时不进入高亮态，仍为「待扫描」"
+      ],
+      "states": [
+        "box-scan",
+        "box-mismatch",
+        "box-scanned"
+      ]
+    },
+    {
+      "hit": "bx-scan",
+      "label": "扫描盒码",
+      "type": "interaction",
+      "note": "模拟 PDA 扫到盒码 HCAA01990324：与所选盒码一致 → 流水号框高亮选中并标「已扫描」，底部「确认删除」变为可点；此时尚未删除",
+      "rules": [
+        "仅扫描码与所选盒码完全一致才标记已扫描到",
+        "扫描到 ≠ 已删除，需再点「确认删除」"
+      ],
+      "states": [
+        "box-scan",
+        "box-mismatch"
+      ]
+    },
+    {
+      "hit": "bx-mismatch-demo",
+      "label": "模拟扫到不一致盒码",
+      "type": "interaction",
+      "note": "演示拦截分支：扫到 HCAA01990305（非所选）时不标记已扫描、不删除，流水号框保持「待扫描」，「确认删除」仍置灰",
+      "rules": [
+        "原型演示用入口，真机由扫码枪输入自然触发"
+      ],
+      "states": [
+        "box-scan"
+      ]
+    },
+    {
+      "hit": "bx-confirm-off",
+      "label": "确认删除（置灰）",
+      "type": "feedback",
+      "note": "尚未扫描到对应盒码时「确认删除」置灰不可点",
+      "states": [
+        "box-scan",
+        "box-mismatch"
+      ]
+    },
+    {
+      "hit": "bx-cancel-scan",
+      "label": "取消扫码确认",
+      "type": "interaction",
+      "note": "放弃本次删除，回到勾选状态",
+      "states": [
+        "box-scan",
+        "box-mismatch"
+      ]
+    },
+    {
+      "hit": "bx-scan-again",
+      "label": "重新扫描盒码",
+      "type": "interaction",
+      "note": "回到待扫描状态重新扫描盒码（流水号框取消高亮，确认删除重新置灰）",
+      "states": [
+        "box-scanned"
+      ]
+    },
+    {
+      "hit": "bx-cancel-scan2",
+      "label": "取消扫码确认",
+      "type": "interaction",
+      "note": "放弃本次删除，回到勾选状态",
+      "states": [
+        "box-scanned"
+      ]
+    },
+    {
+      "hit": "bx-del-ok",
+      "label": "确认删除",
+      "type": "interaction",
+      "note": "已扫描到对应盒码后才可点：点击执行删除（24 → 23 盒），关闭流水号详情弹窗并弹出居中的删除完成弹窗，底层出库页数量同步刷新为 23 盒",
+      "rules": [
+        "未扫描到对应盒码或扫错时该按钮始终置灰",
+        "删除接口幂等，重复扫不重复删"
+      ],
+      "states": [
+        "box-scanned"
+      ]
+    },
+    {
+      "hit": "del-ok-cfm",
+      "label": "删除完成弹窗",
+      "type": "feedback",
+      "note": "居中卡片：绿色对勾 +「已删除 1 盒」+「完成」按钮（不展示箱码与剩余数量文案，删后数量在底层出库页体现）",
+      "rules": [
+        "弹窗出现时底层出库页已是删后的 23 盒数据",
+        "点「完成」关闭弹窗，回到出库页"
+      ],
+      "states": [
+        "box-deleted"
+      ]
+    },
+    {
+      "hit": "bx-done",
+      "label": "完成",
+      "type": "interaction",
+      "note": "关闭删除完成弹窗，回到出库给商家页（表格 23 盒、箱码信息卡内包装数量 23）",
+      "states": [
+        "box-deleted"
+      ]
+    },
+    {
+      "hit": "save-cfm",
+      "label": "保存确认弹窗",
+      "type": "interaction",
+      "note": "居中二次确认「保存为暂存出库单？」：只有标题与「取消 / 确认保存」两个按钮，确认后把本页已扫信息存为该商家的暂存出库单并清空本页",
+      "rules": [
+        "不点确认不生成暂存单",
+        "取消回到上一状态，页面数据不变"
+      ],
+      "states": [
+        "save-confirm"
+      ]
+    },
+    {
+      "hit": "save-cancel",
+      "label": "取消保存",
+      "type": "interaction",
+      "note": "关闭确认弹窗，回到点击「保存」前的状态，本页数据保持不变",
+      "states": [
+        "save-confirm"
+      ]
+    },
+    {
+      "hit": "save-ok",
+      "label": "确认保存",
+      "type": "interaction",
+      "note": "确认后把本页展示的全部码信息存为 康民大药房 的暂存单 CK20261230-004（2 款 43 盒），本页清空并提示保存成功",
+      "rules": [
+        "以本页全部已扫码信息整体提交",
+        "保存成功后暂存出库单列表新增该商家一张单"
+      ],
+      "states": [
+        "save-confirm"
+      ]
+    },
+    {
+      "hit": "logi-cfm",
+      "label": "物流弹窗",
+      "type": "interaction",
+      "note": "点「出库」后弹出：只保留「＊物流单号」输入框与「取消 / 确认出库」按钮，确认前不生成出库单",
+      "rules": [
+        "一商一单，只填当前这一家商家的物流单号",
+        "取消回到出库页，数据不变"
+      ],
+      "states": [
+        "logi",
+        "logi-filled"
+      ]
+    },
+    {
+      "hit": "w1",
+      "label": "物流单号输入框",
+      "type": "input",
+      "note": "必填，只填当前这一家商家的物流单号，随本张出库单保存",
+      "rules": [
+        "失焦校验非空",
+        "校验通过后输入框浅绿底",
+        "支持扫码枪/键盘输入，可粘贴"
+      ],
+      "states": [
+        "logi",
+        "logi-filled"
+      ]
+    },
+    {
+      "hit": "w-demo",
+      "label": "模拟填写物流单号",
+      "type": "interaction",
+      "note": "原型演示入口：填入 SF1482736450123 后「确认出库」变为可点",
+      "states": [
+        "logi"
+      ]
+    },
+    {
+      "hit": "logi-cancel",
+      "label": "取消出库",
+      "type": "interaction",
+      "note": "关闭物流弹窗回到出库页，不产生任何数据",
+      "states": [
+        "logi",
+        "logi-filled"
+      ]
+    },
+    {
+      "hit": "logi-ok-off",
+      "label": "确认出库（置灰）",
+      "type": "feedback",
+      "note": "物流单号未填时置灰不可点",
+      "states": [
+        "logi"
+      ]
+    },
+    {
+      "hit": "logi-ok",
+      "label": "确认出库",
+      "type": "interaction",
+      "note": "物流单号已填后可点：只为当前商家生成 1 张正式出库单（带本单物流单号），不跳页面，直接在本页弹出「出库成功」过场提示弹窗（约 2 秒自动消失，回到该商家空白态）",
+      "rules": [
+        "未填物流单号时置灰",
+        "提交失败时弹出「出库失败」弹窗，本单与物流单号保留，可返回修改或重新提交",
+        "按钮上的盒数 = 本单合计盒数（示例 23 + 20 = 43）"
+      ],
+      "states": [
+        "logi-filled"
+      ]
+    },
+    {
+      "hit": "out-ok-cfm",
+      "label": "出库成功弹窗（过场提示）",
+      "type": "feedback",
+      "note": "居中弹窗：绿色对勾 +「出库成功」，无按钮；约 2 秒自动消失回到该商家空白态（empty），可继续为下一商家扫码；出库单已生成，可到出库历史查看",
+      "rules": [
+        "实际业务中为过场提示弹窗，约 1.5–2 秒自动消失，不阻塞后续扫码",
+        "提交失败时改为「出库失败」弹窗（out-fail）"
+      ],
+      "states": [
+        "out-ok"
+      ]
+    },
+    {
+      "hit": "out-fail-cfm",
+      "label": "出库失败弹窗",
+      "type": "feedback",
+      "note": "居中弹窗：红色感叹号 +「出库失败」+「返回 / 重新提交」；本单数据与已填物流单号保留，不丢数据",
+      "rules": [
+        "失败不生成正式出库单，该商家数据与物流单号保留"
+      ],
+      "states": [
+        "out-fail"
+      ]
+    },
+    {
+      "hit": "out-back",
+      "label": "返回（修改物流单号）",
+      "type": "interaction",
+      "note": "关闭失败弹窗回到物流弹窗（已填物流单号保留），可修改后再次点「确认出库」",
+      "states": [
+        "out-fail"
+      ]
+    },
+    {
+      "hit": "out-retry",
+      "label": "重新提交",
+      "type": "interaction",
+      "note": "重试当前这一单，不新建单、不重复出库；成功后弹出「出库成功」过场提示弹窗（out-ok）",
+      "rules": [
+        "重试幂等：服务端按暂存单号去重",
+        "若重试仍失败，继续停在失败弹窗并保留数据"
+      ],
+      "states": [
+        "out-fail"
+      ]
+    },
+    {
+      "hit": "scam-back3",
+      "label": "返回（收起扫码浮层）",
+      "type": "interaction",
+      "note": "关闭本页扫码浮层回到 健安吉米UU医品cs 的空白态，不产生任何数据",
+      "states": [
+        "scanning-jian"
+      ]
+    },
+    {
+      "hit": "scam-torch3",
+      "label": "手电筒",
+      "type": "existing",
+      "note": "现有扫码页既有能力，本期不改动",
+      "states": [
+        "scanning-jian"
+      ]
+    },
+    {
+      "hit": "scam-cancel3",
+      "label": "取消扫码",
+      "type": "interaction",
+      "note": "收起浮层回到 健安吉米UU医品cs 的空白态",
+      "states": [
+        "scanning-jian"
+      ]
+    },
+    {
+      "hit": "scam-sim3",
+      "label": "模拟扫到箱码（健安）",
+      "type": "interaction",
+      "note": "模拟识别到箱码 XCAA01504410（鱼油软胶囊 20 盒）：浮层收起，结果直接出现在本页下方（表格 + 箱码信息卡），不并入已有暂存单",
+      "rules": [
+        "识别后只在本页缓冲，不自动并入已有暂存单",
+        "真机由扫码枪/摄像头自动触发"
+      ],
+      "states": [
+        "scanning-jian"
+      ]
+    },
+    {
+      "hit": "merge-cfm",
+      "label": "是否合并询问弹窗（标题：提示）",
+      "type": "interaction",
+      "note": "标题为「提示」；标题下方正文「该商家已有暂存出库单，请选择成单方式」位于页签上方；中间为「合并成单 / 单独成单」分段页签（选中蓝底白字），页签下方展示当前选择的说明文案；底部固定只有「取消 / 确定」两个按钮",
+      "rules": [
+        "页签只有一个处于选中态，点击另一页签即切换并刷新下方说明文案",
+        "「确定」的含义由当前选中的页签决定：合并成单 → 合并入已有暂存单；单独成单 → 保存为新的暂存出库单",
+        "取消：回到扫码结果页，数据不变，未保存"
+      ],
+      "states": [
+        "merge-ask",
+        "merge-ask-sep"
+      ]
+    },
+    {
+      "hit": "mtab-merge",
+      "label": "页签 · 合并成单",
+      "type": "interaction",
+      "note": "选中「合并成单」页签：下方说明「当前商家已有暂存出库单 CK20261230-001（蓝色字体），确定后将本次扫码数据合并入该出库单中。」",
+      "rules": [
+        "默认选中该页签",
+        "同产品同批次累加数量"
+      ],
+      "states": [
+        "merge-ask",
+        "merge-ask-sep"
+      ]
+    },
+    {
+      "hit": "mtab-sep",
+      "label": "页签 · 单独成单",
+      "type": "interaction",
+      "note": "切到「单独成单」页签：下方说明「确定后将本次扫码数据保存为一张新的暂存出库单。」",
+      "rules": [
+        "同一商家允许多张暂存单，单号不同",
+        "原暂存单内容不变"
+      ],
+      "states": [
+        "merge-ask",
+        "merge-ask-sep"
+      ]
+    },
+    {
+      "hit": "merge-cancel",
+      "label": "取消保存",
+      "type": "interaction",
+      "note": "关闭询问弹窗，回到 scanned-jian，本页数据不变且仍未保存",
+      "states": [
+        "merge-ask",
+        "merge-ask-sep"
+      ]
+    },
+    {
+      "hit": "merge-ok",
+      "label": "确定（合并成单）",
+      "type": "navigation",
+      "note": "当前页签为「合并成单」时点「确定」：把本次扫码数据合并入已有暂存出库单 CK20261230-001（鱼油同品同批次累加 20 → 40，3 款 83 盒）；该商家仍只有 1 张暂存单；本页清空",
+      "nav": "drafts",
+      "rules": [
+        "同商家仍仅 1 张暂存单",
+        "同产品同批次累加数量"
+      ],
+      "states": [
+        "merge-ask"
+      ]
+    },
+    {
+      "hit": "merge-ok-sep",
+      "label": "确定（单独成单）",
+      "type": "navigation",
+      "note": "当前页签为「单独成单」时点「确定」：为 健安吉米UU医品cs 新建暂存单 CK20261230-005（鱼油软胶囊 20），该商家在暂存列表中存在 2 张单（CK20261230-001 与 CK20261230-005，单号不同）",
+      "nav": "drafts",
+      "rules": [
+        "同一商家允许多张暂存单，单号不同",
+        "原暂存单 CK20261230-001 内容不变"
+      ],
+      "states": [
+        "merge-ask-sep"
+      ]
+    }
+  ]
+}
+</script>
+
+<script>
+/* proto-runtime-inline */
+/* Minimal prototype runtime: state switching (data-when), nav postMessage, focus highlight. */
+(function () {
+  var state = null;
+  var prevState = null;
+
+  function meta() {
+    var el = document.getElementById('proto-meta');
+    if (!el) return null;
+    try { return JSON.parse(el.textContent); } catch (e) { console.error('[proto] bad proto-meta', e); return null; }
+  }
+
+  function setState(id) {
+    if (!id) return;
+    if (id === '__back') id = prevState || state || 'default';
+    if (id === state) { document.documentElement.setAttribute('data-proto-state', id); return; }
+    prevState = state;
+    state = id;
+    document.documentElement.setAttribute('data-proto-state', id);
+    document.querySelectorAll('[data-when]').forEach(function (el) {
+      var list = (el.getAttribute('data-when') || '').split(',').map(function (s) { return s.trim(); });
+      el.style.display = list.indexOf(id) > -1 ? '' : 'none';
+    });
+    document.body.dispatchEvent(new CustomEvent('proto:statechange', { detail: { id: id } }));
+    if (window.parent !== window) window.parent.postMessage({ type: 'proto-state', state: id }, '*');
+  }
+
+  function clearFocus() {
+    document.querySelectorAll('[data-hit]').forEach(function (el) {
+      el.style.outline = '';
+      el.style.outlineOffset = '';
+    });
+  }
+
+  function focusHit(hit) {
+    clearFocus();
+    if (!hit) return;
+    var el = document.querySelector('[data-hit="' + hit.replace(/"/g, '\\"') + '"]');
+    if (el) {
+      el.style.outline = '2px dashed #2563eb';
+      el.style.outlineOffset = '2px';
+    }
+  }
+
+  var style = document.createElement('style');
+  style.textContent = '[data-nav],[data-state]{cursor:pointer} [data-hit]{cursor:default} [data-nav][data-hit],[data-state][data-hit]{cursor:pointer}';
+  document.head.appendChild(style);
+
+  var params = new URLSearchParams(location.search);
+  var start = params.get('__s') || document.documentElement.getAttribute('data-proto-state') || 'default';
+  setState(start);
+
+  document.addEventListener('click', function (e) {
+    var st = e.target.closest && e.target.closest('[data-state]');
+    if (st) {
+      e.preventDefault();
+      setState(st.getAttribute('data-state'));
+      return;
+    }
+    var nav = e.target.closest && e.target.closest('[data-nav]');
+    if (!nav) return;
+    e.preventDefault();
+    var id = nav.getAttribute('data-nav');
+    var navState = nav.getAttribute('data-nav-state') || null;
+    if (window.parent !== window) {
+      window.parent.postMessage({ type: 'proto-navigate', id: id, state: navState }, '*');
+      return;
+    }
+    // 独立打开（非预览器 iframe）时：直接跳转到对应页面文件，可带初始状态
+    var pageFiles = {
+      home: '01-home.html',
+      'merchant-select': '02-merchant-select.html',
+      drafts: '03-drafts.html',
+      history: '05-history.html',
+      'history-detail': '06-history-detail.html'
+    };
+    if (pageFiles[id]) location.href = pageFiles[id] + (navState ? '?__s=' + encodeURIComponent(navState) : '');
+  });
+
+  window.addEventListener('message', function (e) {
+    var d = e.data || {};
+    if (d.type === 'proto-set-state') setState(d.state);
+    if (d.type === 'proto-focus') focusHit(d.hit);
+  });
+
+  window.__proto = { setState: setState, getState: function () { return state; }, getMeta: meta };
+})();
+
+</script>
+</body>
+</html>

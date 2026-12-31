@@ -1,0 +1,747 @@
+<!doctype html>
+<html lang="zh-CN" data-proto-state="default">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>出库历史</title>
+<link rel="stylesheet" href="../tokens.css">
+<link rel="stylesheet" href="../pda.css">
+</head>
+<body>
+
+<div class="screen hist">
+  <div class="statusbar">
+    <span>11:44</span>
+    <span class="icons">
+      <svg viewBox="0 0 18 12" fill="currentColor" width="16" height="11"><rect x="0" y="8" width="3" height="4" rx=".6"/><rect x="5" y="5" width="3" height="7" rx=".6"/><rect x="10" y="2.5" width="3" height="9.5" rx=".6"/><rect x="15" y="0" width="3" height="12" rx=".6"/></svg>
+      <svg viewBox="0 0 26 12" fill="none" stroke="currentColor" stroke-width="1.2" width="22" height="11"><rect x=".6" y=".6" width="21" height="10.8" rx="3"/><rect x="2.4" y="2.4" width="6" height="7.2" rx="1.2" fill="currentColor" stroke="none"/></svg>
+      <span style="font-size:11px;font-weight:500">95%</span>
+    </span>
+  </div>
+
+  <div class="appbar">
+    <div class="ic" data-hit="h-back" data-nav="home" aria-label="返回">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 5-7 7 7 7"/></svg>
+    </div>
+    <div class="ttl">出库历史</div>
+    <div class="ic" style="visibility:hidden"></div>
+  </div>
+
+  <!-- 状态筛选 -->
+  <div class="htabs">
+    <span class="htab" data-hit="htab-all" data-state="default">全部</span>
+    <span class="htab" data-hit="htab-wait" data-state="tab-wait">待签收</span>
+    <span class="htab" data-hit="htab-signed" data-state="tab-signed">已签收</span>
+    <span class="htab" data-hit="htab-canceled" data-state="tab-canceled">已撤销</span>
+  </div>
+
+  <div class="scroll">
+    <div class="hpage">
+      <!-- 搜索 -->
+      <div class="hsearch">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        <input type="text" data-hit="h-search-input" placeholder="搜索二维码流水号/出库单记录/生产批次" value="">
+        <span class="hsearch-btn" data-hit="h-search-btn">搜索</span>
+      </div>
+
+      <!-- 出库时间范围 -->
+      <div class="hdate" data-hit="h-date">
+        <span class="hd-lab">出库时间:</span>
+        <div class="hd-box">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="15" rx="2"/><path d="M8 3v4M16 3v4M3.5 10h17"/></svg>
+          <span>2026-10-02</span>
+          <span>-</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="15" rx="2"/><path d="M8 3v4M16 3v4M3.5 10h17"/></svg>
+          <span>2026-12-31</span>
+          <span class="hd-x">×</span>
+        </div>
+      </div>
+
+      <!-- 卡片 1：待签收 · PD1798688652046001097（健安吉米UU医品cs） -->
+      <div class="hcard" data-when="default, tab-wait, confirm, confirm-1, confirm-ready, confirm-wrong" data-hit="h-card-wait">
+        <div class="hcard-body" data-hit="h-open-wait" data-nav="history-detail">
+          <div class="hcard-head">
+            <b>出库记录号: PD1798688652046001097</b>
+            <span class="hst st-wait">待签收</span>
+          </div>
+          <div class="hrow"><span class="k">出库时间</span><span class="v">2026-12-31 11:44:12</span></div>
+          <div class="hrow"><span class="k">商家</span><span class="v">健安吉米UU医品cs</span></div>
+        </div>
+        <div class="hcard-acts">
+          <div class="hbtn hbtn-main" data-hit="h-upload">上传物流</div>
+          <div class="hbtn hbtn-line" data-hit="h-revoke" data-state="confirm">撤销</div>
+        </div>
+      </div>
+
+      <!-- 卡片 1R：本单撤销后（revoked 态） -->
+      <div class="hcard" data-when="revoked" data-hit="h-card-revoked">
+        <div class="hcard-body">
+          <div class="hcard-head">
+            <b>出库记录号: PD1798688652046001097</b>
+            <span class="hst st-canceled">已撤销</span>
+          </div>
+          <div class="hrow"><span class="k">出库时间</span><span class="v">2026-12-31 11:44:12</span></div>
+          <div class="hrow"><span class="k">撤销时间</span><span class="v">2026-12-31 11:52:10</span></div>
+          <div class="hrow"><span class="k">商家</span><span class="v">健安吉米UU医品cs</span></div>
+        </div>
+      </div>
+
+      <!-- 卡片 2：全部签收 · PD1798165890198001082 -->
+      <div class="hcard" data-when="default, tab-signed, confirm, confirm-1, confirm-ready, confirm-wrong, revoked" data-hit="h-card-signed">
+        <div class="hcard-body" data-hit="h-open-signed" data-nav="history-detail" data-nav-state="signed">
+          <div class="hcard-head">
+            <b>出库记录号: PD1798165890198001082</b>
+            <span class="hst st-signed">全部签收</span>
+          </div>
+          <div class="hrow"><span class="k">出库时间</span><span class="v">2026-12-25 10:31:30</span></div>
+          <div class="hrow"><span class="k">签收时间</span><span class="v">2026-12-25 10:31:30</span></div>
+          <div class="hrow"><span class="k">商家</span><span class="v">健安吉米UU医品cs</span></div>
+        </div>
+      </div>
+
+      <!-- 卡片 3：已撤销 · PD179815620976001081 -->
+      <div class="hcard" data-when="default, tab-canceled, confirm, confirm-1, confirm-ready, confirm-wrong, revoked" data-hit="h-card-canceled">
+        <div class="hcard-body" data-hit="h-open-canceled" data-nav="history-detail" data-nav-state="revoked">
+          <div class="hcard-head">
+            <b>出库记录号: PD179815620976001081</b>
+            <span class="hst st-canceled">已撤销</span>
+          </div>
+          <div class="hrow"><span class="k">出库时间</span><span class="v">2026-12-25 10:27:01</span></div>
+          <div class="hrow"><span class="k">撤销时间</span><span class="v">2026-12-25 10:27:19</span></div>
+          <div class="hrow"><span class="k">商家</span><span class="v">健安吉米UU医品cs</span></div>
+        </div>
+      </div>
+
+      <!-- 卡片 4：全部签收 · PD1798163535342001078 -->
+      <div class="hcard" data-when="default, tab-signed, confirm, confirm-1, confirm-ready, confirm-wrong, revoked" data-hit="h-card-signed2">
+        <div class="hcard-head">
+          <b>出库记录号: PD1798163535342001078</b>
+          <span class="hst st-signed">全部签收</span>
+        </div>
+        <div class="hrow"><span class="k">出库时间</span><span class="v">2026-12-25 09:52:15</span></div>
+        <div class="hrow"><span class="k">签收时间</span><span class="v">2026-12-25 09:52:15</span></div>
+        <div class="hrow"><span class="k">商家</span><span class="v">健安吉米UU医品cs</span></div>
+      </div>
+
+      <p class="list-end" data-when="default, tab-wait, tab-signed, tab-canceled, revoked">没有更多了</p>
+    </div>
+  </div>
+
+  <!-- 撤销二次确认弹窗（含扫码校验：扫到本单全部箱码后才可点「确定」） -->
+  <div class="mask center" data-when="confirm, confirm-1, confirm-ready, confirm-wrong">
+    <div class="cfm rv-cfm" data-hit="revoke-cfm">
+      <h4>提示</h4>
+      <p class="rv-q">是否确认完成撤销?</p>
+      <div class="rv-head">
+        <span>请扫描本单全部二维码</span>
+        <b data-when="confirm">0/2</b><b data-when="confirm-1, confirm-wrong">1/2</b><b data-when="confirm-ready">2/2</b>
+      </div>
+      <div class="rv-list">
+        <div class="rv-item" data-hit="rv-1">
+          <span class="rv-ck"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span>
+          <div class="rv-main"><b>XCAA01501687</b><em>306版本产品 · 23 盒</em></div>
+          <span class="rv-st wait" data-when="confirm">待扫描</span>
+          <span class="rv-st ok" data-when="confirm-1, confirm-ready, confirm-wrong">已扫描</span>
+        </div>
+        <div class="rv-item" data-hit="rv-2">
+          <span class="rv-ck"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span>
+          <div class="rv-main"><b>XCAA01502233</b><em>氨糖软骨素胶囊 · 20 盒</em></div>
+          <span class="rv-st wait" data-when="confirm, confirm-1, confirm-wrong">待扫描</span>
+          <span class="rv-st ok" data-when="confirm-ready">已扫描</span>
+        </div>
+      </div>
+
+      <div class="rv-scan" data-when="confirm" data-hit="rv-scan-a" data-state="confirm-1">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8V6a2 2 0 0 1 2-2h2M20 8V6a2 2 0 0 0-2-2h-2M4 16v2a2 2 0 0 0 2 2h2M20 16v2a2 2 0 0 1-2 2h-2"/><path d="M4 12h16"/></svg>
+        <span>扫描二维码</span>
+      </div>
+      <div class="rv-scan" data-when="confirm-1, confirm-wrong" data-hit="rv-scan-b" data-state="confirm-ready">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8V6a2 2 0 0 1 2-2h2M20 8V6a2 2 0 0 0-2-2h-2M4 16v2a2 2 0 0 0 2 2h2M20 16v2a2 2 0 0 1-2 2h-2"/><path d="M4 12h16"/></svg>
+        <span>扫描二维码</span>
+      </div>
+      <span class="link-demo" data-when="confirm-1" data-hit="rv-wrong-demo" data-state="confirm-wrong">模拟扫到不属于本单的二维码 HCAA01990324 ›</span>
+
+      <div class="cfm-btns">
+        <div class="btn btn-ghost" data-hit="rv-cancel" data-state="default">取消</div>
+        <div class="btn btn-dis" data-when="confirm, confirm-1, confirm-wrong" data-hit="rv-ok-off">确定</div>
+        <div class="btn btn-main" data-when="confirm-ready" data-hit="rv-ok" data-state="revoked">确定</div>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<script type="application/json" id="proto-meta">
+{
+  "id": "history",
+  "title": "出库历史",
+  "module": "history",
+  "summary": "沿用现有 PDA「出库历史」页：顶部状态筛选（全部 / 待签收 / 已签收 / 已撤销）、搜索框、出库时间范围，卡片列出 出库记录号、状态、出库时间 / 签收时间 / 撤销时间、商家。仅「待签收」的出库单有「上传物流 / 撤销」按钮；点撤销弹出二次确认（提示 / 是否确认完成撤销?），且必须扫描本单全部二维码（示例 2 个箱码）才能点「确定」，确定后本单变为「已撤销」并记录撤销时间。",
+  "states": [
+    {
+      "id": "default",
+      "label": "出库历史 · 全部",
+      "summary": "全部 tab 展示 4 张出库单：待签收 PD1798688652046001097（健安吉米UU医品cs，出库 2026-12-31 11:44:12，带「上传物流」「撤销」按钮）、全部签收 PD1798165890198001082 与 PD1798163535342001078、已撤销 PD179815620976001081；点卡片主体进入出库单详情",
+      "enter": "出库给商家页 / 出库结果页点「查看出库历史」",
+      "data": "GET /outbound/history?status=all&dateFrom=2026-10-02&dateTo=2026-12-31 → 出库单列表",
+      "events": [
+        "切换 tab（待签收 / 已签收 / 已撤销）",
+        "点击卡片进入出库单详情",
+        "待签收卡片点「撤销」",
+        "返回出库给商家"
+      ]
+    },
+    {
+      "id": "tab-wait",
+      "label": "筛选 · 待签收",
+      "summary": "点「待签收」tab，列表只展示待签收的 1 张单（PD1798688652046001097），可进详情或直接撤销",
+      "enter": "点击「待签收」tab",
+      "data": "GET /outbound/history?status=waitSign → 待签收出库单",
+      "events": [
+        "点击卡片进入出库单详情",
+        "撤销",
+        "切换其他 tab"
+      ]
+    },
+    {
+      "id": "tab-signed",
+      "label": "筛选 · 已签收",
+      "summary": "点「已签收」tab，列表只展示全部签收的 2 张单（PD1798165890198001082、PD1798163535342001078），不展示按钮",
+      "enter": "点击「已签收」tab",
+      "data": "GET /outbound/history?status=signed → 已签收出库单",
+      "events": [
+        "点击卡片进入出库单详情",
+        "切换其他 tab"
+      ]
+    },
+    {
+      "id": "tab-canceled",
+      "label": "筛选 · 已撤销",
+      "summary": "点「已撤销」tab，列表只展示已撤销的 1 张单（PD179815620976001081，含撤销时间 2026-12-25 10:27:19），不展示按钮",
+      "enter": "点击「已撤销」tab",
+      "data": "GET /outbound/history?status=canceled → 已撤销出库单",
+      "events": [
+        "点击卡片进入出库单详情",
+        "切换其他 tab"
+      ]
+    },
+    {
+      "id": "confirm",
+      "label": "撤销 · 待扫二维码（0/2）",
+      "summary": "点待签收卡片「撤销」弹出居中二次确认：标题「提示」+「是否确认完成撤销?」+ 本单 2 个箱码（XCAA01501687、XCAA01502233）均为「待扫描」，计数 0/2；底部「确定」置灰不可点",
+      "enter": "在待签收卡片（PD1798688652046001097）点「撤销」",
+      "data": "GET /outbound/orders/PD1798688652046001097/codes → 本单需回收的 2 个箱码（不下发撤销请求）",
+      "events": [
+        "扫描二维码（→ confirm-1）",
+        "取消（回 default）"
+      ]
+    },
+    {
+      "id": "confirm-1",
+      "label": "撤销 · 已扫 1/2",
+      "summary": "扫到第 1 个箱码 XCAA01501687：对应箱码行高亮选中并标「已扫描」，计数 1/2，第 2 个仍「待扫描」，「确定」仍置灰；可继续扫描或模拟扫到不属于本单的二维码",
+      "enter": "在 confirm 态点「扫描二维码」扫到 XCAA01501687",
+      "data": "本地校验 scanCode ∈ 本单箱码集合 → 标记第 1 个已扫描",
+      "events": [
+        "扫描二维码（→ confirm-ready）",
+        "模拟扫到不一致二维码（→ confirm-wrong）",
+        "取消"
+      ]
+    },
+    {
+      "id": "confirm-wrong",
+      "label": "撤销 · 扫到不属于本单的码",
+      "summary": "扫到 HCAA01990324（不属于本单）时不计入已扫描：计数仍 1/2，第 2 个仍「待扫描」，「确定」保持置灰，可继续扫描本单剩余箱码",
+      "enter": "在 confirm-1 态点「模拟扫到不属于本单的二维码」",
+      "data": "本地校验 scanCode ∉ 本单箱码集合 → 忽略，无后端写操作",
+      "events": [
+        "扫描二维码（扫到 XCAA01502233 → confirm-ready）",
+        "取消"
+      ]
+    },
+    {
+      "id": "confirm-ready",
+      "label": "撤销 · 全部扫齐 2/2",
+      "summary": "2 个箱码 XCAA01501687、XCAA01502233 全部扫到并高亮「已扫描」，计数 2/2，底部「确定」变为可点蓝色按钮；点「确定」后本单撤销",
+      "enter": "在 confirm-1 / confirm-wrong 态继续扫描，扫齐本单全部箱码",
+      "data": "本地校验：已扫描集合 = 本单全部箱码",
+      "events": [
+        "确定（执行撤销 → revoked）",
+        "取消"
+      ]
+    },
+    {
+      "id": "revoked",
+      "label": "撤销完成 · 本单已撤销",
+      "summary": "点「确定」执行撤销后弹窗关闭回到列表：PD1798688652046001097 变为「已撤销」，新增撤销时间 2026-12-31 11:52:10，按钮消失；其余 3 张单不受影响",
+      "enter": "在 confirm-ready 态点「确定」",
+      "data": "POST /outbound/orders/PD1798688652046001097/revoke { scanCodes[] } → 状态改为已撤销、记录撤销时间",
+      "events": [
+        "点击其他卡片查看详情",
+        "返回出库给商家"
+      ]
+    }
+  ],
+  "regions": [
+    {
+      "hit": "h-back",
+      "label": "返回",
+      "type": "navigation",
+      "note": "返回出库给商家页（出库给商家）",
+      "nav": "home",
+      "states": [
+        "default",
+        "tab-wait",
+        "tab-signed",
+        "tab-canceled",
+        "confirm",
+        "confirm-1",
+        "confirm-ready",
+        "confirm-wrong",
+        "revoked"
+      ]
+    },
+    {
+      "hit": "htab-all",
+      "label": "全部 tab",
+      "type": "navigation",
+      "note": "展示全部出库单（待签收 / 全部签收 / 已撤销）",
+      "states": [
+        "tab-wait",
+        "tab-signed",
+        "tab-canceled"
+      ]
+    },
+    {
+      "hit": "htab-wait",
+      "label": "待签收 tab",
+      "type": "navigation",
+      "note": "只展示待签收的出库单（1 张），可撤销",
+      "states": [
+        "default",
+        "tab-signed",
+        "tab-canceled",
+        "revoked"
+      ]
+    },
+    {
+      "hit": "htab-signed",
+      "label": "已签收 tab",
+      "type": "navigation",
+      "note": "只展示已签收的出库单（2 张），无操作按钮",
+      "states": [
+        "default",
+        "tab-wait",
+        "tab-canceled",
+        "revoked"
+      ]
+    },
+    {
+      "hit": "htab-canceled",
+      "label": "已撤销 tab",
+      "type": "navigation",
+      "note": "只展示已撤销的出库单（1 张），带撤销时间，无操作按钮",
+      "states": [
+        "default",
+        "tab-wait",
+        "tab-signed",
+        "revoked"
+      ]
+    },
+    {
+      "hit": "h-search-input",
+      "label": "搜索框",
+      "type": "existing",
+      "note": "既有能力：按二维码流水号 / 出库单记录 / 生产批次搜索，本期不改动",
+      "states": [
+        "default",
+        "tab-wait",
+        "tab-signed",
+        "tab-canceled",
+        "revoked"
+      ]
+    },
+    {
+      "hit": "h-search-btn",
+      "label": "搜索按钮",
+      "type": "existing",
+      "note": "既有能力，本期不改动",
+      "states": [
+        "default",
+        "tab-wait",
+        "tab-signed",
+        "tab-canceled",
+        "revoked"
+      ]
+    },
+    {
+      "hit": "h-date",
+      "label": "出库时间范围",
+      "type": "existing",
+      "note": "既有能力：默认展示 2026-10-02 至 2026-12-31，本期不改动",
+      "states": [
+        "default",
+        "tab-wait",
+        "tab-signed",
+        "tab-canceled",
+        "revoked"
+      ]
+    },
+    {
+      "hit": "h-card-wait",
+      "label": "待签收出库单卡片",
+      "type": "existing",
+      "note": "PD1798688652046001097 · 待签收（橙色）· 出库时间 2026-12-31 11:44:12 · 商家 健安吉米UU医品cs；只有待签收状态展示「上传物流」「撤销」按钮",
+      "rules": [
+        "待签收（未签收）才允许撤销；已签收、已撤销不展示撤销按钮",
+        "本单含 2 个箱码：XCAA01501687（306版本产品 23 盒）、XCAA01502233（氨糖软骨素胶囊 20 盒）"
+      ],
+      "states": [
+        "default",
+        "tab-wait",
+        "confirm",
+        "confirm-1",
+        "confirm-ready",
+        "confirm-wrong"
+      ]
+    },
+    {
+      "hit": "h-open-wait",
+      "label": "卡片主体 · 进入详情",
+      "type": "navigation",
+      "note": "点卡片主体进入出库单详情（待签收态），可查看出库记录号 / 出库时间 / 出库人 / 商家、产品明细与箱码信息",
+      "nav": "history-detail",
+      "states": [
+        "default",
+        "tab-wait",
+        "confirm",
+        "confirm-1",
+        "confirm-ready",
+        "confirm-wrong"
+      ]
+    },
+    {
+      "hit": "h-upload",
+      "label": "上传物流",
+      "type": "existing",
+      "note": "既有能力（补传物流单号到 PDA 端），本期不改动",
+      "states": [
+        "default",
+        "tab-wait",
+        "confirm",
+        "confirm-1",
+        "confirm-ready",
+        "confirm-wrong"
+      ]
+    },
+    {
+      "hit": "h-revoke",
+      "label": "撤销（列表）",
+      "type": "interaction",
+      "note": "仅待签收状态可点：打开撤销二次确认弹窗，并需扫描本单全部二维码后才可点「确定」完成撤销",
+      "rules": [
+        "只有待签收状态展示撤销按钮",
+        "撤销前必须扫齐本单全部箱码"
+      ],
+      "states": [
+        "default",
+        "tab-wait",
+        "confirm",
+        "confirm-1",
+        "confirm-ready",
+        "confirm-wrong"
+      ]
+    },
+    {
+      "hit": "h-card-revoked",
+      "label": "撤销后的出库单卡片",
+      "type": "feedback",
+      "note": "本单撤销后：状态变为「已撤销」，新增「撤销时间 2026-12-31 11:52:10」一行，「上传物流 / 撤销」按钮消失",
+      "states": [
+        "revoked"
+      ]
+    },
+    {
+      "hit": "h-card-signed",
+      "label": "已签收出库单卡片",
+      "type": "existing",
+      "note": "PD1798165890198001082 · 全部签收（蓝色）· 出库时间 / 签收时间 2026-12-25 10:31:30 · 健安吉米UU医品cs；无操作按钮",
+      "states": [
+        "default",
+        "tab-signed",
+        "confirm",
+        "confirm-1",
+        "confirm-ready",
+        "confirm-wrong",
+        "revoked"
+      ]
+    },
+    {
+      "hit": "h-open-signed",
+      "label": "卡片主体 · 进入已签收详情",
+      "type": "navigation",
+      "note": "进入出库单详情（已签收只读态，无撤销 / 上传物流按钮）",
+      "nav": "history-detail",
+      "states": [
+        "default",
+        "tab-signed",
+        "confirm",
+        "confirm-1",
+        "confirm-ready",
+        "confirm-wrong",
+        "revoked"
+      ]
+    },
+    {
+      "hit": "h-card-canceled",
+      "label": "已撤销出库单卡片",
+      "type": "existing",
+      "note": "PD179815620976001081 · 已撤销（灰蓝）· 出库时间 2026-12-25 10:27:01 · 撤销时间 2026-12-25 10:27:19 · 健安吉米UU医品cs；无操作按钮",
+      "states": [
+        "default",
+        "tab-canceled",
+        "confirm",
+        "confirm-1",
+        "confirm-ready",
+        "confirm-wrong",
+        "revoked"
+      ]
+    },
+    {
+      "hit": "h-open-canceled",
+      "label": "卡片主体 · 进入已撤销详情",
+      "type": "navigation",
+      "note": "进入出库单详情（已撤销只读态，展示撤销时间，无操作按钮）",
+      "nav": "history-detail",
+      "states": [
+        "default",
+        "tab-canceled",
+        "confirm",
+        "confirm-1",
+        "confirm-ready",
+        "confirm-wrong",
+        "revoked"
+      ]
+    },
+    {
+      "hit": "h-card-signed2",
+      "label": "已签收出库单卡片（历史）",
+      "type": "existing",
+      "note": "PD1798163535342001078 · 全部签收 · 出库时间 / 签收时间 2026-12-25 09:52:15 · 健安吉米UU医品cs；无操作按钮（原型中仅展示，不跳详情）",
+      "states": [
+        "default",
+        "tab-signed",
+        "confirm",
+        "confirm-1",
+        "confirm-ready",
+        "confirm-wrong",
+        "revoked"
+      ]
+    },
+    {
+      "hit": "revoke-cfm",
+      "label": "撤销二次确认弹窗",
+      "type": "interaction",
+      "note": "居中弹窗：标题「提示」+「是否确认完成撤销?」+ 本单箱码扫描清单（已扫/待扫）+ 扫描按钮 +「取消 / 确定」；本单全部二维码扫到后才可点「确定」",
+      "rules": [
+        "未扫齐本单全部二维码时「确定」置灰不可点",
+        "扫到不属于本单的码不计入已扫描",
+        "确定后本单状态改为已撤销并记录撤销时间"
+      ],
+      "states": [
+        "confirm",
+        "confirm-1",
+        "confirm-ready",
+        "confirm-wrong"
+      ]
+    },
+    {
+      "hit": "rv-1",
+      "label": "待扫描箱码 · XCAA01501687",
+      "type": "feedback",
+      "note": "未扫到时为灰色「待扫描」；扫到后整行高亮选中（蓝底 + 蓝描边 + 勾选圆点）并标蓝色「已扫描」",
+      "states": [
+        "confirm",
+        "confirm-1",
+        "confirm-ready",
+        "confirm-wrong"
+      ]
+    },
+    {
+      "hit": "rv-2",
+      "label": "待扫描箱码 · XCAA01502233",
+      "type": "feedback",
+      "note": "同上；第 2 个箱码扫到后高亮并标「已扫描」，此时计数 2/2，「确定」变为可点",
+      "states": [
+        "confirm",
+        "confirm-1",
+        "confirm-ready",
+        "confirm-wrong"
+      ]
+    },
+    {
+      "hit": "rv-scan-a",
+      "label": "扫描二维码（0/2 → 1/2）",
+      "type": "interaction",
+      "note": "模拟 PDA 扫到本单第 1 个箱码 XCAA01501687：对应行高亮「已扫描」，计数 1/2，确定仍置灰",
+      "rules": [
+        "真机由扫码枪输入自然触发，原型用按钮模拟"
+      ],
+      "states": [
+        "confirm"
+      ]
+    },
+    {
+      "hit": "rv-scan-b",
+      "label": "扫描二维码（继续扫）",
+      "type": "interaction",
+      "note": "模拟扫到本单剩余的箱码 XCAA01502233：两行全部高亮「已扫描」，计数 2/2，「确定」变为可点",
+      "states": [
+        "confirm-1",
+        "confirm-wrong"
+      ]
+    },
+    {
+      "hit": "rv-wrong-demo",
+      "label": "模拟扫到不属于本单的二维码",
+      "type": "interaction",
+      "note": "演示拦截分支：扫到 HCAA01990324（不属于本单）时不计入已扫描，进度仍为 1/2，确定保持置灰，可继续扫描",
+      "rules": [
+        "原型演示用入口，真机由扫码枪输入自然触发"
+      ],
+      "states": [
+        "confirm-1"
+      ]
+    },
+    {
+      "hit": "rv-cancel",
+      "label": "取消",
+      "type": "interaction",
+      "note": "放弃本次撤销，弹窗关闭回到出库历史列表（全部 tab），本单保持待签收",
+      "states": [
+        "confirm",
+        "confirm-1",
+        "confirm-ready",
+        "confirm-wrong"
+      ]
+    },
+    {
+      "hit": "rv-ok-off",
+      "label": "确定（置灰）",
+      "type": "feedback",
+      "note": "本单二维码未全部扫描到时「确定」置灰不可点",
+      "states": [
+        "confirm",
+        "confirm-1",
+        "confirm-wrong"
+      ]
+    },
+    {
+      "hit": "rv-ok",
+      "label": "确定（完成撤销）",
+      "type": "interaction",
+      "note": "本单全部二维码扫齐后才可点：点击后本单撤销，弹窗关闭，列表上该单变为「已撤销」并记录撤销时间",
+      "rules": [
+        "提交时携带已扫的全部箱码用于服务端二次校验",
+        "撤销仅限待签收状态；撤销后不可恢复，需重新出库"
+      ],
+      "states": [
+        "confirm-ready"
+      ]
+    }
+  ]
+}
+</script>
+
+<script>
+/* proto-runtime-inline */
+/* Minimal prototype runtime: state switching (data-when), nav postMessage, focus highlight. */
+(function () {
+  var state = null;
+  var prevState = null;
+
+  function meta() {
+    var el = document.getElementById('proto-meta');
+    if (!el) return null;
+    try { return JSON.parse(el.textContent); } catch (e) { console.error('[proto] bad proto-meta', e); return null; }
+  }
+
+  function setState(id) {
+    if (!id) return;
+    if (id === '__back') id = prevState || state || 'default';
+    if (id === state) { document.documentElement.setAttribute('data-proto-state', id); return; }
+    prevState = state;
+    state = id;
+    document.documentElement.setAttribute('data-proto-state', id);
+    document.querySelectorAll('[data-when]').forEach(function (el) {
+      var list = (el.getAttribute('data-when') || '').split(',').map(function (s) { return s.trim(); });
+      el.style.display = list.indexOf(id) > -1 ? '' : 'none';
+    });
+    document.body.dispatchEvent(new CustomEvent('proto:statechange', { detail: { id: id } }));
+    if (window.parent !== window) window.parent.postMessage({ type: 'proto-state', state: id }, '*');
+  }
+
+  function clearFocus() {
+    document.querySelectorAll('[data-hit]').forEach(function (el) {
+      el.style.outline = '';
+      el.style.outlineOffset = '';
+    });
+  }
+
+  function focusHit(hit) {
+    clearFocus();
+    if (!hit) return;
+    var el = document.querySelector('[data-hit="' + hit.replace(/"/g, '\\"') + '"]');
+    if (el) {
+      el.style.outline = '2px dashed #2563eb';
+      el.style.outlineOffset = '2px';
+    }
+  }
+
+  var style = document.createElement('style');
+  style.textContent = '[data-nav],[data-state]{cursor:pointer} [data-hit]{cursor:default} [data-nav][data-hit],[data-state][data-hit]{cursor:pointer}';
+  document.head.appendChild(style);
+
+  var params = new URLSearchParams(location.search);
+  var start = params.get('__s') || document.documentElement.getAttribute('data-proto-state') || 'default';
+  setState(start);
+
+  document.addEventListener('click', function (e) {
+    var st = e.target.closest && e.target.closest('[data-state]');
+    if (st) {
+      e.preventDefault();
+      setState(st.getAttribute('data-state'));
+      return;
+    }
+    var nav = e.target.closest && e.target.closest('[data-nav]');
+    if (!nav) return;
+    e.preventDefault();
+    var id = nav.getAttribute('data-nav');
+    var navState = nav.getAttribute('data-nav-state') || null;
+    if (window.parent !== window) {
+      window.parent.postMessage({ type: 'proto-navigate', id: id, state: navState }, '*');
+      return;
+    }
+    // 独立打开（非预览器 iframe）时：直接跳转到对应页面文件，可带初始状态
+    var pageFiles = {
+      home: '01-home.html',
+      'merchant-select': '02-merchant-select.html',
+      drafts: '03-drafts.html',
+      history: '05-history.html',
+      'history-detail': '06-history-detail.html'
+    };
+    if (pageFiles[id]) location.href = pageFiles[id] + (navState ? '?__s=' + encodeURIComponent(navState) : '');
+  });
+
+  window.addEventListener('message', function (e) {
+    var d = e.data || {};
+    if (d.type === 'proto-set-state') setState(d.state);
+    if (d.type === 'proto-focus') focusHit(d.hit);
+  });
+
+  window.__proto = { setState: setState, getState: function () { return state; }, getMeta: meta };
+})();
+
+</script>
+</body>
+</html>

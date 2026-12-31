@@ -1,0 +1,275 @@
+<!doctype html>
+<html lang="zh-CN" data-proto-state="default">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>选择商家</title>
+<link rel="stylesheet" href="../tokens.css">
+<link rel="stylesheet" href="../pda.css">
+</head>
+<body>
+
+<div class="screen">
+  <div class="statusbar">
+    <span>4:11</span>
+    <span class="icons">
+      <svg viewBox="0 0 18 12" fill="currentColor" width="16" height="11"><rect x="0" y="8" width="3" height="4" rx=".6"/><rect x="5" y="5" width="3" height="7" rx=".6"/><rect x="10" y="2.5" width="3" height="9.5" rx=".6"/><rect x="15" y="0" width="3" height="12" rx=".6"/></svg>
+      <svg viewBox="0 0 26 12" fill="none" stroke="currentColor" stroke-width="1.2" width="22" height="11"><rect x=".6" y=".6" width="21" height="10.8" rx="3"/><rect x="2.4" y="2.4" width="6" height="7.2" rx="1.2" fill="currentColor" stroke="none"/></svg>
+      <span style="font-size:11px;font-weight:500">39%</span>
+    </span>
+  </div>
+
+  <div class="appbar">
+    <div class="ic" data-hit="back" data-nav="home" aria-label="返回">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 5-7 7 7 7"/></svg>
+    </div>
+    <div class="ttl">选择商家</div>
+    <div class="ic" style="visibility:hidden"></div>
+  </div>
+
+  <div class="scroll">
+    <div class="page">
+
+      <div class="sbar">
+        <div class="sbox">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+          <input type="text" data-hit="search-input" placeholder="请输入商家进行搜索..." value="">
+        </div>
+        <span class="sbtn" data-hit="search-btn">搜索</span>
+      </div>
+
+      <!-- 商家列表（单选） -->
+      <div class="mcard" data-when="default,picked">
+        <div class="mrow2" data-hit="m-jian" data-state="picked">
+          <div class="mm">
+            <div class="mn">健安吉米UU医品cs</div>
+          </div>
+          <span class="rad"></span>
+        </div>
+
+        <div class="mrow2" data-hit="m-li" data-state="picked">
+          <div class="mm">
+            <div class="mn">李姐便利店</div>
+          </div>
+          <span class="rad"></span>
+        </div>
+
+        <div class="mrow2" data-hit="m-xing" data-state="picked">
+          <div class="mm">
+            <div class="mn">兴隆超市</div>
+          </div>
+          <span class="rad"></span>
+        </div>
+
+        <div class="mrow2" data-hit="m-kang" data-state="default">
+          <div class="mm">
+            <div class="mn">康民大药房</div>
+          </div>
+          <span class="rad"></span>
+        </div>
+
+        <div class="mrow2" data-hit="m-bai" data-state="picked">
+          <div class="mm">
+            <div class="mn">百信医药</div>
+          </div>
+          <span class="rad"></span>
+        </div>
+      </div>
+
+      <!-- 搜索无结果 -->
+      <div class="blank" data-when="empty">
+        <div class="b-ic">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/><path d="M8.5 11h5"/></svg>
+        </div>
+        <h3>未找到「张老板」相关商家</h3>
+        <p>检查商家名称是否输错；如为新增商家，请联系管理员先维护客户档案后再出库。</p>
+      </div>
+
+      <div class="foot">
+        <div class="btn btn-main foot-btn" data-when="default,empty" data-hit="confirm-pick" data-nav="home">确认选择</div>
+        <div class="btn btn-main foot-btn" data-when="picked" data-hit="confirm-pick" data-nav="home" data-nav-state="fresh-jian">确认选择</div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<script type="application/json" id="proto-meta">
+{
+  "id": "merchant-select",
+  "title": "选择商家",
+  "module": "outbound",
+  "summary": "按现有「选择商家」页重做：搜索框 + 搜索文字按钮、单选圆圈列表（每行仅展示商家名称，无任何副信息）、底部整宽「确认选择」。确认后一律回到出库给商家页的空白态（不自动带入暂存单）；示例中 康民大药房 暂无暂存单（home 的 empty 态），健安吉米UU医品cs 已有暂存单 CK20261230-001（home 的 fresh-jian 态，扫码后点「保存」时再询问是否合并）。",
+  "states": [
+    {
+      "id": "default",
+      "label": "列表 · 选中康民大药房（当前）",
+      "summary": "默认选中当前商家 康民大药房（单选圆圈实心），其余行空心；每行只展示商家名称，不带任何副信息",
+      "enter": "从出库给商家页点「选择商家」进入",
+      "data": "GET /merchants?keyword= → 仅返回商家名称等基础字段供列表展示",
+      "events": ["输入关键词搜索", "点选其他商家", "确认选择", "返回"]
+    },
+    {
+      "id": "picked",
+      "label": "列表 · 选中健安吉米UU医品cs",
+      "summary": "改选健安吉米UU医品cs（该商家已有暂存单 CK20261230-001），单选圆圈移到该行；确认后回到出库页该商家的空白态（fresh-jian），扫码并点保存时再询问是否合并到已有暂存单",
+      "enter": "点击健安吉米UU医品cs（或李姐便利店/兴隆超市/百信医药）行",
+      "data": "本地单选态；确认时把所选商家提交给出库页",
+      "events": ["改选其他商家", "确认选择", "返回"]
+    },
+    {
+      "id": "empty",
+      "label": "搜索无结果",
+      "summary": "搜索关键词无匹配商家时给出提示，底部按钮仍可点（回到原商家）",
+      "enter": "输入不存在的商家名称并点「搜索」",
+      "data": "GET /merchants?keyword=张老板 → 空数组",
+      "events": ["修改关键词", "返回"]
+    }
+  ],
+  "regions": [
+    {
+      "hit": "back", "label": "返回", "type": "navigation",
+      "note": "不改变当前商家，返回出库给商家页",
+      "nav": "home",
+      "states": ["default", "picked", "empty"]
+    },
+    {
+      "hit": "search-input", "label": "搜索输入框", "type": "input",
+      "note": "输入商家名称关键词",
+      "rules": ["支持模糊匹配", "清空后重新搜索恢复完整列表"],
+      "states": ["default", "picked", "empty"]
+    },
+    {
+      "hit": "search-btn", "label": "搜索", "type": "interaction",
+      "note": "点击后按关键词过滤列表；无匹配进入空态",
+      "states": ["default", "picked", "empty"]
+    },
+    {
+      "hit": "m-jian", "label": "健安吉米UU医品cs", "type": "interaction",
+      "note": "该商家已有暂存单 CK20261230-001；选中确认后出库页为该商家的空白态（不自动带入暂存单），扫码保存时再询问合并 / 单独成单",
+      "rules": ["单选：点一行即取消上一行选中", "仅展示商家名称，不展示暂存单信息"],
+      "states": ["default", "picked"]
+    },
+    {
+      "hit": "m-li", "label": "李姐便利店", "type": "interaction",
+      "note": "仅展示商家名称；原型以健安吉米UU医品cs 演示选中后的流程",
+      "states": ["default", "picked"]
+    },
+    {
+      "hit": "m-xing", "label": "兴隆超市", "type": "interaction",
+      "note": "仅展示商家名称；原型以健安吉米UU医品cs 演示选中后的流程",
+      "states": ["default", "picked"]
+    },
+    {
+      "hit": "m-kang", "label": "康民大药房", "type": "interaction",
+      "note": "当前商家，暂无暂存单；选中确认后回到出库页空白态（empty），扫码后可点「保存」新建暂存单",
+      "states": ["default", "picked"]
+    },
+    {
+      "hit": "m-bai", "label": "百信医药", "type": "interaction",
+      "note": "仅展示商家名称；原型以健安吉米UU医品cs 演示选中后的流程",
+      "states": ["default", "picked"]
+    },
+    {
+      "hit": "confirm-pick", "label": "确认选择", "type": "navigation",
+      "note": "确认后返回出库给商家页空白态：选中 康民大药房 → home 的 empty；选中 健安吉米UU医品cs → home 的 fresh-jian（该商家已有暂存单，扫码保存时询问是否合并）",
+      "nav": "home",
+      "rules": ["未点确认直接返回则不切换", "选择商家只切换商家，不自动带入该商家的暂存单", "空态下点确认视为维持原商家"],
+      "states": ["default", "picked", "empty"]
+    }
+  ]
+}
+</script>
+
+<script>
+/* proto-runtime-inline */
+/* Minimal prototype runtime: state switching (data-when), nav postMessage, focus highlight. */
+(function () {
+  var state = null;
+  var prevState = null;
+
+  function meta() {
+    var el = document.getElementById('proto-meta');
+    if (!el) return null;
+    try { return JSON.parse(el.textContent); } catch (e) { console.error('[proto] bad proto-meta', e); return null; }
+  }
+
+  function setState(id) {
+    if (!id) return;
+    if (id === '__back') id = prevState || state || 'default';
+    if (id === state) { document.documentElement.setAttribute('data-proto-state', id); return; }
+    prevState = state;
+    state = id;
+    document.documentElement.setAttribute('data-proto-state', id);
+    document.querySelectorAll('[data-when]').forEach(function (el) {
+      var list = (el.getAttribute('data-when') || '').split(',').map(function (s) { return s.trim(); });
+      el.style.display = list.indexOf(id) > -1 ? '' : 'none';
+    });
+    document.body.dispatchEvent(new CustomEvent('proto:statechange', { detail: { id: id } }));
+    if (window.parent !== window) window.parent.postMessage({ type: 'proto-state', state: id }, '*');
+  }
+
+  function clearFocus() {
+    document.querySelectorAll('[data-hit]').forEach(function (el) {
+      el.style.outline = '';
+      el.style.outlineOffset = '';
+    });
+  }
+
+  function focusHit(hit) {
+    clearFocus();
+    if (!hit) return;
+    var el = document.querySelector('[data-hit="' + hit.replace(/"/g, '\\"') + '"]');
+    if (el) {
+      el.style.outline = '2px dashed #2563eb';
+      el.style.outlineOffset = '2px';
+    }
+  }
+
+  var style = document.createElement('style');
+  style.textContent = '[data-nav],[data-state]{cursor:pointer} [data-hit]{cursor:default} [data-nav][data-hit],[data-state][data-hit]{cursor:pointer}';
+  document.head.appendChild(style);
+
+  var params = new URLSearchParams(location.search);
+  var start = params.get('__s') || document.documentElement.getAttribute('data-proto-state') || 'default';
+  setState(start);
+
+  document.addEventListener('click', function (e) {
+    var st = e.target.closest && e.target.closest('[data-state]');
+    if (st) {
+      e.preventDefault();
+      setState(st.getAttribute('data-state'));
+      return;
+    }
+    var nav = e.target.closest && e.target.closest('[data-nav]');
+    if (!nav) return;
+    e.preventDefault();
+    var id = nav.getAttribute('data-nav');
+    var navState = nav.getAttribute('data-nav-state') || null;
+    if (window.parent !== window) {
+      window.parent.postMessage({ type: 'proto-navigate', id: id, state: navState }, '*');
+      return;
+    }
+    // 独立打开（非预览器 iframe）时：直接跳转到对应页面文件，可带初始状态
+    var pageFiles = {
+      home: '01-home.html',
+      'merchant-select': '02-merchant-select.html',
+      drafts: '03-drafts.html',
+      history: '05-history.html',
+      'history-detail': '06-history-detail.html'
+    };
+    if (pageFiles[id]) location.href = pageFiles[id] + (navState ? '?__s=' + encodeURIComponent(navState) : '');
+  });
+
+  window.addEventListener('message', function (e) {
+    var d = e.data || {};
+    if (d.type === 'proto-set-state') setState(d.state);
+    if (d.type === 'proto-focus') focusHit(d.hit);
+  });
+
+  window.__proto = { setState: setState, getState: function () { return state; }, getMeta: meta };
+})();
+
+</script>
+</body>
+</html>

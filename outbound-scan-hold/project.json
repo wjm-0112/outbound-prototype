@@ -1,5 +1,6 @@
 {
   "name": "出库给商家 · 扫码暂存新功能",
+  "port": "PDA端",
   "platform": "android",
   "viewport": {
     "width": 375,

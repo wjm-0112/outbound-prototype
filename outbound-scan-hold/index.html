@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>出库给商家 · 扫码暂存原型 v14 · 导览</title>
+<title>PDA端 · 需求原型入口 · 祈瑞溯源原型库</title>
 <style>
   :root {
     --blue: #1668f5;
@@ -14,7 +14,6 @@
     --bg: #eef1f6;
     --card: #ffffff;
     --line: #e3e9f2;
-    --chip: #f1f5fb;
   }
   * { box-sizing: border-box; }
   html, body { margin: 0; padding: 0; }
@@ -53,19 +52,8 @@
   .hero .meta { margin-top: 14px; display: flex; flex-wrap: wrap; gap: 8px; }
   .hero .meta span {
     padding: 3px 10px; border-radius: 6px; background: rgba(255, 255, 255, .16);
-    font-size: 12px; font-variant-numeric: tabular-nums;
+    font-size: 12px;
   }
-  .hero .start {
-    margin-top: 18px; display: flex; flex-wrap: wrap; gap: 10px;
-  }
-  .hero .start a {
-    display: inline-flex; align-items: center; gap: 8px;
-    height: 42px; padding: 0 20px; border-radius: 10px;
-    font-size: 14.5px; font-weight: 700; cursor: pointer;
-    box-shadow: 0 4px 12px rgba(15, 40, 90, .16);
-  }
-  .hero .start .p1 { background: #fff; color: var(--blue); }
-  .hero .start .p2 { background: rgba(255, 255, 255, .18); color: #fff; border: 1px solid rgba(255, 255, 255, .55); box-shadow: none; }
 
   /* 主体 */
   .wrap { max-width: 900px; margin: 0 auto; padding: 8px 20px 40px; }
@@ -74,38 +62,40 @@
   }
   .sec-h em { font-style: normal; font-size: 12px; font-weight: 500; color: var(--mute); margin-left: 8px; }
 
-  .grid { display: grid; grid-template-columns: 1fr; gap: 14px; }
-  @media (min-width: 760px) { .grid { grid-template-columns: 1fr 1fr; } }
-
-  .pg {
-    background: var(--card); border-radius: 14px; padding: 16px 16px 14px;
-    box-shadow: 0 1px 3px rgba(15, 23, 42, .07);
+  /* 需求原型入口卡片 */
+  .entry {
     display: flex; flex-direction: column;
+    background: var(--card); border-radius: 14px; padding: 18px 18px 16px;
+    box-shadow: 0 1px 3px rgba(15, 23, 42, .07);
+    transition: box-shadow .14s, transform .14s;
+    cursor: pointer;
   }
-  .pg-top { display: flex; align-items: center; gap: 10px; }
-  .pg-no {
-    flex: none; width: 34px; height: 34px; border-radius: 9px;
+  .entry:hover { box-shadow: 0 8px 22px -8px rgba(22, 104, 245, .28); transform: translateY(-1px); }
+  .entry-top { display: flex; align-items: center; gap: 10px; }
+  .entry-no {
+    flex: none; width: 36px; height: 36px; border-radius: 10px;
     background: #e7f0ff; color: var(--blue); font-size: 13px; font-weight: 800;
     display: grid; place-items: center; font-variant-numeric: tabular-nums;
   }
-  .pg-top h2 { margin: 0; font-size: 16px; font-weight: 800; flex: 1; min-width: 0; }
-  .pg-cnt { flex: none; font-size: 12px; font-weight: 600; color: var(--mute); }
-  .pg-desc { margin: 8px 0 0; font-size: 13px; line-height: 1.7; color: var(--sub); }
-  .chips { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 12px; }
-  .chip {
-    display: inline-flex; align-items: center; height: 28px; padding: 0 10px;
-    border-radius: 7px; background: var(--chip); border: 1px solid #e0e8f4;
-    font-size: 12.5px; color: #334155; white-space: nowrap; cursor: pointer;
-    transition: background .12s, border-color .12s, color .12s;
+  .entry-top h2 { margin: 0; font-size: 17px; font-weight: 800; flex: 1; min-width: 0; }
+  .entry-ver {
+    flex: none; display: inline-flex; align-items: center; height: 22px; padding: 0 8px; border-radius: 6px;
+    background: #eef4ff; color: var(--blue-d); font-size: 12px; font-weight: 700;
+    font-variant-numeric: tabular-nums;
   }
-  .chip:hover { background: #e7f0ff; border-color: #b9d3fb; color: var(--blue-d); }
-  .pg-go {
-    margin-top: 14px; display: inline-flex; align-items: center; gap: 6px;
-    height: 36px; padding: 0 16px; border-radius: 9px; align-self: flex-start;
+  .entry-desc { margin: 10px 0 0; font-size: 13px; line-height: 1.75; color: var(--sub); }
+  .entry-foot {
+    margin-top: 14px; padding-top: 12px; border-top: 1px dashed var(--line);
+    display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+  }
+  .entry-meta { font-size: 12px; color: var(--mute); font-variant-numeric: tabular-nums; }
+  .entry-go {
+    display: inline-flex; align-items: center; gap: 6px;
+    height: 36px; padding: 0 16px; border-radius: 9px;
     background: var(--blue); color: #fff; font-size: 13.5px; font-weight: 700;
     box-shadow: 0 2px 8px rgba(22, 104, 245, .25);
   }
-  .pg-go svg { width: 14px; height: 14px; }
+  .entry-go svg { width: 14px; height: 14px; }
 
   /* 文档 */
   .docs { display: grid; grid-template-columns: 1fr; gap: 10px; }
@@ -139,113 +129,34 @@
   <div class="hero-in">
     <div class="hero-top">
       <a class="back" href="../index.html">← 返回原型库</a>
-      <span class="tag">PDA 出库 · 原型 v14</span>
+      <span class="tag">祈瑞溯源原型库 · PDA端</span>
     </div>
-    <h1>出库给商家 · 扫码暂存</h1>
-    <p class="lead">点击下方任一页面进入原型。页面内所有按钮都可直接点击流转：扫码、删盒（须扫盒码确认）、保存与合并询问、暂存单迁移、物流弹窗出库、出库历史与撤销，整条链路可走通。</p>
+    <h1>PDA端 · 需求原型</h1>
+    <p class="lead">本页汇总 PDA 端已上线的需求原型，点击下方入口打开对应原型。电脑端：左侧切页面、右侧切状态；手机端：按屏幕等比铺满。</p>
     <div class="meta">
-      <span>5 个页面</span><span>53 个状态</span><span>页面内数据均为演示数据</span>
-    </div>
-    <div class="start">
-      <a class="p1" href="pages/01-home.html?__s=empty" target="_blank">从「出库给商家」空白态开始 ›</a>
-      <a class="p2" href="pages/05-history.html" target="_blank">直接看出库历史</a>
+      <span>1 个需求原型</span><span>页面内数据均为演示数据</span>
     </div>
   </div>
 </header>
 
 <div class="wrap">
 
-  <div class="sec-h">页面导览 <em>点击页面卡片上的状态标签，可直接跳到该页面对应状态</em></div>
-  <div class="grid">
+  <div class="sec-h">需求原型入口 <em>点击入口打开具体原型</em></div>
 
-    <article class="pg">
-      <div class="pg-top"><span class="pg-no">01</span><h2>出库给商家</h2><span class="pg-cnt">26 态</span></div>
-      <p class="pg-desc">现有出库页框架 + 页内扫码：扫箱码即建暂存、流水号详情删盒（须扫盒码确认）、保存（商家已有暂存单时询问「合并成单 / 单独成单」）、点「出库」填物流单号、出库成功过场弹窗。</p>
-      <div class="chips">
-        <a class="chip" href="pages/01-home.html?__s=empty" target="_blank">空白态</a>
-        <a class="chip" href="pages/01-home.html?__s=scanned" target="_blank">扫到箱码</a>
-        <a class="chip" href="pages/01-home.html?__s=scanning" target="_blank">页面内扫码</a>
-        <a class="chip" href="pages/01-home.html?__s=box-detail" target="_blank">流水号详情</a>
-        <a class="chip" href="pages/01-home.html?__s=box-scan" target="_blank">删除确认 · 待扫盒码</a>
-        <a class="chip" href="pages/01-home.html?__s=box-scanned" target="_blank">已扫描到盒码</a>
-        <a class="chip" href="pages/01-home.html?__s=box-deleted" target="_blank">删除完成弹窗</a>
-        <a class="chip" href="pages/01-home.html?__s=scanned-after" target="_blank">删 1 盒后</a>
-        <a class="chip" href="pages/01-home.html?__s=save-confirm" target="_blank">保存二次确认</a>
-        <a class="chip" href="pages/01-home.html?__s=merge-ask" target="_blank">保存询问 · 合并成单</a>
-        <a class="chip" href="pages/01-home.html?__s=merge-ask-sep" target="_blank">保存询问 · 单独成单</a>
-        <a class="chip" href="pages/01-home.html?__s=loaded" target="_blank">暂存单迁移至出库页</a>
-        <a class="chip" href="pages/01-home.html?__s=logi" target="_blank">物流弹窗</a>
-        <a class="chip" href="pages/01-home.html?__s=out-ok" target="_blank">出库成功弹窗</a>
-        <a class="chip" href="pages/01-home.html?__s=out-fail" target="_blank">出库失败弹窗</a>
-      </div>
-      <a class="pg-go" href="pages/01-home.html?__s=empty" target="_blank">打开页面
+  <a class="entry" href="pages/01-home.html">
+    <div class="entry-top">
+      <span class="entry-no">01</span>
+      <h2>出库给商家 · 扫码暂存</h2>
+      <span class="entry-ver">v14</span>
+    </div>
+    <p class="entry-desc">在现有「出库给商家」页面上新增扫码暂存建单：页内扫码、一商一单多产品、同品同批次累加、删盒须扫盒码确认、保存时询问合并成单 / 单独成单、物流弹窗填单号出库、出库历史与撤销扫码校验。</p>
+    <div class="entry-foot">
+      <span class="entry-meta">更新：2026-12-31</span>
+      <span class="entry-go">打开原型
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
-      </a>
-    </article>
-
-    <article class="pg">
-      <div class="pg-top"><span class="pg-no">02</span><h2>选择商家</h2><span class="pg-cnt">3 态</span></div>
-      <p class="pg-desc">搜索框 + 单选商家列表（每行只展示商家名称），底部「确认选择」；确认后回到出库页该商家的空白态。</p>
-      <div class="chips">
-        <a class="chip" href="pages/02-merchant-select.html?__s=default" target="_blank">默认 · 选中康民大药房</a>
-        <a class="chip" href="pages/02-merchant-select.html?__s=picked" target="_blank">选中健安吉米UU医品cs</a>
-        <a class="chip" href="pages/02-merchant-select.html?__s=empty" target="_blank">搜索无结果</a>
-      </div>
-      <a class="pg-go" href="pages/02-merchant-select.html?__s=default" target="_blank">打开页面
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
-      </a>
-    </article>
-
-    <article class="pg">
-      <div class="pg-top"><span class="pg-no">03</span><h2>暂存出库单</h2><span class="pg-cnt">7 态</span></div>
-      <p class="pg-desc">列表与详情合并：每张卡片含单号、商家、产品 / 批次 / 数量表、合计与「删除 / 扫码」；扫码把整单已扫数据迁回出库页继续扫；支持同一商家多张单。</p>
-      <div class="chips">
-        <a class="chip" href="pages/03-drafts.html?__s=default" target="_blank">暂存单列表</a>
-        <a class="chip" href="pages/03-drafts.html?__s=confirm-del" target="_blank">删除确认</a>
-        <a class="chip" href="pages/03-drafts.html?__s=merged" target="_blank">合并后 · 健安 1 张单</a>
-        <a class="chip" href="pages/03-drafts.html?__s=separate" target="_blank">单独成单 · 健安 2 张单</a>
-        <a class="chip" href="pages/03-drafts.html?__s=empty" target="_blank">暂无暂存单</a>
-      </div>
-      <a class="pg-go" href="pages/03-drafts.html?__s=default" target="_blank">打开页面
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
-      </a>
-    </article>
-
-    <article class="pg">
-      <div class="pg-top"><span class="pg-no">05</span><h2>出库历史</h2><span class="pg-cnt">9 态</span></div>
-      <p class="pg-desc">状态页签（全部 / 待签收 / 已签收 / 已撤销）+ 搜索 + 出库时间范围；仅「待签收」可撤销，撤销弹窗须逐个扫到本单全部箱码后才能点「确定」。</p>
-      <div class="chips">
-        <a class="chip" href="pages/05-history.html?__s=default" target="_blank">全部</a>
-        <a class="chip" href="pages/05-history.html?__s=tab-wait" target="_blank">待签收</a>
-        <a class="chip" href="pages/05-history.html?__s=tab-signed" target="_blank">已签收</a>
-        <a class="chip" href="pages/05-history.html?__s=tab-canceled" target="_blank">已撤销</a>
-        <a class="chip" href="pages/05-history.html?__s=confirm" target="_blank">撤销弹窗 · 待扫</a>
-        <a class="chip" href="pages/05-history.html?__s=confirm-1" target="_blank">撤销弹窗 · 已扫 1/2</a>
-        <a class="chip" href="pages/05-history.html?__s=confirm-ready" target="_blank">撤销弹窗 · 扫齐 2/2</a>
-        <a class="chip" href="pages/05-history.html?__s=revoked" target="_blank">撤销完成</a>
-      </div>
-      <a class="pg-go" href="pages/05-history.html?__s=default" target="_blank">打开页面
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
-      </a>
-    </article>
-
-    <article class="pg">
-      <div class="pg-top"><span class="pg-no">06</span><h2>出库单详情</h2><span class="pg-cnt">8 态</span></div>
-      <p class="pg-desc">信息卡 + 产品 / 批次 / 数量表 + 箱码信息卡；「流水号详情」为只读弹层（列盒码，无勾选、无删除盒码）；待签收时底部可撤销，已签收 / 已撤销为只读。</p>
-      <div class="chips">
-        <a class="chip" href="pages/06-history-detail.html?__s=detail" target="_blank">出库单详情 · 待签收</a>
-        <a class="chip" href="pages/06-history-detail.html?__s=box-detail" target="_blank">流水号详情 · 只读</a>
-        <a class="chip" href="pages/06-history-detail.html?__s=confirm" target="_blank">撤销弹窗 · 待扫</a>
-        <a class="chip" href="pages/06-history-detail.html?__s=confirm-ready" target="_blank">撤销弹窗 · 扫齐 2/2</a>
-        <a class="chip" href="pages/06-history-detail.html?__s=signed" target="_blank">已签收 · 只读</a>
-        <a class="chip" href="pages/06-history-detail.html?__s=revoked" target="_blank">已撤销 · 只读</a>
-      </div>
-      <a class="pg-go" href="pages/06-history-detail.html?__s=detail" target="_blank">打开页面
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
-      </a>
-    </article>
-
-  </div>
+      </span>
+    </div>
+  </a>
 
   <div class="sec-h">文档 <em>浏览器直接打开为纯文本；需要排版可在 GitHub 仓库页面点击查看</em></div>
   <div class="docs">
@@ -272,7 +183,7 @@
   </div>
 
   <div class="foot">
-    <b>说明：</b>本页为原型导览入口，原型内所有商家名称、单号、箱码、盒码均为演示数据；页面为纯静态文件，无需后端即可点击流转。评审时请重点确认 DELIVERY.md 中的「待对齐事项」。
+    <b>说明：</b>本页为 PDA端 需求原型入口页，原型内所有商家名称、单号、箱码、盒码均为演示数据；页面为纯静态文件，无需后端即可点击流转。评审时请重点确认 DELIVERY.md 中的「待对齐事项」。
   </div>
 
 </div>

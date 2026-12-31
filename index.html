@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>产品原型库 · 功能入口</title>
+<title>祈瑞溯源原型库</title>
 <style>
   :root {
     --blue: #1668f5;
@@ -44,44 +44,45 @@
   .hero .meta { margin-top: 14px; display: flex; flex-wrap: wrap; gap: 8px; }
   .hero .meta span {
     padding: 3px 10px; border-radius: 6px; background: rgba(255, 255, 255, .16);
-    font-size: 12px; font-variant-numeric: tabular-nums;
+    font-size: 12px;
   }
 
   /* 主体 */
   .wrap { max-width: 860px; margin: 0 auto; padding: 6px 20px 44px; }
   .sec-h {
-    display: flex; align-items: baseline; gap: 10px;
+    display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap;
     margin: 26px 0 12px; font-size: 15px; font-weight: 800; color: var(--ink);
   }
   .sec-h em { font-style: normal; font-size: 12px; font-weight: 500; color: var(--mute); }
 
-  /* 功能卡片 */
+  /* 端口卡片 */
   .list { display: flex; flex-direction: column; gap: 12px; }
   .fc {
     display: flex; align-items: center; gap: 14px;
     background: var(--card); border-radius: 14px; padding: 16px 16px;
     box-shadow: 0 1px 3px rgba(15, 23, 42, .07);
-    cursor: pointer; transition: box-shadow .14s, transform .14s;
   }
-  .fc:hover { box-shadow: 0 6px 18px rgba(22, 104, 245, .14); transform: translateY(-1px); }
+  a.fc { cursor: pointer; transition: box-shadow .14s, transform .14s; }
+  a.fc:hover { box-shadow: 0 6px 18px rgba(22, 104, 245, .14); transform: translateY(-1px); }
+  .fc.off { background: #f8fafd; box-shadow: none; border: 1px dashed #cbd7e8; }
   .fc-no {
-    flex: none; width: 44px; height: 44px; border-radius: 11px;
-    background: #e7f0ff; color: var(--blue); font-size: 15px; font-weight: 800;
-    display: grid; place-items: center; font-variant-numeric: tabular-nums;
+    flex: none; width: 46px; height: 46px; border-radius: 12px;
+    background: #e7f0ff; color: var(--blue); font-size: 13px; font-weight: 800;
+    display: grid; place-items: center; letter-spacing: .01em;
   }
+  .fc.off .fc-no { background: #eef1f6; color: #8a97ab; }
   .fc-b { flex: 1; min-width: 0; }
   .fc-head { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; }
   .fc-head h2 { margin: 0; font-size: 17px; font-weight: 800; letter-spacing: .01em; }
-  .ver {
-    display: inline-flex; align-items: center; height: 22px; padding: 0 8px; border-radius: 6px;
-    background: #eef4ff; color: var(--blue-d); font-size: 12px; font-weight: 700;
-    font-variant-numeric: tabular-nums;
-  }
+  .fc.off .fc-head h2 { color: #64748b; }
   .st {
     display: inline-flex; align-items: center; height: 22px; padding: 0 8px; border-radius: 999px;
     background: #e8f7ee; color: #15803d; font-size: 11.5px; font-weight: 700;
   }
+  .st.upd { background: #eef4ff; color: var(--blue-d); }
+  .st.wait { background: #eef1f6; color: #7a8699; }
   .fc-b p { margin: 7px 0 0; font-size: 13px; line-height: 1.7; color: var(--sub); }
+  .fc.off .fc-b p { color: #8a97ab; }
   .fc-meta { margin-top: 8px; display: flex; flex-wrap: wrap; gap: 4px 14px; font-size: 12px; color: var(--mute); font-variant-numeric: tabular-nums; }
   .fc-go {
     flex: none; display: inline-flex; align-items: center; gap: 4px;
@@ -107,8 +108,8 @@
 
   @media (max-width: 560px) {
     .fc { flex-wrap: wrap; align-items: flex-start; }
-    .fc-b { flex: 1 1 calc(100% - 60px); }
-    .fc-go { margin-left: 58px; }
+    .fc-b { flex: 1 1 calc(100% - 62px); }
+    .fc-go { margin-left: 60px; }
   }
 </style>
 </head>
@@ -116,45 +117,55 @@
 
 <header class="hero">
   <div class="hero-in">
-    <span class="tag">产品原型库 · 在线可点原型</span>
-    <h1>产品原型库</h1>
-    <p class="lead">按功能入口归档的交互原型。点开下方任一功能卡片即可进入对应原型，页面内按钮可直接点击流转；每个功能一个独立入口，互不影响。</p>
+    <span class="tag">祈瑞溯源原型库 · 在线可点原型</span>
+    <h1>祈瑞溯源原型库</h1>
+    <p class="lead">按端口归档的在线原型入口。选择端口进入后，可查看该端口下已交付的需求原型；每个需求原型独立入口，打开后电脑端左侧切页面、右侧切状态，手机端按屏幕铺满。</p>
     <div class="meta">
-      <span>1 个功能入口</span><span>5 个页面</span><span>53 个状态</span><span>纯静态 · 无需登录</span>
+      <span>2 个端口</span><span>纯静态 · 无需登录</span>
     </div>
   </div>
 </header>
 
 <div class="wrap">
 
-  <div class="sec-h">功能入口 <em>点击卡片进入对应功能原型</em></div>
+  <div class="sec-h">端口 <em>选择端口查看该端口下的需求原型入口</em></div>
 
   <div class="list">
 
-    <!-- 功能 01 · 出库给商家 · 扫码暂存 -->
+    <!-- 端口 · PDA端 -->
     <a class="fc" href="outbound-scan-hold/index.html">
-      <span class="fc-no">01</span>
+      <span class="fc-no">PDA</span>
       <span class="fc-b">
         <span class="fc-head">
-          <h2>出库给商家 · 扫码暂存</h2>
-          <span class="ver">v14</span>
-          <span class="st">最新</span>
+          <h2>PDA端</h2>
+          <span class="st">已上线 1 个需求原型</span>
         </span>
-        <p>页内扫码建暂存单、一商一单多产品、删盒须扫盒码确认、保存时询问合并成单 / 单独成单、物流弹窗填单号出库、出库历史与撤销扫码校验。</p>
-        <span class="fc-meta"><span>更新：2026-12-31</span><span>5 个页面 · 53 个状态</span><span>含交付说明与需求口径</span></span>
+        <p>面向 PDA 手持端的作业原型：出库给商家扫码暂存建单、一商一单多产品、删盒扫码校验、物流单号填写出库、出库历史与撤销等流程。</p>
+        <span class="fc-meta"><span>更新：2026-12-31</span></span>
       </span>
-      <span class="fc-go">进入原型
+      <span class="fc-go">进入端口
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
       </span>
     </a>
 
-    <!-- 新增功能：复制上面整个 <a class="fc">…</a> 块，改编号 / 名称 / 版本 / 描述 / 链接目录即可 -->
+    <!-- 端口 · 管理中台端（暂无原型） -->
+    <div class="fc off">
+      <span class="fc-no">中台</span>
+      <span class="fc-b">
+        <span class="fc-head">
+          <h2>管理中台端</h2>
+          <span class="st wait">待补充</span>
+        </span>
+        <p>管理中台端的需求原型尚未归档，后续新增后会在此列出。</p>
+        <span class="fc-meta"><span>暂无需求原型</span></span>
+      </span>
+    </div>
 
   </div>
 
   <div class="next">
-    <b>关于后续功能</b>
-    <p>新需求原型会按功能追加在上方列表中，每个功能一个独立入口与独立目录（互不影响），不在现有原型上继续叠加；点击功能卡片先进入该功能的导览页，再进入具体页面与状态。</p>
+    <b>关于后续端口与原型</b>
+    <p>新需求原型按端口归档（PDA端 / 管理中台端）：先进端口，再进该端口下的需求原型入口，最后进入具体原型；每个需求原型独立目录，互不影响。</p>
   </div>
 
   <div class="foot">

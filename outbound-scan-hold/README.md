@@ -113,3 +113,12 @@ dealer-outbound-prototype/
   - 生成 `index.html`（导览页）；分发目录加 `.nojekyll` 跳过 Jekyll 构建。
 - 在线查看地址（GitHub Pages，public 仓库 `outbound-prototype`）：门户 <https://wjm-0112.github.io/outbound-prototype/> ；本功能导览页 <https://wjm-0112.github.io/outbound-prototype/outbound-scan-hold/> 。仓库根即 `prototype-hub/` 目录（分支 `main`，Pages 源：`main` / `/(root)`），一个功能一个子目录，新功能在门户加卡片入口。
 - 导览页链接全部是相对路径，GitHub Pages 子路径托管与本地 file:// 打开都可用；页面内跳转（内联 runtime）走相对文件名，静态托管下同样可跳。
+
+
+## 独立页适配补充（桌面居中手机外框 / 手机端等比铺满）
+
+- `tools/runtime.js` 新增 `mountShell()`：页面**独立打开**（非预览器 iframe）时自动套一层外壳，预览器内与画布缩略图不受影响：
+  - 电脑端：375×812 页面放进居中的深色手机外框（395×832，圆角 48 / 屏幕圆角 38，带投影），底部一行小字说明「页面名 · 点击页面元素可交互 · 模拟屏 375 × 812」；窗口较矮/较窄时整体按 `min(1, (vw-48)/395, (vh-72)/832)` 等比缩小（如 1280×720 → 0.78），不会再贴左侧。
+  - 手机端（视口 ≤ 640）：隐藏外框与说明，页面按 `min(vw/375, vh/812)` 等比缩放并居中铺满视口（如 390×844 → 1.0394，正好满屏），不再出现 375px 贴左留白、右侧被裁的“偏歪”观感；`resize / orientationchange / visualViewport resize` 时重新计算。
+  - 外壳样式全部收敛在 `html.proto-standalone` 下（`--proto-scale` 变量控制缩放），不改原页面结构与状态机；弹窗、遮罩仍在 `.screen` 内，被手机外框裁切，与外框内观感一致。
+- 导览页（`landing.html`）分组标题 `.sec-h` 改为块级排版，手机端标题不再被挤成两行。

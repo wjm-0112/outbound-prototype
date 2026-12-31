@@ -78,11 +78,6 @@
     display: grid; place-items: center; font-variant-numeric: tabular-nums;
   }
   .entry-top h2 { margin: 0; font-size: 17px; font-weight: 800; flex: 1; min-width: 0; }
-  .entry-ver {
-    flex: none; display: inline-flex; align-items: center; height: 22px; padding: 0 8px; border-radius: 6px;
-    background: #eef4ff; color: var(--blue-d); font-size: 12px; font-weight: 700;
-    font-variant-numeric: tabular-nums;
-  }
   .entry-desc { margin: 10px 0 0; font-size: 13px; line-height: 1.75; color: var(--sub); }
   .entry-foot {
     margin-top: 14px; padding-top: 12px; border-top: 1px dashed var(--line);
@@ -96,25 +91,6 @@
     box-shadow: 0 2px 8px rgba(22, 104, 245, .25);
   }
   .entry-go svg { width: 14px; height: 14px; }
-
-  /* 文档 */
-  .docs { display: grid; grid-template-columns: 1fr; gap: 10px; }
-  @media (min-width: 760px) { .docs { grid-template-columns: 1fr 1fr; } }
-  .doc {
-    display: flex; align-items: center; gap: 12px;
-    background: var(--card); border-radius: 12px; padding: 12px 14px;
-    box-shadow: 0 1px 3px rgba(15, 23, 42, .06); cursor: pointer;
-  }
-  .doc:hover { box-shadow: 0 3px 10px rgba(15, 23, 42, .1); }
-  .doc-ic {
-    flex: none; width: 34px; height: 34px; border-radius: 9px;
-    background: #eef4ff; color: var(--blue); display: grid; place-items: center;
-  }
-  .doc-ic svg { width: 17px; height: 17px; }
-  .doc-b { flex: 1; min-width: 0; }
-  .doc-b b { display: block; font-size: 13.5px; font-weight: 700; color: var(--ink); }
-  .doc-b span { display: block; font-size: 12px; color: var(--mute); margin-top: 1px; }
-  .doc-go { flex: none; font-size: 12px; font-weight: 600; color: var(--blue); }
 
   .foot {
     margin-top: 26px; padding-top: 14px; border-top: 1px solid var(--line);
@@ -147,7 +123,6 @@
     <div class="entry-top">
       <span class="entry-no">01</span>
       <h2>出库给商家 · 扫码暂存</h2>
-      <span class="entry-ver">v14</span>
     </div>
     <p class="entry-desc">在现有「出库给商家」页面上新增扫码暂存建单：页内扫码、一商一单多产品、同品同批次累加、删盒须扫盒码确认、保存时询问合并成单 / 单独成单、物流弹窗填单号出库、出库历史与撤销扫码校验。</p>
     <div class="entry-foot">
@@ -158,32 +133,8 @@
     </div>
   </a>
 
-  <div class="sec-h">文档 <em>浏览器直接打开为纯文本；需要排版可在 GitHub 仓库页面点击查看</em></div>
-  <div class="docs">
-    <a class="doc" href="DELIVERY.md" target="_blank">
-      <span class="doc-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3v5h5M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M9 13h6M9 17h4"/></svg></span>
-      <span class="doc-b"><b>DELIVERY.md · 交付说明</b><span>打开方式 / 核心业务口径 / 接口建议 / 待对齐事项</span></span>
-      <span class="doc-go">打开 ›</span>
-    </a>
-    <a class="doc" href="prototype-plan.md" target="_blank">
-      <span class="doc-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3v5h5M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M9 13h6M9 17h4"/></svg></span>
-      <span class="doc-b"><b>prototype-plan.md · 需求口径</b><span>流程、状态机、路由与接口细则（以它为准）</span></span>
-      <span class="doc-go">打开 ›</span>
-    </a>
-    <a class="doc" href="README.md" target="_blank">
-      <span class="doc-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3v5h5M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M9 13h6M9 17h4"/></svg></span>
-      <span class="doc-b"><b>README.md · 原型说明</b><span>目录结构、版本记录（v8 ～ v14）</span></span>
-      <span class="doc-go">打开 ›</span>
-    </a>
-    <a class="doc" href="project.json" target="_blank">
-      <span class="doc-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M8 4h8a2 2 0 0 1 2 2v14H6V6a2 2 0 0 1 2-2z"/><path d="M9 9h6M9 13h6M9 17h4"/></svg></span>
-      <span class="doc-b"><b>project.json · 项目结构</b><span>模块 / 页面 / 文件清单</span></span>
-      <span class="doc-go">打开 ›</span>
-    </a>
-  </div>
-
   <div class="foot">
-    <b>说明：</b>本页为 PDA端 需求原型入口页，原型内所有商家名称、单号、箱码、盒码均为演示数据；页面为纯静态文件，无需后端即可点击流转。评审时请重点确认 DELIVERY.md 中的「待对齐事项」。
+    <b>说明：</b>本页为 PDA端 需求原型入口页，原型内所有商家名称、单号、箱码、盒码均为演示数据；页面为纯静态文件，无需后端即可点击流转。
   </div>
 
 </div>
